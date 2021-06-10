@@ -68,7 +68,7 @@ Another useful metric is to know where the reads have mapped. Since RNAseq data 
 
 
 ***
-### Next: [RNAseq-IV:-Investigating the BAM file (Optional)](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-IV:-Optional)
+### Next: [RNAseq-IV:-Investigating the BAM file (Optional)](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-IV:BAM-Optional)
 
 ### Previous: [RNAseq I: Intro](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-I:-Intro)
 
