@@ -11,7 +11,7 @@ Start ``R`` in your local computer.
 
 Select your working directory (where you have the ``all_counts.txt`` file) by clicking:
 
- ``Session -> Set Working Directory -> Choose directory``
+``Session -> Set Working Directory -> Choose directory``
 
 
 Let's load the program ``DESeq2`` and read the count data (``all_counts.txt``) and information about the samples (``sample_description.txt``):
@@ -57,7 +57,7 @@ ggplot(pcaData, aes(PC1, PC2, color=treatment, shape=patient)) +
   ylab(paste0("PC2: ",percentVar[2],"% variance")) + 
   coord_fixed()
 ```
-Another way to visualize the clustering of the samples is by applying the ``dist()`` function to the transpose of the transformed count matrix to get sample-to-sample distances, and then provide a hierarchical clustering hc to the heatmap function based on the sample distances:
+Another way to visualize the clustering of the samples is by applying the ``dist()`` function to the transpose of the transformed count matrix to get sample-to-sample distances, and then provide a hierarchical clustering (hc) to the heatmap function based on the sample distances:
 
 ```r
 sampleDists <- dist(t(assay(vsd)))
@@ -77,7 +77,7 @@ pheatmap(sampleDistMatrix,
 Let's have a look at the results from the DE analysis:
 
 ```r
-resultsNames(dst)                                         # results generated ruding the DE analysis
+resultsNames(dst)                                         # results generated during the DE analysis
 res_DPN <-results(dst,name="treatment_DPN_vs_Control")    # extracting DPN_vs_Control
 head(res_DPN[order(res_DPN$padj),], 10)                   # look at 10 most associated for DPN treatment
 ```
@@ -89,6 +89,9 @@ Another way to visualize the amount of significant genes is by plotting a histog
 ```r
 hist(res_DPN$padj, breaks=100, col="skyblue", border="slateblue", main="res_DPN", xlab="padj", xlim=c(0,1))
 ```
+Do the same visualization, but now extracting ``OHT_vs_Control``. _Hint: You can just replace each ``DPN`` in the code above with ``OHT``_
+
+>Q4. Do you fine any significantly (padj < 0.05) differentially expressed genes?
 
 ### Multifactor design
 
@@ -97,41 +100,77 @@ Now we will try to do a paired analysis instead, since we have information for t
 ```r
 dsp <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~patient + treatment)
 dsp <- DESeq(dsp)
-resultsNames(dsp)                                        
+resultsNames(dsp)  
+```
+>Q5. Which comparisons are available through this design? 
+                                      
+Let's extract ``DPN_vs_Control``:
+
+```r
 res_DPN_paired <-results(dsp,name="treatment_DPN_vs_Control")   # extracting results
 head(res_DPN_paired[order(res_DPN_paired$padj),], 10)
 ```
+>Q6. Do you find any significant DEG now when using this paired design instead? 
 
->Q4. Do you find any significant DEG now when using this paired design instead? 
+>Q7. Generate a histogram of the adjusted values for this paired design and compare it to the one from the previous design. Why are they different?
 
->Q5. Generate a histogram of the adjusted values for this paired design and compare it to the one from the previous design. Why are they different?
-
-You can also check differences between the two treatments **DPN** and **OHT** using the contrast argument:
-
-```r
-res_DPN_OHT_paired<-results(dsp,contrast=c("treatment","DPN","OHT"))
-head(res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),], 10)
-```
-And check statistically significant genes:
+Now, check the statistically significant genes:
 
 ```r
 res_DPN_OHT_paired_sig <- res_DPN_OHT_paired[ which(res_DPN_OHT_paired$padj < 0.01), ]
 res_DPN_OHT_paired_sig
 ```
->Q6. How many genes have a adjusted p-value < 0.01?
+>Q8. How many genes have a adjusted p-value < 0.01?
+
+Follow the same procedure, and extract ``DPN_vs_Control`` (you can just replace each ``DPN`` in the code above with ``OHT``)
+
+>Q9. How many genes have a adjusted p-value < 0.01?
+
+You can can investigate if there are common genes:
+
+```r
+intersect(rownames(res_DPN_paired_sig),rownames(res_OHT_paired_sig))
+```
+
+And make a graphical representation:
+
+```
+library("ggvenn")
+ggvenn(list(DPN=rownames(res_DPN_paired_sig),OHT=rownames(res_OHT_paired_sig)),   # gene names
+       fill_color = c("#0073C2FF", "#EFC000FF"))
+```
+>Q9. How many genes are statistically significant and are shared among the treatments? Briefly describe the function of these genes.
+
+**Not all pairwise comparisons are rendered in the default analysis**. Therefore, if you are interested in one comparison that hasn't been calculated, you just need to use the ``contrast`` argument. For instance, to check differences between the two treatments **DPN** and **OHT** :
+
+```r
+res_DPN_OHT_paired<-results(dsp,contrast=c("treatment","DPN","OHT"))
+head(res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),], 10)
+```
+Checking the statistically significant genes:
+
+```r
+res_DPN_OHT_paired_sig <- res_DPN_OHT_paired[ which(res_DPN_OHT_paired$padj < 0.01), ]
+res_DPN_OHT_paired_sig
+```
+
+>Q9. How many genes have a adjusted p-value < 0.01 between treatments?
 
 You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a red dot shows statistically significant genes:
 
 ```r
 plotMA(res_DPN_OHT_paired, main="res_DPN_OTH_paired",cex=0.8, ylim=c(-3,3))
 ```
->Q7. What does the triangles in the graph mean?
+>Q10. What does the triangles in the graph mean?
 
-Now let's make a list ordered by ``padj`` and then select top 20:
+Modify the ``ylim`` parameter so you include all the values. _Hint: one way is to find the min/max values of the foldchanges: summary(res_DPN_OHT_paired$log2FoldChange)_
+
+Now let's make a list ordered by ``padj`` and then select the top 50 genes:
 
 ```r
+top=ADD_THRESHOLD
 res_DPN_OHT_paired_order <- res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),]
-res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:20,]
+res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:top,]
 res_DPN_OHT_paired_top
 ```
 
@@ -151,7 +190,7 @@ And add some annotation for an easier interpretation:
 # Defining the annotation
 annotation_col <- data.frame(
   Treatment = rep(c("Ctrl", "DPN", "OHT"),4),
-  Patient = rep(c("A", "B", "C","D"),3)
+  Patient = rep(c("A", "B", "C","D"),each=3)
 )
 
 # Defining the colors by group for plotting 
@@ -164,24 +203,32 @@ rownames(annotation_col) = samples$sample
 
 pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, main="res_DPN_OHT_paired top 20 genes (padj)",annotation_col=annotation_col, annotation_colors=annotation_colors, cluster_cols=FALSE)
 ```
+Repeat the visualization using the top 20 genes instead.
+
 
 You could also visualize the counts of a specific gene grouped by treatment. In this case we are visualizing the gene with smallest ``padj``:
 
 ```r
 d<-plotCounts (dsp, gene=which.min(res_DPN_OHT_paired$padj), intgroup=c("treatment","patient"), returnData=TRUE)
 ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) +
+  ggtitle(rownames(res_DPN_OHT_paired[which.min(res_DPN_OHT_paired$padj),])) +
   geom_point(position=position_jitter(w=0.1,h=0)) + 
   scale_y_log10(breaks=c(25,100,400))
 ```
+
+## ANNOTATION
+
 
 Remember that you can save these results for processing outside R:
 
 ```r
 write.table(res_DPN_OHT_paired, file="res_DPN_OHT_paired.txt", col.names=TRUE, row.names=TRUE, sep="\t", quote=FALSE, na="NA")
 ```
+
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
 ### Previous: [RNAseq V: Gene quantification](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-V:-Gene-quantification)
 
 ***
 _Developed by Katarina Truvé, 2018_
+_Modified by Sanna Abrahamsson and Marcela Dávila, 2021_
