@@ -29,7 +29,7 @@ Have a good look at the scatter plots and try to decide on where you want to put
 
 ***
 ### Next: [Normalization and scaling](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-V:-Normalize-and-scale-the-data)
-### Previous: [Load dataset](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-II:-Load-dataset)
+### Previous: [Load dataset](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-II:-Install-packages-and-load-dataset)
 ### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 ***
 _Developed by Vanja Börjesson, 2019._
