@@ -49,7 +49,7 @@ annotation_colors <- list(
 **Q2. What do you conclude from the clustering, do the PCA and the heatmap reflect eachother? Are there any sample outliers?**
 
 
-_OPTIONAL_
+**_OPTIONAL_**
 
 If you had more metadata that you would like to add as annotation to your graph, you can just add the annotation and the corresponding colors using these commands. Let's assume you have the sex of the samples:
 
