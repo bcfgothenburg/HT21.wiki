@@ -1,4 +1,4 @@
-### Course: HT21 Gene expression analysis using R (F19H0049)
+_Course: HT21 Gene expression analysis using R (F19H0049)_
 <hr>
 
 We can now explore our data a little bit more. We can focus on genes that are significant according to some criteria: false discovery rate (FDR) or log fold change. For example, we can filter the results so that 1% are expected to be false positives (genes with no actual difference in expression).
