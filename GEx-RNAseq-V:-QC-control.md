@@ -75,7 +75,7 @@ Modify the commands accordingly and plot the distance matrix. You should end up 
 
 ***
 ### Next: [R RNAseq VI: Data analysis](https://github.com/bcfgothenburg/HT21/wiki/GEx-RNAseq-VI:-Data-analysis) 
-### Previous: [R RNAseq IV: Read data](https://github.com/bcfgothenburg/HT20HT21wiki/GEx-RNAseq-IV:-Read-data)
+### Previous: [R RNAseq IV: Read data](https://github.com/bcfgothenburg/HT21/wiki/GEx-RNAseq-IV:-Read-data)
 ### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/GEx-programming-applied-to-genomic-data)
 
 ***
