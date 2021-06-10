@@ -26,5 +26,7 @@ For this analysis we will be using a brain [dataset](http://www.brainimmuneatlas
 ***
 ### Next: [Quality control and filtering](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-III:-QC---quality-control-and-filtering)
 ### Previous: [Instructions](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-I:-Instructions)
+### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
+***
 
 _Developed by Vanja Börjesson, 2019._
