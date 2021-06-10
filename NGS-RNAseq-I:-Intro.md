@@ -3,7 +3,7 @@ _Course: HT21 Analysis of next generation sequencing data (SC00204)_
 
 **The purpose of this exercise for you to become familiar with the workflow used to analyze RNAseq expression sequencing data.**
 
->Your task is to run different tools for the analysis of RNAseq data (from raw data to count matrices) and perform differential expression analysis focusing on paired experiments and time series analysis. <br><br>Write a report where you a) identify DE expressed genes from a treatment comparison in parathyroid tumors and b) explore he expression patterns of 2 yeast strains over time when exposed to oxidative stress. **See CANVAS for more detailed information.**
+>Your task is to run different tools for the analysis of RNAseq data (from raw data to count matrices) and perform differential expression analysis focusing on paired experiments. <br><br>Write a report where you shortly describe the different steps taken to analyze this dataset: from Raw fastq files to DE expressed genes. Include graphs and the list of the top 10 DE expressed genes. **See CANVAS for more detailed information.**
 
 >>Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report.
 
