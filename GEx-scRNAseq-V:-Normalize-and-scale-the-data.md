@@ -27,6 +27,6 @@ Now its time to scale the data as an pre-process step before PCA.
 ***
 ### Next: [Dimensional reduction](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-VI:-Dimensional-Reduction-using-PCA)
 ### Previous: [Quality control and filtering](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-III:-QC---quality-control-and-filtering)
-
+### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 ***
 _Developed by Vanja Börjesson, 2019._
