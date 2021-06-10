@@ -1,4 +1,4 @@
-_Course: HT21 Gene expression analysis using R (SC00034)
+_Course: HT21 Gene expression analysis using R (SC00034)_
 <hr>
 
 Now the data is loaded and annotated. It’s time to start analyzing the
