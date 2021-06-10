@@ -113,5 +113,5 @@ $SUBREAD_HOME/read_distribution.py -i YOUR_BAM_FILE -r LOCATION_OF_YOUR_FILE/hg3
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
 ***
 
-_Developed by Sanna Abrahamsson, 2018. Revised by Marcela Davila, 2021_
+_Developed by Sanna Abrahamsson, 2018. Modified by Marcela Davila, 2021_
 
