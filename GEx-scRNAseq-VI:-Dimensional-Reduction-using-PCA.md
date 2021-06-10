@@ -34,6 +34,6 @@ The number you choose depends on the biological question you have. More PCs migh
 ***
 ### Next: [Clustering](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-VII:-Clustering)
 ### Previous: [Normalization and scaling](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-V:-Normalize-and-scale-the-data)
-
+### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 ***
 _Developed by Vanja Börjesson 2019. Revised by Vanja Börjesson 2020._
