@@ -1,4 +1,4 @@
-### Course: HT21 Gene expression analysis using R (F19H0049)
+_Course: HT21 Gene expression analysis using R (SC00034)_
 <hr>
 
 When you are satisfied with the clusters you have, then it's time to do cluster classification and differential expression (DE) analysis. You can get DE genes for one cluster compared to another, one clusters compared to all the other clusters or one condition compared to another. Here we will try to get the DE genes for the different conditions APP/PS1 and WT in one specific cell type.
