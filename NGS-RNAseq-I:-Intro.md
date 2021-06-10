@@ -45,3 +45,4 @@ Reload your ``.bashrc`` with the ``source`` command.
 
 _Developed by Sanna Abrahamsson and Katarina Truvé, 2018._
 _Modified by Marcela Davila, 2019._
+_Modified by Marcela Davila, 2021._
