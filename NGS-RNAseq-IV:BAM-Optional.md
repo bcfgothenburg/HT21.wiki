@@ -53,7 +53,7 @@ Zoom in to ``SRR479053.3965599``.
 
 ***
 ### Next: [RNAseq V: Gene quantification](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-V:-Gene-quantification)
-### Previous: [RNAseq III: Alignment QC: Time course DE analysis](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-III:-Alignment-QC)
+### Previous: [RNAseq III: Alignment QC](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-III:-Alignment-QC)
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
 ***
 
