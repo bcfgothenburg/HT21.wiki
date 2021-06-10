@@ -18,6 +18,6 @@ Visualize the clusters using non-linear dimensional reduction techniques tSNE an
 ***
 ### Next: [Differential Expression](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-VIII:-Differential-Expression)
 ### Previous: [Dimensional reduction](https://github.com/bcfgothenburg/HT21/wiki/GEx-scRNAseq-VI:-Dimensional-Reduction-using-PCA)
-
+### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 ***
 _Developed by Vanja Börjesson, 2019._
