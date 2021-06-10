@@ -9,5 +9,5 @@ Some exercises for the course:
   * [Marker genes using scRNAseq](https://github.com/bcfgothenburg/HT21/wiki/B1-scRNAseq) 
 
 ***
-### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
+### Home: [HT21 courses](https://github.com/bcfgothenburg/HT21)
 ***
