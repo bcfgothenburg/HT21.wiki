@@ -1,7 +1,7 @@
 _Course: HT21 Gene expression analysis using R (SC00034)_
 <hr>
 
-# scRNAseq III: QC quality control
+### scRNAseq III: QC quality control
 
 This is a very important step in the analysis. It is here you remove most of the cells and genes that can create biases due to cell duplicates, cell lysis and cells with very few reads in total. The best way of getting to know your data is by plotting. 
 
@@ -21,7 +21,7 @@ Now we will try to decide which cells that might be duplicates or destroyed and 
 
 Have a good look at the scatter plots and try to decide on where you want to put the threshold for filtering. Remember that we want to get rid of the cells with high and low unique feature count, and also cells with high mt-expression.
 
-# scRNAseq IV: Filtering
+### scRNAseq IV: Filtering
 
 1. Filter out the cells using the thresholds you decided on based on the plots. Use the Seurat function `subset()` to do this. 
 
