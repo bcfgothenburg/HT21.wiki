@@ -42,7 +42,7 @@ found to be the most up and downregulated ones.
 **Q4. How many significant genes do you have? Which one of your significant genes is the most upregulated, downregulated? What conclusions do you draw from your heatmap?**
 
 
-_OPTIONAL_
+**_OPTIONAL_**
 
 Plot the top 20 most significant genes:
 
