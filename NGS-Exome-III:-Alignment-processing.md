@@ -113,7 +113,7 @@ _Once installed, type ``quit()`` to leave ``R``_
 >Q. Did the BQSR help? Have a look at the ``pdf`` files generated
 
 ***
-### Next: [Exome IV: Variant annotation and filtering](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-IV:-Variant-annotation-and-filtering)
+### Next: [Exome IV: Variant discovery, annotation and filtering](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-IV:-Variant-discovery,-annotation-and-filtering)
 
 ### Previous: [Exome II: QC, filtering and mapping](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-II:-QC,-filtering-and-mapping)
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
