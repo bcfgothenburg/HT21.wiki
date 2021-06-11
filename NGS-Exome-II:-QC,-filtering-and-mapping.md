@@ -112,7 +112,7 @@ dev.off()
 
 
 ***
-### Next: [Exome III: Alignment processing and variant discovery](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-III:-Alignment-processing-and-variant-discovery)
+### Next: [Exome III: Alignment processing](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-III:-Alignment-processing)
 
 ### Previous: [Exome I: Intro](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-I:-Intro)
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
