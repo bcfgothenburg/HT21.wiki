@@ -107,7 +107,6 @@ text(c(1,1,1),c(47,67,77),c("50%","70%","80%"),col=c(51,"gray",51))
 dev.off()
 ```
 * Type ``q()`` to exit the ``R`` session
-* Plot both samples
 
 >Q. Looking at the plots, do we need to be worried about under-sequencing?
 
