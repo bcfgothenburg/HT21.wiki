@@ -84,7 +84,7 @@ AS_ctrl 1.00    0.96    0.94    0.93
 
 We can see that the first row, indicates the coverage while the second row shows the aggregated proportion of the regions with >= of the corresponding coverage. In other words, ``gte_0 - 1.00`` tells us that 100% of the regions are covered cero or more times; ``gte_1 - 0.96`` tells us that 96% of the regions are covered one or more times; and so on. 
 
-To better understand this data, let's make a plot with this information. 
+To better understand this data, let's make a plot with this information. (Work within the ``Alignment`` directory)
 
 * First we transform our file so we have columns instead of rows and convert it to percentage (remember you can use your own code, this is just one way of doing it):
 
