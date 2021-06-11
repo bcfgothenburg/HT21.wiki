@@ -2,7 +2,7 @@ _Course: HT21 Analysis-of-next-generation-sequencing-data (SC00204)_
 <hr>
 
 
-## Variant discovery
+## Variant discovery (GATK)
 
 The Genome Analysis Toolkit or [GATK](https://software.broadinstitute.org/gatk/) is a software package developed to analyze
 next-generation resequencing data, focusing on variant discovery and genotyping.
