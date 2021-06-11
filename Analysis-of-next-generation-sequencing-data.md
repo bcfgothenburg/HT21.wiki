@@ -15,9 +15,8 @@ Some exercises for the course:
 
   * [Variant discovery in an Alpers syndrome patient](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-I:-Intro) 
      * QC, filtering and mapping
-     * Alignment processing and variant filtering
-     * Variant annotation and filtering
-
+     * Alignment processing 
+     * Variant discovery, annotation and filtering
 
 
   * [RNAseq gene expression - paired and time point data](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq-I:-Intro) 
