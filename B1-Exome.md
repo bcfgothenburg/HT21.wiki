@@ -1,7 +1,7 @@
 _Course: HT21 Bioinformatics 2 (SC00038)_
 <hr>
 
-This section includes exercises to introduce you to a simple workflow to analyze targeted sequencing data (exome), including:
+This section includes exercises to introduce you to a simple workflow to interpret targeted sequencing data (exome), including:
 
 
 * [Data](https://github.com/bcfgothenburg/HT21/wiki/B2-Exome-I:-Introduction)
