@@ -37,8 +37,7 @@ java -Xmx16g -jar GenomeAnalysisTK.jar -T VariantFiltration \
    --filterExpression "DP < 10.0" --filterName "LowDP" \
    --filterExpression "QD < 2.0" --filterName "QD" \
    --filterExpression "MQ < 40.0" --filterName "MQD" \
-   --filterExpression "FS > 60.0" --filterName "FSsnp" \
-   --filterExpression "FS > 200.0" --filterName "FSindel" -l OFF
+   -l OFF
 ```
 
 Try to understand the filtering done above. You may find some info at the 
@@ -63,3 +62,4 @@ Some mutations are slightly faded, what does this mean?
 
 _Developed by Marcela Dávila, 2010._
 _Modified by Marcela Dávila, 2017_
+_Modified by Marcela Dávila, 2021_
