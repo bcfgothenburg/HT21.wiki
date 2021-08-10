@@ -7,8 +7,7 @@ asses the quality of a sequencing experiment.
 You will become familiar with the workflow used to analyze targeted sequencing data 
 as well as its visualization.**
 
->Your task is to identify possible disease causing mutation for two patients with Alpers syndrome. <br>Write a report where you shortly describe the different steps taken to identify the mutations, include details you may consider important. At the end of the report, list your candidate genes and outline how you ended up with such list.
->>Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report
+>Your task is to identify possible disease causing mutation for two patients with Alpers syndrome. <br>
 
 ***
 <p  align="center">
