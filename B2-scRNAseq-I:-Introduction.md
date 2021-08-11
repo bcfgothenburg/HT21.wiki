@@ -8,7 +8,7 @@
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/master/clusters.png" width="80%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/clusters.png" width="80%"></p>
 
 ***
 
