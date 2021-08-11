@@ -1,0 +1,27 @@
+**The purpose of these exercises is to introduce you to the post-processing of scRNA-seq data. You will assess the quality of the data and filter accordingly. Then you will follow the current standard for expression analysis of scRNAseq data.**
+
+> Your task is to identify clusters of genes with similar expression as well as possible marker genes for these clusters that could be significant for  mammary epithelial cell development.
+>
+> Write a report where you shortly describe the different steps taken to identify statistical significant DE genes, include any details you may consider important. Incorporate relevant graphical representations and your overall conclusions.
+>
+>> Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report
+
+[img]()
+
+* Due to the limit in time, you won't be processing raw data, but rather interpreting the results from a pregenerated count data. These analyses can be performed using a web server (Galaxy, for instance), where you can choose an array of tools to produce the same output files you will be provided with. Throughout the practical, we include the command lines we have used in a linux environment to generate the output files. *
+
+## The Data
+
+Today there are a number of sources for both raw single cell data and processed count data for running similar types of analysis available through 10X Genomics as well as other resources such as [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/experiments) and __. The dataset that you will work with comes from the *scRNAseq* package from Bioconductor which contains gene-level counts for a collection of public scRNA-seq datasets as SingleCellExperiment objects.
+Specifically, we will work with mouse mammary gland single-cell RNA-seq data from [Bach et al. (2017)](https://www.nature.com/articles/s41467-017-02001-5).
+Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
+
+[img](img)
+
+***
+### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC-Filtering-Normalization)
+### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/BioiinformaticsII)
+***
+
+_Developed by Alina Orozco, 2021._
+_Modified by Alina Orozco, 2021_
