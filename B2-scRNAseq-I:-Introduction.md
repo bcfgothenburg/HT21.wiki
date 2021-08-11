@@ -24,7 +24,7 @@ Characterising mammary epithelial cells and their regulation during development 
 <tr><th>features.tsv </th><th>barcodes.tsv</th></tr>
 <tr><td>
 
-|<span style="font-weight:normal">ENSMUSG00000051951</span>| <span style="font-weight:normal">Xkr4</span> |
+|||
 |--|--|
 | ENSMUSG00000089699 | Gm1992  |
 | ENSMUSG00000102343 | Gm37381 |                              
@@ -36,8 +36,9 @@ Characterising mammary epithelial cells and their regulation during development 
 </td><td>
 
 
-|<span style="font-weight:normal">AAACCTGAGGCCATAG-1</span>| 
+|| 
 |--|
+|AAACCTGAGGCCATAG-1| 
 |AAACCTGCATCGGGTC-1|
 |AAACGGGTCAAACGGG-1|                                                   
 |AAAGATGAGATAGCAT-1|                              
@@ -52,21 +53,22 @@ Characterising mammary epithelial cells and their regulation during development 
 <tr><td>
 
 
-|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">1</span>|<span style="font-weight:normal">4</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">1</span>|
-|--|--|--|--|--|--|--|--|--|--|
-|--|--|--|--|--|--|--|--|--|--|
-|--|--|--|--|--|--|--|--|--|--|
-|--|--|--|--|--|--|--|--|--|--|
-|--|--|--|--|--|--|--|--|--|--|
+|||||||||||
+|--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+|0|0|0|5|1|0|2|1|0|0|
+|0|0|0|3|1|0|0|0|0|0|
+|1|0|0|0|0|1|10|0|0|1|
+|1|0|1|0|1|0|0|1|0|0|
+|0|1|0|0|671|8|0|0|0|0|
 
 </td></tr> </table>
 
 
-scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above where the barcodes file contains cellular barcodes present in dataset, a feature file has the IDs of quantified genes, and a matrix file contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information just provided in a slightly different format.
+scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above where the barcodes file contains cellular barcodes present in dataset, a feature file has the IDs of quantified genes, and a matrix file contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information provided in a slightly different format.
 
 ***
-### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC-Filtering-Normalization)
-### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/BioiinformaticsII)
+### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC,-Filtering,-and-Normalization)
+### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/BioinformaticsII)
 ***
 
 _Developed by Alina Orozco, 2021._
