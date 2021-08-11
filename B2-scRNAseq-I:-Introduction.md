@@ -26,7 +26,12 @@ Characterising mammary epithelial cells and their regulation during development 
 
 |barcodes.tsv|
 |--|
-|a| 
+| AAACCTGAGGCCATAG-1 |                       
+| AAACCTGCATCGGGTC-1 |                             
+| AAACGGGTCAAACGGG-1 |                                                                                                                             
+| AAAGATGAGATAGCAT-1 |                              
+| AAAGATGAGATATGCA-1 |                             
+| AAAGATGAGTACGTTC-1 | 
 
 </td><td>
 
