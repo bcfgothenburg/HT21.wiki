@@ -12,7 +12,7 @@
 
 ***
 
-* Due to the limit in time, you won't be processing raw data, but rather interpreting the results from a pregenerated count data. These analyses can be performed using a web server (Galaxy, for instance), where you can choose an array of tools to produce the same output files you will be provided with. Throughout the practical, we include the command lines we have used in a linux environment to generate the output files. *
+*Due to the limit in time, you won't be processing raw data, but rather interpreting the results from a pregenerated count data. These analyses can be performed using a web server (Galaxy, for instance), where you can choose an array of tools to produce the same output files you will be provided with. Throughout the practical, we include the command lines we have used in a linux environment to generate the output files.*
 
 ## The Data
 
