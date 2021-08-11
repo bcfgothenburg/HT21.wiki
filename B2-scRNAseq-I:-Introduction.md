@@ -2,13 +2,13 @@
 
 > Your task is to identify clusters of genes with similar expression as well as possible marker genes for these clusters that could be significant for  mammary epithelial cell development.
 >
-> Write a report where you shortly describe the different steps taken to identify statistical significant DE genes, include any details you may consider important. Incorporate relevant graphical representations and your overall conclusions.
+> Write a report where you shortly describe the different steps taken to identify statistically significant genes, include any details you may consider important. Incorporate relevant graphical representations and your overall conclusions.
 >
 >> Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/clusters.png" width="80%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/clusters.png" width="80%"></p>
 
 ***
 
