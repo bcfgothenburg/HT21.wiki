@@ -44,8 +44,12 @@ Characterising mammary epithelial cells and their regulation during development 
 | ENSMUSG00000109048 | Rp1     |                                                           
 | ENSMUSG00000025902 | Sox17   |  
 
-</td><td>
+</td></tr> </table>
 
+
+<table>
+<tr><th>Table 1 Heading 1 </th>
+<tr><td>
 |matrix.mtx| 
 |----------|
 |0|0|1|0|0|0|0|200|1|0|1|
@@ -57,7 +61,7 @@ Characterising mammary epithelial cells and their regulation during development 
 |0|0|1|1|0|0|15|1|1|0|0|
 |--|--|--|--|--|--|--|--|--|--|
 
-</td></tr>
+</td></tr> </table>
 
 
  </table>
