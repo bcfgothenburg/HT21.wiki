@@ -20,7 +20,39 @@ Today there are a number of sources for both raw single cell data and processed 
 Specifically, we will work with mouse mammary gland single-cell RNAseq data from [Bach et al. (2017)](https://www.nature.com/articles/s41467-017-02001-5).
 Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
 
-[img](img)
+<table>
+<tr><th> cell barcodes </th><th> gene IDs</th><th>count matrix where rows are geneIDs, cols are barcodes</th></tr>
+<tr><td>
+
+|barcodes.tsv|
+|--|
+|a| 
+
+</td><td>
+
+|features.tsv| 
+|------------|
+|a|s|
+
+</td><td>
+
+|matrix.mtx| 
+|--|--|--|--|
+|0|0|1|0|0|0|0|200|1|0|1|
+|--|--|--|--|--|--|--|--|--|--|
+|0|0|0|0|0|0|0|0|0|0|0|
+|--|--|--|--|--|--|--|--|--|--|
+|0|0|5|3|0|1|0|0|0|0|562|
+|--|--|--|--|--|--|--|--|--|--|
+|0|0|1|1|0|0|15|1|1|0|0|
+|--|--|--|--|--|--|--|--|--|--|
+
+</td></tr>
+
+
+ </table>
+
+scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above. Since we are using data from a SingleCellExperiment object, we will have the same information just provided in a slightly different format.
 
 ***
 ### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC-Filtering-Normalization)
