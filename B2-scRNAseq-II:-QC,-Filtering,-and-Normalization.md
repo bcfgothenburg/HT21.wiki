@@ -1,7 +1,7 @@
 ## Course: HT21 Bioinformatics 2 (SC00038)
 <hr>
 
-In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files. There	are
+In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files. There	are many single cell RNA data analysis tools available both in and outside of R. Some popular R packages include SingleCellExperiment, Monocle, slingshot, scater and the current standard for single cell analysis which we will use today is [Seurat](https://satijalab.org/seurat/), This practical follows a similar workflow to what is outlined in the Seurat vignettes. 
 
 > Copy/paste the following code but try to understand what each line is doing
 
