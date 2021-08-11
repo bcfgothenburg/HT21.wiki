@@ -12,7 +12,7 @@
 
 ## The Data
 
-Today there are a number of sources for both raw single cell data and processed count data for running similar types of analysis available through 10X Genomics as well as other resources such as [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/experiments) and __. The dataset that you will work with comes from the *scRNAseq* package from Bioconductor which contains gene-level counts for a collection of public scRNA-seq datasets as SingleCellExperiment objects.
+Today there are a number of sources for both raw single cell data and processed count data for running similar types of analysis available through [10X Genomics](https://support.10xgenomics.com/single-cell-gene-expression/datasets/) as well as other resources such as [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/experiments) and __. The dataset that you will work with comes from the *scRNAseq* package from Bioconductor which contains gene-level counts for a collection of public scRNA-seq datasets as SingleCellExperiment objects.
 Specifically, we will work with mouse mammary gland single-cell RNA-seq data from [Bach et al. (2017)](https://www.nature.com/articles/s41467-017-02001-5).
 Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
 
