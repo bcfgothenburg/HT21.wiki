@@ -21,7 +21,7 @@ Specifically, we will work with mouse mammary gland single-cell RNAseq data from
 Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
 
 <table>
-<tr><th> cell barcodes </th><th> gene IDs</th><th>count matrix where rows are geneIDs, cols are barcodes</th></tr>
+<tr><th> cell barcodes </th><th> gene IDs</th></th></tr>
 <tr><td>
 
 |barcodes.tsv|
@@ -48,7 +48,7 @@ Characterising mammary epithelial cells and their regulation during development 
 
 
 <table>
-<tr><th>Table 1 Heading 1 </th>
+<tr><th>count matrix where rows are geneIDs, cols are barcodes</th></tr>
 <tr><td>
 |matrix.mtx| 
 |----------|
