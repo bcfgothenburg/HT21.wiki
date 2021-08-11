@@ -21,52 +21,48 @@ Specifically, we will work with mouse mammary gland single-cell RNAseq data from
 Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
 
 <table>
-<tr><th> cell barcodes </th><th> gene IDs</th></th></tr>
+<tr><th>features.tsv </th><th>barcodes.tsv</th></tr>
 <tr><td>
 
-|barcodes.tsv|
-|--|
-| AAACCTGAGGCCATAG-1 |                       
-| AAACCTGCATCGGGTC-1 |                             
-| AAACGGGTCAAACGGG-1 |                                                                                                                             
-| AAAGATGAGATAGCAT-1 |                              
-| AAAGATGAGATATGCA-1 |                             
-| AAAGATGAGTACGTTC-1 | 
+|<span style="font-weight:normal">ENSMUSG00000051951</span>| <span style="font-weight:normal">Xkr4</span> |
+|--|--|
+| ENSMUSG00000089699 | Gm1992  |
+| ENSMUSG00000102343 | Gm37381 |                              
+| ENSMUSG00000025900 | Rp1     |                                        
+| ENSMUSG00000109048 | Rp1     |                        
+| ENSMUSG00000025902 | Sox17   |  
+
 
 </td><td>
 
-|features.tsv| 
-|------------|
-| ENSMUSG00000051951 | Xkr4    |
-| ENSMUSG00000089699 | Gm1992  |
-| ENSMUSG00000102343 | Gm37381 |                                                      
-| ENSMUSG00000025900 | Rp1     |                                                                                   
-| ENSMUSG00000109048 | Rp1     |                                                           
-| ENSMUSG00000025902 | Sox17   |  
+
+|<span style="font-weight:normal">AAACCTGAGGCCATAG-1</span>| 
+|--|
+|AAACCTGCATCGGGTC-1|
+|AAACGGGTCAAACGGG-1|                                                   
+|AAAGATGAGATAGCAT-1|                              
+|AAAGATGAGATATGCA-1|                             
+|AAAGATGAGTACGTTC-1| 
 
 </td></tr> </table>
 
 
 <table>
-<tr><th>count matrix where rows are geneIDs, cols are barcodes</th></tr>
+<tr><th>matrix.mtx</th></tr>
 <tr><td>
-|matrix.mtx| 
-|----------|
-|0|0|1|0|0|0|0|200|1|0|1|
+
+
+|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">1</span>|<span style="font-weight:normal">4</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">0</span>|<span style="font-weight:normal">1</span>|
 |--|--|--|--|--|--|--|--|--|--|
-|0|0|0|0|0|0|0|0|0|0|0|
 |--|--|--|--|--|--|--|--|--|--|
-|0|0|5|3|0|1|0|0|0|0|562|
 |--|--|--|--|--|--|--|--|--|--|
-|0|0|1|1|0|0|15|1|1|0|0|
+|--|--|--|--|--|--|--|--|--|--|
 |--|--|--|--|--|--|--|--|--|--|
 
 </td></tr> </table>
 
 
- </table>
-
-scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above. Since we are using data from a SingleCellExperiment object, we will have the same information just provided in a slightly different format.
+scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above where the barcodes file contains cellular barcodes present in dataset, a feature file has the IDs of quantified genes, and a matrix file contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information just provided in a slightly different format.
 
 ***
 ### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC-Filtering-Normalization)
