@@ -37,7 +37,12 @@ Characterising mammary epithelial cells and their regulation during development 
 
 |features.tsv| 
 |------------|
-|a|s|
+| ENSMUSG00000051951 | Xkr4    |
+| ENSMUSG00000089699 | Gm1992  |
+| ENSMUSG00000102343 | Gm37381 |                                                      
+| ENSMUSG00000025900 | Rp1     |                                                                                   
+| ENSMUSG00000109048 | Rp1     |                                                           
+| ENSMUSG00000025902 | Sox17   |  
 
 </td><td>
 
