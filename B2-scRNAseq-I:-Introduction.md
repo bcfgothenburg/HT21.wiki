@@ -37,7 +37,7 @@ Characterising mammary epithelial cells and their regulation during development 
 </td><td>
 
 |matrix.mtx| 
-|--|--|--|--|--|--|--|--|--|--|
+|--------------------|
 |0|0|1|0|0|0|0|200|1|0|1|
 |--|--|--|--|--|--|--|--|--|--|
 |0|0|0|0|0|0|0|0|0|0|0|
