@@ -1,4 +1,4 @@
-### Course: HT21 Bioinformatics 2 (SC00038)
+_Course: HT21 Bioinformatics 2 (SC00038)_
 <hr>
 
 
