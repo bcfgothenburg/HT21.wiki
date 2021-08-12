@@ -105,7 +105,7 @@ sceDataSub <- ScaleData(sceDataSubset, features=rownames(sceDataSubset))
 >Q. How do the two scaling methods differ? Does one have an advantage over the other?
 
 ***
-### Next: [scRNAseq III: Dimensional Reduction and Clustering](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-scRNAseq-III:-Dimensional-Reduction-and-Clustering)
+### Next: [scRNAseq III: Dimensional Reduction and Clustering](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-III:-Dimensional-Reduction-and-Clustering)
 ### Previous: [scRNAseq I: Introduction](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-I:-Introduction)
 ***
 
