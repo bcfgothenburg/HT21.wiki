@@ -1,4 +1,4 @@
-## Course: HT21 Bioinformatics 2 (SC00038)
+_Course: HT21 Bioinformatics 2 (SC00038)_
 <hr>
 
 In this section, you will follow the typical steps in the preprocessing of scRNAseq data for downstream analysis and interpreting the quality metrics. There are many single cell RNA data analysis tools available both in and outside of R. Some popular R packages include SingleCellExperiment, Monocle, slingshot, scater and the current standard for single cell analysis which we will use today is [Seurat](https://satijalab.org/seurat/), This practical follows a similar workflow to what is outlined in the Seurat vignettes. 
