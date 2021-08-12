@@ -4,70 +4,60 @@ _Course: HT21 Bioinformatics 2 (SC00038)_
 
 Now we need to annotate our variants in terms of genomic context, aminoacid change and effect, previous mutation knowledge, etc. so we can evaluate and filter mutations that are irrelevant.
 
-## Variant annotation (Annovar)
+## Variant annotation with the Variant Effect Predictor (VEP)
 
-[ANNOVAR](http://annovar.openbioinformatics.org/en/latest/) is a tool that annotates genetic variants. The overall procedure is to create an input file from the ``vcf`` files:
+[VEP](https://www.ensembl.org/Multi/Tools/VEP) is a tool that determines the effect of genetic variants. 
 
-```
-convert2annovar.pl  -format vcf4 AS_1.raw.flag.vcf \
-   -outfile AS_1.raw.flag.annovar
-```
+Create a filtered file from ``AS_1.gatk.raw.flag.vcf`` containing only the variants that have passed our filtering thresholds (you can also skip the header if you like as the program only reads the mutations), save it as ``AS_1.gatk.raw.flag.filtered.vcf``.
 
-Then we annotate the positions with the use of several databases:
+Go to the [VEP's](https://www.ensembl.org/Tools/VEP) web interface. 
 
-```
-table_annovar.pl AS_1.raw.flag.annovar humandb \
-   -buildver hg19 \
-   -protocol dbsnp_137_gatk,knowngene,refGene,ljb2_all,phastConsElements46way,1000g2012apr_all,cosmic65 \
-   -operation f,g,g,f,r,f,f \
-   -outfile AS_1.gatk.raw.flag.table \
-   --nastring - \
-   --remove
-```
+By default the annotation will be done against the ``GRCh38`` version of the human genome, however in our case since the data was annotated with GRCh37, we need to change version. So go to the ``GRCh37 website``. _Note: Remember ALWAYS to work with the same organism version._
 
->Q. What kind of information are we adding to our mutations? [Here](http://annovar.openbioinformatics.org/en/latest/user-guide/download/) you can find some information, would there be any other databases
-we should be using?
+Upload the file that you just created (``AS_1.gatk.raw.flag.filtered.vcf``) and select ``Refseq transcripts`` under _``Transcript database to use``_. Good if you name the job according to the ``Sample ID``.
 
-Inspect ``AS_1.tsv``
+Have a look at the ``Additional configurations``, here you can customize what kind of annotation you will be adding to your mutations. For the time being you can ``Run`` the analysis with the default values.
 
-Here are some useful values:
+Annotate also the other two samples. Usually the annotation is quick, let's hope there are not a lot of jobs run while we do the annotation!
 
-| Column         | Description                                                                              |
-|----------------|------------------------------------------------------------------------------------------|
-| DP             | Depth                                                                                    | 
-| FS             | Fisher strand                                                                            |
-| QD             | Quality by Depth                                                                         |
-| MQ             | Mapping quality                                                                          |
-| GT             | Genotype                                                                                 |
-| AD             | Allele depth                                                                             |
-| GQ             | Genotype quality                                                                         |
-| MITO_LOC       | indicates if the protein is a mitochondrial protein                                      |
-| SIFT           | D = damaging, T = tolerated                                                              |
-| HDIV           | D = probably damaging, P = possibly damaging, B = benign                                 |
-| HVAR           | D = probably damaging, P = possibly damaging, B = benign                                 |
-| LRT            | D = deleterious, N = Neutral , U = Unknown                                               |
-| MutationTaster | A=disease_causing_automatic, D=disease_causing, N=polymorphism, P=polymorphism_automatic |            
-| phyloP100way   | the higher the value the more conserved is the aminoacid in other organisms              |
+Once the jobs are done, have a look at the results. You will see:
 
-This is how you read the ``AAChange`` column:
-	
-	PGM1:NM_001172818:exon2:c.A316G:p.I106V,PGM1:NM_002633:exon2:c.A262G:p.I88V
+* Job details
+* Summary statistics
+* Results preview, where you can
+   * _Inspect the results using the web interface._ Although this seems tempting, sometimes the service is quite slow!
+   * _Filter, based on different thresholds/categories._ Ideally, we would use this tool to only download interesting mutations, however it is also quite slow!
+   * _Download the information_, either in ``VCF``, ``VEP`` or ``TXT`` format as well as query BioMart and extract any information based on either the mutations or the genes to which they belong. 
 
-	PGM1 -> Gene name
-		NM_001172818 => Transcript ID_1
-			exon2 => exon where the mutation is found
-				c.A316G => in the DNA, at position 316 the reference base A is changed to an G
-				p.I106V => in the protein, at positon 106 the reference aminoacid I is changed to a V
-	PGM1 => Gene name
-		NM_002633 => Transcript ID_2
-			exon2 => exon where the mutation is found	
-				A262G => in the DNA, at position 262 the reference base A is changed to a G
-				p.I88V => in the protein, at position 88 the reference aminoacid I is changed to a V
-	
+>Q. What are the most common variants in terms of ``Consequences`` ? How many genes harbor variants in each sample?
+
 ## Variant filtering
 
+To speed up the analysis, download the ``TXT`` annotation files of the three samples (this format is easier to work with, but you are more than welcome to work with any of the other formats). Remember to add the ``Sample ID`` in the name of the file.
+
+Ideally we would use _Unix_ commands or _R_ to facilitate the filtering and comparison of samples. If you know any of these tools give it a try, otherwise just open the files in Excel. 
+
+Inspect ``AS_1_annotation.txt``.
+
+__Note: Remember that Excel is famous for converting numbers or gene names into dates, so instead of directly open the file:__
+
+* Open an blank workbook in Excel
+* Go to ``File`` -> ``Open``
+* Select ``AS_1_annotation.txt``
+* The ``Text Import Wizard`` will open
+* Under ``Choose the file type that best describes your data`` select __``Delimited``__
+* Click ``Next``
+* Under ``Delimiters`` tick __``Tab``__
+* Click ``Next``
+* Under ``Data preview`` select the column __``Symbol``__ 
+* Under ``Column data format`` select __``Text``__ 
+* Set the columns __``Exon``__ and __``Intron``__ also to __``Text``__
+* Click ``Finish``
+
+Familiarize yourself with the annotated file.
+
 With all this information, it is possible to narrow down the list of 
-mutations to a handful of SNPs. Filter each sample (``AS_1.tsv`` and ``AS_2.tsv``)
+mutations to a handful of SNPs. Open ``AS_2_annotation.txt`` and ``AS_ctrl_annotation.txt`` and start filtering and comparing.
 
 >Q. Which are your candidate genes? What was your filtering strategy?
 
@@ -85,4 +75,5 @@ you may want to load ``AS_2.gatk.raw.flag.vcf``, ``AS_ctrl.gatk.raw.flag.vcf``, 
 ***
 
 _Developed by Marcela Dávila, 2010._
-_Modified by Marcela Dávila, 2017_
+_Modified by Marcela Dávila, 2017._
+_Modified by Marcela Dávila, 2021._
