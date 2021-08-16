@@ -102,7 +102,7 @@ The last step before dimensional reduction is scaling the data so that the mean 
 variation such as SCTransform but the basic ScaleData function is used for simplicity.
 
 ```r
-sceDataSub <- ScaleData(sceDataSubset, features=rownames(sceDataSubset))
+sceDataSubset <- ScaleData(sceDataSubset, features=rownames(sceDataSubset))
 ```
 
 ***
