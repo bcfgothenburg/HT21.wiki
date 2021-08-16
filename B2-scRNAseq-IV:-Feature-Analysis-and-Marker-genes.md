@@ -9,7 +9,7 @@ the transcriptomic profiling of the MEC data.
 
 ```r
 # Identify the top10 variable features
-top10 <-head(VariableFeatures(sceDataSubset1),10)
+top10 <-head(VariableFeatures(sceDataSubset),10)
 top10
 ```
 > Q. If you tried some different parameters in the previous steps (tex. different thresholds for nFeature_RNA, dimensions to use, resolution, etc.) are these features the same?
@@ -59,7 +59,7 @@ It is important to consider the research question when deciding how to visualize
 
 ```r
 # In our dataset, we pasted together the GeneName and EnsemblID so we will need to search for the name in our original dataset from above
-grep("^Krt18.*", rownames(sceDataSubset1), value=TRUE,perl=TRUE)
+grep("^Krt18.*", rownames(sceDataSubset), value=TRUE,perl=TRUE)
 
 VlnPlot(sceDataSubset, features="Krt18.ENSMUSG00000023043")
 
