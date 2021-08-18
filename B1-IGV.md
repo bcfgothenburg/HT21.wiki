@@ -43,7 +43,12 @@ In the viewer go to ``File -> Load from file`` and choose ``Exome.bam`` file.
 
 Zoom in to see the alignments.
 
-By right clicking you will find different options. Try each one of these coloring schemes and explain them:
+``Exome.bam`` track displays all the reads aligned to this position in the hg19 genome.  
+``Exome.bam coverage`` track displays the coverage 
+
+Hover over or click on one of the reads. You will see a window with read information including read name, mapping quality (MAPQ), position where the read is mapped, how different parts of the read is mapped (important when looking for structural variants), information where the mate is mapped etc.       
+
+By right clicking in the alignment track you will find different options. 
 
 ```
 - Color alignment by: 
@@ -53,6 +58,11 @@ By right clicking you will find different options. Try each one of these colorin
 
 - View as pairs
 ```
+- ``insert size``- the length of DNA/RNA between the adapters, includes read1, read2 and the inner distance.  
+ ``red`` reads indicates inferred insertion site larger than expected.
+ ``blue`` read indicates inferred insertion site smaller than expected.
+
+- ``read strand
 Browse the alignments
 
 >Q. Are you able to identify any SNPs? How are deletions/insertions depicted?
