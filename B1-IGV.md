@@ -62,7 +62,12 @@ By right clicking in the alignment track you will find different options.
  ``red`` reads indicates inferred insertion site larger than expected.
  ``blue`` read indicates inferred insertion site smaller than expected.
 
-- ``read strand
+- ``read strand``- ``red``indicates reads in positive strand 5'->3', and ``blue`` the negative strand.
+
+- ``first-of-pair stand``- Useful for directional RNA libraries. ``red`` shows the read or read pair with forward read first and ``blue`` for read and read pairs with reverse read first.
+
+- ``view as pairs``- will link pairs together displayed with a band connecting them.      
+ 
 Browse the alignments
 
 >Q. Are you able to identify any SNPs? How are deletions/insertions depicted?
