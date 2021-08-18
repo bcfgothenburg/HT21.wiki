@@ -3,7 +3,7 @@ _Course: HT21 Bioinformatics 2 (SC00038)_
 
 **The aim of these exercises is to introduce you to the Integrative Genome Viewer (IGV) so you can visualize sequencing data as well as some common statistics.**
 
->Provide answers to questions that are marked with 'Q'.
+>Provide answers to questions that are marked with 'Q' and include figures (screenshots) when needed.
    
 ***
 <p  align="center">
@@ -123,6 +123,8 @@ let you see the different splice variants.
 
 >Q. Can you find splice variants that are not targeted? Are microRNAs or other non-coding RNAs targeted?
 
+#### RNAseq
+
 Now load ``RNAseq.bam`` and ``RNAseq.bam.tdf``
 
 Adjust the height for the ``tdf`` tracks, this is useful when you want to compare the coverage of several samples. Select both tracks and right-click on one of them, then select ``Set data range`` and set a ``Max`` value. 
@@ -131,7 +133,24 @@ Adjust the height for the ``tdf`` tracks, this is useful when you want to compar
 
 >Q. Are there genes targeted in the exome data that are not expressed? What about expressed regions not covered by the exome data?
 
+#### RNAseq and splice junctions
 
+You probably see a lot of light blue bands connection reads in the RNAseq alignment track. This indicates that parts of an read map to one location in the reference genome and the other part of the read map to another location.
+Look at splice junctions track by right clicking in the RNAseq alignment track and click ``Show Splice Junction track``. This track is a visual representation of breaks in read coverage due to splice junctions. ``red`` junctions are on the plus strand and ``blue`` on the negative strand. The thickness are proportional with the number of reads spanning a given splice junction. Click on a specific splice junction to see information about how many reads spanning this specific junction.  
+
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/IGV_splice_junction.png " width="100%"></p>
+
+*** 
+
+You can right click in the Splice junction track and select expanded to see all splice junctions covering the same region. 
+
+Make sure you have the RefSeq track expanded. 
+
+>Q. Are you able to identify a region where we have splice variants? Take a screenshot. 
+
+  
  
 ***
 ### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
