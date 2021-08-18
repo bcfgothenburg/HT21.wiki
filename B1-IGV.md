@@ -144,7 +144,7 @@ Look at splice junctions track by right clicking in the RNAseq alignment track a
 
 *** 
 
-You can right click in the Splice junction track and select expanded to see all splice junctions covering the same region. 
+You can ``right click`` in the ``Splice junction track`` and select ``Expanded`` to see all splice junctions covering the same region. 
 
 Make sure you have the RefSeq track expanded. 
 
