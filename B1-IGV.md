@@ -72,7 +72,9 @@ Browse the alignments.
 
 >Q. Are you able to identify any reads with an insertion site larger than expected? Take a screenshot with the read pair linked.
 
-Expect from reads, you can also view nucleotides. When zooming in, you can see the reference sequences. If any base in the reads do not match the reference sequence it will be colored. 
+#### SNP
+
+Expect from reads, you can also view nucleotides. When zooming in, you can see the reference sequences. If any base in the reads do not match the reference sequence it will be coloured. 
   
 ***
 <p  align="left">
@@ -80,7 +82,20 @@ Expect from reads, you can also view nucleotides. When zooming in, you can see t
 
 ***
 
+Click on the stack in coverage track where you can see coloured nucleotides. The window that pops up include information about how many reads are mapped to this position and what nucleotides are represented. 
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp2.png " width="20%"></p>
+
+***
+
 Browse the alignments
+
+>Q. Are you able to identify any heterogeneous SNP (about half of the neucleotides differ from the reference)? Take a screenshot.  
+
+#### Insertions and deletions
+
+
 
 >Q. Are you able to identify any SNPs? How are deletions/insertions depicted?
 
