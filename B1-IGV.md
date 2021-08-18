@@ -74,7 +74,10 @@ Browse the alignments.
 
 #### SNP
 
-Expect from reads, you can also view nucleotides. When zooming in, you can see the reference sequences. If any base in the reads do not match the reference sequence it will be coloured. 
+As you have noted, you need to zoom in quite a bit in order to see any alignment/coverage. To overcome this, let's generate a coverage track. Go to ``Tools -> Run igvtools``, select ``count``. Then select ``Exome.bam`` and click ``Run``. This will create a ``tdf`` file, a pre-processed file for faster display. 
+Load ``Exome.bam.tdf`` once you have it. Now if you zoom out, you will be able to identify regions with coverage.
+
+Except from reads, you can also view nucleotides. When zooming in, you can see the reference sequences. If any base in the reads do not match the reference sequence it will be highlighted in a different color. 
   
 ***
 <p  align="left">
@@ -95,18 +98,27 @@ Browse the alignments
 
 #### Insertions and deletions
 
+* Insertions - are viewed as an ``purple I``. Hover over or click the I to see the inserted bases.  
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_insertion.png " width="30%"></p>
 
+***
 
->Q. Are you able to identify any SNPs? How are deletions/insertions depicted?
+>Q. Are you able to identify any insertions? Take a screenshot displaying the inserted bases.
 
-As you have noted, you need to zoom in quite a bit in order to see 
+* Deletions - are displayed with a black bar spanning the deleted region. 
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_deletion.png " width="30%"></p>
 
-any alignment/coverage. To overcome this, let's generate a coverage track. Go to ``Tools -> Run igvtools``, select ``count``. Then select ``Exome.bam`` and click ``Run``. This will create a ``tdf`` file, a pre-processed 
-file for faster display.
- 
-Load ``Exome.bam.tdf`` once you have it. Now if you zoom out, you will be able to identify regions with coverage.
+***  
 
-You can also ``right-click`` on the ``RefSeq Genes`` track, and select ``Expanded``. This will 
+>Q. Are you able to identify any deletions? What sequence has been deleted? Take a screenshot.
+
+#### Splice variants
+
+You can ``right-click`` on the ``RefSeq Genes`` track, and select ``Expanded``. This will 
 let you see the different splice variants.
 
 >Q. Can you find splice variants that are not targeted? Are microRNAs or other non-coding RNAs targeted?
