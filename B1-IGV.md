@@ -72,7 +72,7 @@ Browse the alignments.
 
 >Q. Are you able to identify any reads with an insertion site larger than expected? Take a screenshot with the read pair linked.
 
-SNPs  
+Expect from reads, you can also view nucleotides. When zooming in, you can see the reference sequences. If any base in the reads do not match the reference sequence it will be colored.    
 
 Browse the alignments
 
