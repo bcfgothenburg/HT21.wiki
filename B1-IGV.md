@@ -83,4 +83,4 @@ Adjust the height for the ``tdf`` tracks, this is useful when you want to compar
 ### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
 ***
 
-_Developed by Marcela Dávila, 2017_
+_Developed by Marcela Dávila, 2017. Modified by Vanja Börjesson, 2021_
