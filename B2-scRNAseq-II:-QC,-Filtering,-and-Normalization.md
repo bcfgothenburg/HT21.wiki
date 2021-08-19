@@ -1,7 +1,8 @@
 _Course: HT21 Bioinformatics 2 (SC00038)_
 <hr>
 
-In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files. There are
+In this section, you will follow the typical steps in the preprocessing of scRNAseq data for downstream analysis and interpreting the quality metrics. There are many single cell RNA data analysis tools available both in and outside of R. Some popular R packages include SingleCellExperiment, Monocle, slingshot, scater and the current standard for single cell analysis which we will use today is
+[Seurat](https://satijalab.org/seurat/), This practical follows a similar workflow to what is outlined in the Seurat vignettes.
 
 > Copy/paste the following code but try to understand what each line is doing
 
@@ -23,7 +24,7 @@ sce <- BachMammaryData(samples= c("NP_1", "NP_2", "G_1", "G_2", "L_1", "L_2", "P
 sce
 ```
 
-Seurat has interoperability with different single cell data formats, in this case with a SingleCellExperiment object. If we were to try to convert our dataset directly we would see an error since our dataset is raw counts only.
+Seurat has interoperability between different single cell data formats, in this case with a SingleCellExperiment object. If we were to try to convert our dataset directly we would see an error since our dataset is raw counts only.
 In order to use our SingleCellExperiment data with Seurat, we need to create an assay for logcounts.
 
 ```r
@@ -44,7 +45,7 @@ Now we can follow the standard pre-processing workflow for scRNA-seq data in Seu
 
 ## QC and Filtering
 
-First we must select and filter cells from the dataset using some QC Metrics that are commonly used in single cell analysis with Seurat such as the number of unique genes in each, the total number of molecules within each cell, and the percentage of reads that are mito$
+First we must select and filter cells from the dataset using some QC Metrics that are commonly used in single cell analysis with Seurat such as the number of unique genes in each, the total number of molecules within each cell, and the percentage of reads that are mitochondrial
 
 ```r
 # Calculate the percentage of reads that map to the mitochondrial genome.
