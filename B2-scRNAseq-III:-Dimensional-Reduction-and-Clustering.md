@@ -41,10 +41,7 @@ sceDataSubset <- FindNeighbors(sceDataSubset, dims = 1:15)
 sceDataSubset <- FindClusters(sceDataSubset, resolution = 0.5)
 ```
 
->Q. Try using different parameters for both dimensions and resolution. Do the results look different?
-
 ## Non-linear Dimensional Reduction
-
 
 tSNE and UMAP are two non-linear dimensionality reduction algorithms that are typically used following PCA to place similar cells together and reduce
 in the dimension space based on the PCs identified previously.
@@ -52,22 +49,30 @@ in the dimension space based on the PCs identified previously.
 ```r
 # Non-linear reduction
 sceDataSubset <- RunUMAP(sceDataSubset, dims=1:15)
+sceDataSubset <- RunTSNE(sceDataSubset, dims=1:15)
 
 # Visualize the seurat clusters
 DimPlot(sceDataSubset,reduction="umap")
+DimPlot(sceDataSubset,reduction="tsne")
 ```
 
 >Q. How many clusters do you get using the parameters outlined above? Going back to the paper, did you identify the same amount of clusters?
 > If not, what parameters do you think could result in more similar output?
 
+>Q. Try using different parameters for both dimensions and resolution. Do the results look different?
+
+
 To visualize the separation of cells by condition, we would need to change the current active identity as shown below.
 
 ```r
 # Change identity to the conditions
-Idents(sceDataSubset) <- "seurat_clusters"
+Idents(sceDataSubset) <- "Condition"
 
 # Visualize the seurat clusters
 DimPlot(sceDataSubset)
+
+# Return Idents to seurat_clusters for rest of analysis
+Idents(sceDataSubset) <- "seurat_clusters"
 ```
 
 >Q. Given the above plot, do you think the parameters used for variable features, dimensional reduction and clustering accurately represent the
