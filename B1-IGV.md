@@ -32,11 +32,11 @@ As we know, ``FastQC`` provides us with some statistics to do some quality contr
 
 Start the ``FastQC`` analysis of the ``Exome.bam`` file. This will take a while, so in the meantime gave a look at the ``Exome_fastqc.html`` that we already processed: 
 
->Q. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Length Distribution, Sequence Duplication Levels and Adapter Content
+>Q1. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Length Distribution, Sequence Duplication Levels and Adapter Content
 
 Have look at ``RNAseq_fastqc.html``.
 
->Q. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Length Distribution, Sequence Duplication Levels and Adapter Content
+>Q2. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Length Distribution, Sequence Duplication Levels and Adapter Content
 
 <!-- Both are ok. RNAseq has lower sequencing quality but still usable. Typical graphs for both. -->
 
@@ -59,13 +59,13 @@ samtools idxstats Exome.bam > Exome.bam.idxstats
 
 Open in a text editor the ``Exome.bam.flagstat`` and ``Exome.bam.idxstats``. Inspect them and understand the different numbers, [here](http://www.htslib.org/doc/samtools.html) you can find some help.
 
->Q. Which chromosome has more sequencing data? 
+>Q3. Which chromosome has more sequencing data? 
 <!-- chr19 covered ~5.36 times ; 100 * 3173460 / 59128983; reads / chr_length -->
 
->Q. What does "properly paired" mean?
+>Q4. What does "properly paired" mean?
 <!--that the pairs face each other R1→  ←R2-->
 
->Q. Which percentage of reads may be used to predict fusion genes?
+>Q5. Which percentage of reads may be used to predict fusion genes?
 
 <!--100* 92162/51199021 = 0.18% ; mate mapped to a different chr (mapQ>=5) / total reads
 You could use 110960 from “with mate mapped to a different chr” but some of those have a really low mapping quality.-->
@@ -84,7 +84,7 @@ In the the **Search box**, type ``chr10:76,150,047-76,163,384``. This will zoom 
 
 As you can remember the **Exome.bam track** displays all the reads aligned to this position in the hg19 genome. And the **Exome.bam coverage track** displays the coverage (the sum of all the reads).
 
->Q. Which gene are we looking at? specifically which exons?
+>Q6. Which gene are we looking at? specifically which exons?
 
 <!--ADK, exons 5 and 6-->
 
@@ -120,7 +120,7 @@ distance.<br>
 
 - ``view as pairs``- Link pairs together displayed with a band connecting them.      
 
->Q. Find a region with an read displaying an insert size larger than expected. Take a screenshot with the read pair linked. Hint: Remember to browse the alignment.
+>Q7. Find a region with an read displaying an insert size larger than expected. Take a screenshot with the read pair linked. Hint: Remember to browse the alignment.
 <!--chr7:134,641,572-134,660,775 -->
 
 ### Single Nucleotide Variants 
@@ -151,7 +151,7 @@ As we will see later, mismatching nucleotides between the reference and the samp
 
 ***
 
->Q. Browse the alignments and identify any heterozygous SNV, where about half of the nucleotides differ from the reference. Take a screenshot.  
+>Q8. Browse the alignments and identify any heterozygous SNV, where about half of the nucleotides differ from the reference. Take a screenshot.  
 
 ### Insertions and deletions
 
@@ -164,7 +164,7 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 ***
 
->Q. Identify any insertion and take a screenshot displaying the inserted bases.
+>Q9. Identify any insertion and take a screenshot displaying the inserted bases.
 
 * Deletions - are displayed with a black bar spanning the deleted region: 
 ***
@@ -173,7 +173,7 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 ***  
 
->Q. Identify any deletion and take a screenshot. What sequence has been deleted? 
+>Q10. Identify any deletion and take a screenshot. What sequence has been deleted? 
 
 ### Splice variants
 
@@ -182,9 +182,9 @@ Alternative splicing is an alternative splicing process during gene expression t
 * ``right-click`` on the **RefSeq Genes track**
 * Select ``Expanded``
 
->Q. Browse the alignment and identify a gene, where not all its splice variants are targeted (not sequenced)? 
+>Q11. Browse the alignment and identify a gene, where not all its splice variants are targeted (not sequenced)? 
 
->Q. Are microRNAs or other long non-coding RNAs targeted? Hint: Remember that microRNAs are annotated as ``mir-..`` and lncRNA are annotated as ``lnc...``. You could of course google some names.
+>Q12. Are microRNAs or other long non-coding RNAs targeted? Hint: Remember that microRNAs are annotated as ``mir-..`` and lncRNA are annotated as ``lnc...``. You could of course google some names.
 
 <!--cenpj, mib1, lncsrlr-->
 
@@ -199,13 +199,13 @@ Adjust the height for the **tdf tracks**, this is useful when you want to compar
 * Select ``Set data range`` 
 * Set a ``Max`` value
 
->Q. What differences do you see between the ``Exome.bam`` and the ``RNAseq.bam`` alignments?
+>Q13. What differences do you see between the ``Exome.bam`` and the ``RNAseq.bam`` alignments?
 
 <!--the most obvious difference is how the reads are mapped, non-gapped (DNAseq) and gapped (RNAseq). -->
 
->Q. Are there genes targeted in the exome data that are not expressed? Take a snapshot of one of these regions.
+>Q14. Are there genes targeted in the exome data that are not expressed? Take a snapshot of one of these regions.
 
->Q. What about expressed regions not covered by the exome data? Take a snapshot of one of these regions.
+>Q15. What about expressed regions not covered by the exome data? Take a snapshot of one of these regions.
 
 ### RNAseq and splice junctions
 
@@ -235,7 +235,7 @@ To see all splice junctions covering the same region:
 
 Make sure you have the **RefSeq track** expanded. 
 
->Q. Identify a region where we have splice variants and take a screenshot showing the splice junctions.
+>Q16. Identify a region where we have splice variants and take a screenshot showing the splice junctions.
 
 ### Well done! now you can visualize and inspect NGS sequencing data!  
  
