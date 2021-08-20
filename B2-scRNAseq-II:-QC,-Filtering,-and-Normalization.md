@@ -2,7 +2,7 @@ _Course: HT21 Bioinformatics 2 (SC00038)_
 <hr>
 
 In this section, you will follow the typical steps in the preprocessing of scRNAseq data for downstream analysis and interpreting the quality metrics. There are many single cell RNA data analysis tools available both in and outside of R. Some popular R packages include ``SingleCellExperiment``, ``Monocle``, ``slingshot``, ``scater`` and the current standard for single cell analysis which we will use today is
-[Seurat](https://satijalab.org/seurat/), This practical follows a similar workflow to what is outlined in the [Seurat vignettes](https://satijalab.org/seurat/articles/get_started.html).
+[Seurat](https://satijalab.org/seurat/). This practical follows a similar workflow to what is outlined in the [Seurat vignettes](https://satijalab.org/seurat/articles/get_started.html).
 
 > Copy/paste the following code but try to understand what each line is doing
 
@@ -26,7 +26,7 @@ sce <- BachMammaryData(samples= c("NP_1", "NP_2", "G_1", "G_2", "L_1", "L_2", "P
 sce
 ```
 
-Take a look at the imported data, let's look a some attributes of the dataset:
+Let's look a some attributes of the dataset:
 
 * ``dim`` tells you the rows and columns of the dataset
 * ``rownames`` shows the name of the gene that is being quantified
@@ -38,11 +38,9 @@ Take a look at the imported data, let's look a some attributes of the dataset:
 >Q. What are the different conditions we are testing? Hint: use ``unique(sce$Condition)``
 <!--[1] "Nulliparous"     "Gestation"       "Lactation"       "Post-involution"-->
 
-As you have noted, we have 2 samples per condition.
->Q. Are these samples ``technical`` or ``biological`` replicates?
-<!--biological-->
 
-Seurat has interoperability between different single cell data formats, in this case with a ``SingleCellExperiment object``. If we were to try to convert our dataset directly we would see an error since our dataset is raw counts only.
+
+``Seurat`` has interoperability between different single cell data formats, in this case with a ``SingleCellExperiment object``. If we were to try to convert our dataset directly we would see an error since our dataset is raw counts only.
 In order to use our ``SingleCellExperiment`` data with ``Seurat``, we need to create an assay for ``logcounts``. 
 This is a typical example of data wrangling!
 
@@ -60,13 +58,13 @@ sce@assays@data@listData[["logcounts"]][8:18,1:5]
 head(rownames(sce))
 
 # Replace Ensembl IDs with GeneName and EnsemblID
-rownames(sce) <- paste0(rowData(sce)$Symbol,".", rowData(sce)$Ensembl)
+rownames(sce) <- paste0(rowData(sce)$Symbol, ".", rowData(sce)$Ensembl)
 
 # Modified gene annotation
 head(rownames(sce))
 
 # Convert SingleCellExperiment object to SeuratObject
-sce.to.seurat <- as.Seurat(sce, counts="counts", data="logcounts")
+sce.to.seurat <- as.Seurat(sce, counts = "counts", data = "logcounts")
 sce.to.seurat
 
 # Create the standard RNA assay object from your counts
@@ -89,13 +87,14 @@ First we must select and filter cells from the dataset using some QC Metrics tha
 
 ```r
 # Calculate the percentage of reads that map to the mitochondrial genome.
-sce.to.seurat[["percent.mt"]] <- PercentageFeatureSet(sce.to.seurat,pattern="^mt.")
+sce.to.seurat[["percent.mt"]] <- PercentageFeatureSet(sce.to.seurat, pattern = "^mt.")
 head(sce.to.seurat[["percent.mt"]])
  
 # Visualize the QC metrics in order to determine the appropriate thresholds for removing unwanted cells.
-VlnPlot(sce.to.seurat, features = c("nCount_RNA","nFeature_RNA", "percent.mt"), ncol=3)
+VlnPlot(sce.to.seurat, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
 
-# OPTIONAL: If the above seems unclear, the FeatureScatterPlot is another way to visualize the QC metrics
+# OPTIONAL
+# If the above seems unclear, the FeatureScatterPlot is another way to visualize the QC metrics
 FeatureScatter(sce.to.seurat, feature1 = "nCount_RNA", feature2 = "percent.mt")
 FeatureScatter(sce.to.seurat, feature1 = "nCount_RNA", feature2 = "nFeature_RNA")
 ```
@@ -133,21 +132,21 @@ Run the following code replacing the values you chose under ``# Thresholds``. Re
 # Thresholds
 # MAX_nFeature = <add_your_threshold_here>
 # MIN_nFeature = <add_your_threshold_here>
-# MAX_nCount = <add_your_threshold_here>
-# MIN_nCount = <add_your_threshold_here>
+# MAX_nCount   = <add_your_threshold_here>
+# MIN_nCount   = <add_your_threshold_here>
 MAX_percent.mt = <add_your_threshold_here>
 
 # Use your suggested thresholds for the QC metrics to subset the data without the unwanted cells.
 sceDataSubset <- subset(sce.to.seurat, 
-                        subset = percent.mt < MAX_percent 
-                        #  & nFeature_RNA > MIN_nFeature  
-                        #  & nFeature_RNA < MAX_nFeature
-                        #  & nCount_RNA > MIN_nCount
-                        #  & nCount_RNA < MAX_nCount 
+                        subset = percent.mt < MAX_percent.mt 
+                            #  & nFeature_RNA > MIN_nFeature  
+                            #  & nFeature_RNA < MAX_nFeature
+                            #  & nCount_RNA > MIN_nCount
+                            #  & nCount_RNA < MAX_nCount 
                         )
 sceDataSubset
 
-VlnPlot(sceDataSubset, features = c("nCount_RNA","nFeature_RNA", "percent.mt"), ncol=3)
+VlnPlot(sceDataSubset, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
 ```
 Once you are satisfied with your thresholds you should know that the standard by ``Seurat`` for filtering cells suggests: **feature counts over 2,500 or less than 200 and cells that have more than 5% mitochondrial counts**. 
 
@@ -182,7 +181,7 @@ Once we have removed unwanted cells we next normalize the data:
 sceDataSubset[["originalexp"]]@data[8:18,1:5]
 
 # The default values are provided here for clarity
-sceDataSubset <- NormalizeData(sceDataSubset, normalization.method="LogNormalize", scale.factor=10000)
+sceDataSubset <- NormalizeData(sceDataSubset, normalization.method = "LogNormalize", scale.factor = 10000)
 
 # Normalized values 
 sceDataSubset[["originalexp"]]@data[8:18,1:5]
@@ -196,7 +195,7 @@ In order to shrink the data further for downstream analysis and highlight biolog
 however, different methods can be useful depending on the research question:
 
 ```r
-sceDataSubset <- FindVariableFeatures(sceDataSubset, selection.method="vst", nfeatures=2000)
+sceDataSubset <- FindVariableFeatures(sceDataSubset, selection.method = "vst", nfeatures = 2000)
 
 # Identify the 10 most highly variable genes
 top10 <- head(VariableFeatures(sceDataSubset), 10)
