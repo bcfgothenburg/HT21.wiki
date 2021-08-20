@@ -94,7 +94,7 @@ Zoom in one of these genes. <br>On the tool bar, find and click the ``Define a R
 
 ## Gene quantification (HTSeq)
 
-Counting reads that map to a gene may sound trivial. [HTseq](http://htseq.readthedocs.io/en/master/count.html), a python package that help us to process data from high-throughput sequencing assays, has a nice [figure](https://htseq.readthedocs.io/en/release_0.11.1/count.html) illustrating different cases. 
+Counting reads that map to a gene may sound trivial. [HTseq-count](http://htseq.readthedocs.io/en/master/count.html), a python package that help us to process data from high-throughput sequencing assays, has a nice [figure](https://htseq.readthedocs.io/en/master/_images/count_modes.png) illustrating different cases. 
 
 >Q. Would you prefer any of the 3 modes (union, intersection_strict, intersection_nonempty) as counting strategy? Why?
 
