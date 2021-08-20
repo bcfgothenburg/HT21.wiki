@@ -120,10 +120,16 @@ There are genes that have very low counts across all the samples, these can't be
 
 ```r
 # checking how many genes have 
+nrow(res)
+
+# checking how many genes have NA
 sum(is.na(res$padj))
 
 # removing the NA padj
 res <- res[ ! is.na(res$padj), ]
+
+# checking how many genes have 
+nrow(res)
 ```
 
 >Q. How many genes were removed?
