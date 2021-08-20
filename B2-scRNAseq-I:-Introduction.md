@@ -67,7 +67,7 @@ scRNAseq counts from the standard CellRanger pipeline will provide you with the 
 
 ***
 ### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC,-Filtering,-and-Normalization)
-### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/BioinformaticsII)
+### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II)
 ***
 
 _Developed by Alina Orozco, 2021._
