@@ -11,22 +11,26 @@ The first step in reducing the dimensionality of your data is a PCA using the va
 # Current reductions
 sceDataSubset@reductions
 
-sceDataSubset <- RunPCA(sceDataSubset, features=VariableFeatures(sceDataSubset))
+sceDataSubset <- RunPCA(sceDataSubset, features = VariableFeatures(sceDataSubset))
 
 # Current reductions
 sceDataSubset@reductions
 ```
 
-There are a few ways to visualize the cells and features in the PCA such as ``VizDimReduction(), DimPlot(), and DimHeatmap()`` which you can explore if you have time.
+There are a few ways to visualize the cells and features in the PCA such as ``VizDimReduction()``, ``DimPlot()``, and ``DimHeatmap()`` which you can explore if you have time.
 
 ```r
 # Visualize top genes associated with reduction components
 VizDimLoadings(sceDataSubset, dims = 1:4, reduction = "pca", nfeatures = 20)
 
 # 2D scatter plot of the dimensional reduction
-# OPTIONAL:you can use "Sample" instead of "Condition"
+DimPlot(sceDataSubset, 
+        reduction = "pca", 
+        split.by = "Condition")
+
+# OPTIONAL
+# you can use "Sample" instead of "Condition"
 # and group.by instead of split.by
-DimPlot(sceDataSubset, reduction = "pca", split.by = "Condition")
 
 # Heatmap featuring cells and genes sorted by their principal component scores
 DimHeatmap(sceDataSubset, dims = 6, cells = 100, balanced = TRUE, ncol = 3)
@@ -51,10 +55,12 @@ ElbowPlot(sceDataSubset, reduction = "pca")
 Finding the true dimensionality of a dataset can be challenging, it is an error and trial task. There is a statistical based method (``JackStrawPlot()``) that can give you a better idea of which PCs to select in more complex data analysis. It is a slow method so you can come back to it later on:
 
 ```r
-# OPTIONAL: Perform a statistical based PC ranking
-sceDataSubset <- JackStraw(sceDataSubset, num.replicate=100, dims = 20)
-sceDataSubset <- ScoreJackStraw(sceDataSubset, dims = 1:20)
-JackStrawPlot(sceDataSubset, dims = 1:15, reduction="pca", xmax=0.5,ymax= 1)
+# OPTIONAL
+# Perform a statistical based PC ranking
+
+#sceDataSubset <- JackStraw(sceDataSubset, num.replicate = 100, dims = 20)
+#sceDataSubset <- ScoreJackStraw(sceDataSubset, dims = 1:20)
+#JackStrawPlot(sceDataSubset, dims = 1:15, reduction = "pca", xmax = 0.5, ymax = 1)
 ```
 
 ## Clustering
@@ -82,15 +88,15 @@ in the dimension space based on the PCs identified previously.
 
 ```r
 # Non-linear reduction
-sceDataSubset <- RunUMAP(sceDataSubset, dims=1:PC)
-sceDataSubset <- RunTSNE(sceDataSubset, dims=1:PC)
+sceDataSubset <- RunUMAP(sceDataSubset, dims = 1:PC)
+sceDataSubset <- RunTSNE(sceDataSubset, dims = 1:PC)
 
 # Current reductions
 sceDataSubset@reductions
 
 # Visualize the seurat clusters
-DimPlot(sceDataSubset,reduction="umap")
-DimPlot(sceDataSubset,reduction="tsne")
+DimPlot(sceDataSubset, reduction = "umap")
+DimPlot(sceDataSubset, reduction = "tsne")
 ```
 
 Going back to the [paper](https://www.nature.com/articles/s41467-017-02001-5)
