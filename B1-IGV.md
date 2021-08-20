@@ -211,6 +211,13 @@ Adjust the height for the **tdf tracks**, this is useful when you want to compar
 
 You probably see a lot of light blue lines connecting the reads in the **RNAseq alignment track**. This indicates that one part of a read maps to one location in the reference genome and the other part of the read maps to another location. For an RNAseq alignment, this is typically seen when one read expands between exons.
 
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_split_read.png " width="50%"></p>
+
+***  
+
+Now we are interested to see what gene splice variants this RNA is coding for. 
 Let's look a the **splice junctions track** (if you don't already see it):
 
 * ``right click`` in the **RNAseq alignment track**
@@ -235,7 +242,15 @@ To see all splice junctions covering the same region:
 
 Make sure you have the **RefSeq track** expanded. 
 
->Q16. Identify a region where we have splice variants and take a screenshot showing the splice junctions.
+In the figure below, you can see an example of data expressing several isoforms of the same gene. The splice junction in the blue box indicates that we have an isoform with exon2-exon4 (skipping exon3), that suggest that we have the variant ``A`` or ``E``. The splice junctions shown in the red box indicates that we have variants ``C`` or ``D``. To know which one, you need to inspect the whole gene.  
+
+***
+<p  align="left">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_isoforms.png " width="100%"></p>
+
+*** 
+
+>Q16. Identify a region where you can find several isoforms of the same gene (similar to the one above). Take a screenshot and write a short description of what variants you found.  
 
 ### Well done! now you can visualize and inspect NGS sequencing data!  
  
