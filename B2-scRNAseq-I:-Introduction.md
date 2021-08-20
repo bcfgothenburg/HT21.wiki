@@ -2,21 +2,19 @@
 
 > Your task is to identify clusters of genes with similar expression as well as possible marker genes for these clusters that could be significant for  mammary epithelial cell development.
 >
-> Write a report where you shortly describe the different steps taken to identify statistically significant genes, include any details you may consider important. Incorporate relevant graphical representations and your overall conclusions.
->
->> Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report
 
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/HT21/blob/main/clusters.png" width="80%"></p>
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/clusters.png" width="40%"></p>
 
 ***
 
-*Due to the limit in time, you won't be processing raw data, but rather interpreting the results from a pre-generated count data.  Throughout the practical, we include the command lines we have used in a linux environment to generate the output files.*
+*Due to the limit in time, you won't be processing raw data, but rather interpreting the results from a pre-generated count data.*
 
 ## The Data
 
-Today there are a number of sources for both raw single cell data and processed count data for running similar types of analysis available through [10X Genomics](https://support.10xgenomics.com/single-cell-gene-expression/datasets/) as well as other resources such as [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/experiments). The dataset that you will work with comes from the *scRNAseq* package from Bioconductor which contains gene-level counts for a collection of public scRNAseq datasets as SingleCellExperiment objects.
+Today there are a number of sources for both raw single cell data and processed count data for running similar types of analysis available through [10X Genomics](https://support.10xgenomics.com/single-cell-gene-expression/datasets/) as well as other resources such as [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/experiments). The dataset that you will work with comes from the ``scRNAseq package`` from Bioconductor which contains gene-level counts for a collection of public scRNAseq datasets as SingleCellExperiment objects (ready to be processed in ``R``).
+
 Specifically, we will work with mouse mammary gland single-cell RNAseq data from [Bach et al. (2017)](https://www.nature.com/articles/s41467-017-02001-5).
 Characterising mammary epithelial cells and their regulation during development is crucial for profiling breast cancer transcriptomics thus today we will explore the different developmental stages and the marker genes that might be distinguish as significant.
 
@@ -24,7 +22,7 @@ Characterising mammary epithelial cells and their regulation during development 
 <tr><th>features.tsv </th><th>barcodes.tsv</th></tr>
 <tr><td>
 
-|||
+|Ensembl ID|Gene symbol|
 |--|--|
 | ENSMUSG00000089699 | Gm1992  |
 | ENSMUSG00000102343 | Gm37381 |                              
@@ -36,7 +34,7 @@ Characterising mammary epithelial cells and their regulation during development 
 </td><td>
 
 
-|| 
+|Cell| 
 |--|
 |AAACCTGAGGCCATAG-1| 
 |AAACCTGCATCGGGTC-1|
@@ -53,15 +51,16 @@ Characterising mammary epithelial cells and their regulation during development 
 <tr><td>
 
 
-|||||||||||
-|--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-|0|0|0|5|1|0|2|1|0|0|
-|0|0|0|3|1|0|0|0|0|0|
-|1|0|0|0|0|1|10|0|0|1|
-|1|0|1|0|1|0|0|1|0|0|
-|0|1|0|0|671|8|0|0|0|0|
+||cell_1||cell_2|cell_3|cell_4|cell_5|...|cell_n-2|cell_n-1|cell_n|
+|:--|--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+|Gene_1|0|0|0|5|1|0|...|1|0|0|
+|Gene_2|0|0|0|3|1|0|...|0|0|0|
+|Gene_3|1|0|0|0|0|1|...|0|0|1|
+|Gene_4|1|0|1|0|1|0|...|1|0|0|
+|Gene_5|0|1|0|0|671|8|...|0|0|0|
 
 </td></tr> </table>
+
 
 
 scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above where the barcodes file contains cellular barcodes present in dataset, a feature file has the IDs of quantified genes, and a matrix file contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information provided in a slightly different format.
