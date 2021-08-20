@@ -63,7 +63,7 @@ Characterising mammary epithelial cells and their regulation during development 
 
 
 
-scRNAseq counts from the standard CellRanger pipeline will provide you with the files represented in the tables above where the barcodes file contains cellular barcodes present in dataset, a feature file has the IDs of quantified genes, and a matrix file contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information provided in a slightly different format.
+scRNAseq counts from the standard ``CellRanger pipelin``e will provide you with the files represented in the tables above where the ``barcodes file`` contains cellular barcodes present in dataset, a ``feature file`` has the IDs of quantified genes, and a ``matrix file`` contains the count values where rows are associated the gene IDs and columns correspond to the cellular barcodes. Since we are using data from a SingleCellExperiment object, we will have the same information provided in a slightly different format.
 
 ***
 ### Next: [scRNAseq II: QC, Filtering, and Normalization](https://github.com/bcfgothenburg/HT21/wiki/B2-scRNAseq-II:-QC,-Filtering,-and-Normalization)
