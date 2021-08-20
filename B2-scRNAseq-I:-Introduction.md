@@ -1,3 +1,6 @@
+_Course: HT21 Bioinformatics 2 (SC00038)_
+<hr>
+
 **The purpose of these exercises is to introduce you to the post-processing of scRNA-seq data. You will assess the quality of the data and filter accordingly. Then you will follow the current standard for expression analysis of scRNAseq data.**
 
 > Your task is to identify clusters of genes with similar expression as well as possible marker genes for these clusters that could be significant for  mammary epithelial cell development.
