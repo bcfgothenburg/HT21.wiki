@@ -44,7 +44,7 @@ head(cluster1.markers, n=5)
 
 Let's look at all the markers that define every cluster, but only at the positive markers.
 
-``r
+```r
 mce.markers <- FindAllMarkers(sceDataSubset, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25)
 mce.markers %>%
     group_by(cluster) %>%
@@ -66,6 +66,7 @@ VlnPlot(sceDataSubset, features="Krt18.ENSMUSG00000023043")
 # This same information can be visualized in our cluster map
 FeaturePlot(sceDataSubset, features="Krt18.ENSMUSG00000023043")
 ```
+
 >Q. Which cluster(s) appear to show the most expression for this feature? Does that match with the paper?
 
 To get an overview of all the markers we identified in our dataset, we can use a heatmap to visualize the top 20 markers for each cluster.
