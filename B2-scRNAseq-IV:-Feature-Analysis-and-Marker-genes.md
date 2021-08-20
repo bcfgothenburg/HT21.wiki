@@ -30,8 +30,8 @@ First we can look at all the features that identify ``cluster 1``,
 
 ```r
 # Require a feature to be detected at a minimum percent in either group of cells
-cluster1.markers <- FindMarkers(sceDataSubset, ident.1=1, min.pct=0.25)
-head(cluster1.markers, n=5)
+cluster1.markers <- FindMarkers(sceDataSubset, ident.1 = 1, min.pct = 0.25)
+head(cluster1.markers, n = 5)
 ```
 
 
@@ -42,7 +42,7 @@ mce.markers <- FindAllMarkers(sceDataSubset, only.pos = TRUE, min.pct = 0.25, lo
 
 mce.markers %>%
     group_by(cluster) %>%
-    top_n(n=2, wt=avg_log2FC)
+    top_n(n = 2, wt = avg_log2FC)
 mce.markers
 ```
 
