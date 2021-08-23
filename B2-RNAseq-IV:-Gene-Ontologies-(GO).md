@@ -34,16 +34,14 @@ We start by generating the topgo object looking at the ontology biological proce
 ```{R}
 
 ONT="BP"
-
 res_GO_BP <- new("topGOdata", description = "Leishmaniasis project", ontology =ONT, allGenes    = setNames(res$padj, rownames(res)), geneSel     = function(x) x<0.01,  nodeSize = 10, mapping = "org.Hs.eg.db", ID = "ensembl", annot = annFUN.org)
-
 res_GO_BP
 
 ```
 
 >Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
 
-The we performa a enrichment test using kolmogorv Smirnov. Which is the one to use when you have manimulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in TOPGO, here we use the default one, weigth01, which is a mixture of the methods elim (A method that goes throught the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and weight (that compares the significant scores to detect the most significant term in the hierachy).  
+Then we perform an enrichment test using kolmogorv Smirnov. This is the test to use use when you have manimulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, weigth01, which is a mixture of the methods elim (A method that goes throught the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and weight (that compares the significant scores to detect the most significant term in the hierachy).  
 
 ```{R}
 
@@ -77,7 +75,8 @@ printGraph(res_GO_BP, resultKS, firstSigNodes = 1, fn.prefix = "tGO", useInfo = 
 
 ```
 
-In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and how it is 
+In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and where it is located in the hierarchy. 
+
 Lets do the same analysis focusing at the Cellular component (CC). 
 
 ```{R}
@@ -109,7 +108,7 @@ res_GO_table_MF
 
 >Q. Which is the most significant Mulecular function we find? How significant is it based on the KS test?
 
-Lets merge the top 15 goterms from each group and view it in a table.
+Lets merge the top 15 goterms from each class and view it in a table.
 
 ```{R}
 
