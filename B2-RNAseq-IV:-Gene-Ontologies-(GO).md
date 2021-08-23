@@ -77,9 +77,8 @@ printGraph(res_GO_BP, resultKS, firstSigNodes = 1, fn.prefix = "tGO", useInfo = 
 
 ```
 
-In this graph you can see the significant GO-Term GO:0070126 mitochondrial translational termination in the red square below and which this term is positioned in the tree. 
-
-Lets do the same analysis but looking at the Cellular component (CC)
+In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and how it is 
+Lets do the same analysis focusing at the Cellular component (CC). 
 
 ```{R}
 
@@ -120,13 +119,12 @@ View(Results_Topgo)
 
 ```
 
->Q. Do you find any hits in the different go terms that are known to be linked to Leishmania?
+>Q. Do you find any hits in the different go terms that are known to be linked to Visceral leishmaniasis?
 
 
 ***
 ### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
-### Previous: [RNAseq II: QC and data preprocessing](https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-II:-QC-and-data-preprocessing)
+### Previous: [RNAseq III: Differential expression analysis](https://https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-III:-Differential-expression-analysis)
 ***
 
-_Developed by Marcela Dávila, 2013._
-_Modified by Marcela Dávila, 2017_
+
