@@ -24,8 +24,8 @@ First read in the result from the differential expression analysis.
 
 ```{R}
 
-res_ann<-read.table("VL_vs_Ctrl_DE.txt", header=T, sep="\t")
-head(res_ann)
+res<-read.table("VL_vs_Ctrl_DE.txt", header=T, sep="\t")
+head(res)
 
 ```
 
