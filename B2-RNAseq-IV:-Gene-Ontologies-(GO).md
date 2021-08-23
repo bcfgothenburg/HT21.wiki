@@ -71,7 +71,7 @@ Or save the plot directly to a pdf
 
 ```{R}
 
-printGraph(res_GO_BP, resultKS, firstSigNodes = 1, fn.prefix = "tGO", useInfo = "all", pdfSW = TRUE)
+printGraph(res_GO_BP, resultKS_BP, firstSigNodes = 1, fn.prefix = "tGO", useInfo = "all", pdfSW = TRUE)
 
 ```
 
