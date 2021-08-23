@@ -19,7 +19,8 @@ Load the following libraries:
 ```r
 library(DESeq2)
 library(pheatmap)
-library(biomaRt)
+library(AnnotationDbi)
+library(org.Hs.eg.db)
 ```
 Let's define the metadata for our samples, this will set the colors to be displayed in our graphs and define the grouping for the analysis:
 
@@ -47,7 +48,11 @@ Now we load the gene counts:
 
 ```r
 # Reading the sample information 
-counts <- read.table("geneCounts.txt", header=TRUE, row.names=1, sep="\t", as.is=TRUE)
+counts <- read.table("geneCounts.txt", 
+                     header=TRUE, 
+                     row.names=1, 
+                     sep="\t", 
+                     as.is=TRUE)
 head(counts)
 ```
 
@@ -55,7 +60,9 @@ And construct the main data object. The ``DESeqDataSetFromMatrix`` function cons
  
 ```r
 # Creating the DESeqDataSet
-dds <- DESeqDataSetFromMatrix(countData=counts, colData=conditionNames, design =~condition)
+dds <- DESeqDataSetFromMatrix(countData=counts, 
+                              colData=conditionNames, 
+                              design =~condition)
 head(dds)
 ```
 
@@ -77,7 +84,13 @@ sampleDist <- dist(t(assay(rld)))
 sampleDistMtx <- as.matrix(sampleDist)
 
 # Plotting the distances
-pheatmap(sampleDistMtx, cluster_rows=sampleDist, cluster_cols=sampleDist, main="Sample distances", fontsize_row=12, annotation_col=annotation_col, annotation_colors=annotation_colors)
+pheatmap(sampleDistMtx, 
+         cluster_rows=sampleDist, 
+         cluster_cols=sampleDist, 
+         main="Sample distances", 
+         fontsize_row=12, 
+         annotation_col=annotation_col, 
+         annotation_colors=annotation_colors)
 ```
 
 >Q. Is the clustering consistent with our different groups? 
@@ -107,11 +120,18 @@ Remember that since we are doing a lot of tests, as many as genes in our experim
 breaks=INSERT_A_NUMBER_HERE
 color=INSERT_A_COLOR_HERE
 borderColor=INSERT_A_BODER_COLOR_HERE
-hist(res$padj, breaks=breaks, col=color, border=borderColor, main="VL_vs_Ctrl", xlab="padj")
+hist(res$padj, 
+     breaks=breaks, 
+     col=color, 
+     border=borderColor,  
+     main="VL_vs_Ctrl", 
+     xlab="padj")
 
 # MA-plot
 foldChangeLimit=INSERT_THE_Y_LIMIT_VALUE_HERE
-plotMA(res, main="VL_vs_Ctrl", ylim=c(-foldChangeLimit,FoldChangeLimit))
+plotMA(res, 
+       main="VL_vs_Ctrl", 
+       ylim=c(-foldChangeLimit,FoldChangeLimit))
 ```
 
 >Q. What does the histogram tell you? What are the highest and lowest fold changes (approx) found in our dataset?
@@ -165,7 +185,11 @@ sig2heatmap <- assay(rld)[rownames(assay(rld))%in%rownames(res_sig),]
 sig2heatmap_Mean <- sig2heatmap - rowMeans(sig2heatmap)
 
 # Plotting
-pheatmap(sig2heatmap_Mean, main="VL_vs_Ctrl Significant DE genes (0.01)", annotation_col=annotation_col, annotation_colors=annotation_colors, show_rownames=FALSE)
+pheatmap(sig2heatmap_Mean, 
+         main="VL_vs_Ctrl Significant DE genes (0.01)", 
+         annotation_col=annotation_col, 
+         annotation_colors=annotation_colors, 
+         show_rownames=FALSE)
 ```
 
 >Q.  What does the heatmap tell you?
@@ -183,7 +207,10 @@ top2heatmap <- assay(rld)[rownames(assay(rld))%in%rownames(res_top),]
 top2heatmap_Mean <- top2heatmap - rowMeans(top2heatmap)
 
 # Plotting
-pheatmap(top2heatmap_Mean, main="VL_vs_Ctrl Significant DE genes (0.01)", annotation_col=annotation_col, annotation_colors=annotation_colors)
+pheatmap(top2heatmap_Mean, 
+         main="VL_vs_Ctrl Significant DE genes (0.01)", 
+         annotation_col=annotation_col, 
+         annotation_colors=annotation_colors)
 ```
 
 >Q. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated list? 
@@ -199,13 +226,10 @@ plotCounts(dds, gene="ENSG00000178752", intgroup="condition")
 Adding different types of identifiers to our significant genes help us to use web-based tools, especially when they require a specific identifier (different to the ones we have for instance). Let's use ``R`` this time! 
 
 ```r
-library(AnnotationDbi)
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install("org.Hs.eg.db")
-library(org.Hs.eg.db)
-
-res$symbol<-mapIds(org.Hs.eg.db, keys = row.names(res), column = "SYMBOL", keytype = "ENSEMBL")
+res$symbol<-mapIds(org.Hs.eg.db, 
+                   keys = row.names(res), 
+                   column = "SYMBOL", 
+                   keytype = "ENSEMBL")
 res_ann<-res
 head(res_ann)
 
@@ -214,7 +238,13 @@ head(res_ann)
 Now let's save our results to a text file. This file will used later on for the the GO and pathway analyses:
 
 ```r
-write.table(res_ann, file="VL_vs_Ctrl_DE.txt", col.names=TRUE, row.names=TRUE, sep="\t", quote=FALSE, na="NA")
+write.table(res_ann, 
+            file="VL_vs_Ctrl_DE.txt", 
+            col.names=TRUE, 
+            row.names=TRUE, 
+            sep="\t", 
+            quote=FALSE, 
+            na="NA")
 ```
 
 
