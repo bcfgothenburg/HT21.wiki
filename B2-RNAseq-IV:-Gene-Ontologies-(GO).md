@@ -43,17 +43,14 @@ res_GO_BP
 
 ```
 
+>Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
+
+The we performa a enrichment test using kolmogorv Smirnov. Which is the one to use when you have manimulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in TOPGO, here we use the default one, weigth01, which is a mixture of the methods elim (A method that goes throught the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and weight (that compares the significant scores to detect the most significant term in the hierachy).  
 
 
 
 
 
-
-
-
-Start ``R`` in your local computer.
-
->Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used? 
 
 
 
