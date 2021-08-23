@@ -7,7 +7,7 @@ The resulting gene list obtained of DE analysis can be very long and hard to int
 * Cellular component  -  A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function
 * Biological process  - A biological process represents a specific objective that the organism is genetically programmed to achieve
 
-You can read more about GO [here](http://geneontology.org/docs/ontology-documentation/)  
+You can read more about Gene Ontologies [here](http://geneontology.org/docs/ontology-documentation/)  
 
 In this part of the practical we will use our significant gene list from the differential expression analysis to perform a gene set enrichment analysis to find affected GO terms. 
 
