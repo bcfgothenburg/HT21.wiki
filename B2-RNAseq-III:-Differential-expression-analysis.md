@@ -120,6 +120,7 @@ Remember that since we are doing a lot of tests, as many as genes in our experim
 breaks=INSERT_A_NUMBER_HERE
 color=INSERT_A_COLOR_HERE
 borderColor=INSERT_A_BODER_COLOR_HERE
+
 hist(res$padj, 
      breaks=breaks, 
      col=color, 
@@ -131,7 +132,7 @@ hist(res$padj,
 foldChangeLimit=INSERT_THE_Y_LIMIT_VALUE_HERE
 plotMA(res, 
        main="VL_vs_Ctrl", 
-       ylim=c(-foldChangeLimit,FoldChangeLimit))
+       ylim=c(-foldChangeLimit,foldChangeLimit))
 ```
 
 >Q. What does the histogram tell you? What are the highest and lowest fold changes (approx) found in our dataset?
