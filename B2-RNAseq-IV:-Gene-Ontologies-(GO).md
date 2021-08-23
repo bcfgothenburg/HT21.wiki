@@ -16,7 +16,6 @@ In this part of the practical we will use our significant gene list from the dif
 First lets install the tool, if you don't have it already remove the hash and run the ``BioCManager``, otherwise go directly to loading the package using ``library``.  
 
 ```r
-
 #BiocManager::install("topGO")
 library(topGO)
 
@@ -25,17 +24,18 @@ library(topGO)
 First read in the result from the differential expression analysis.  
 
 ```r
-
+# Reading the data
 res<-read.table("VL_vs_Ctrl_DE.txt", header=T, sep="\t")
 head(res)
-
 ```
 
 We start by generating the ``topgo`` object looking at the ontology ``biological process`` (BP). 
 
 ```r
-
+# Defining the ontology to use
 ONT="BP"
+
+# Creating the dataset
 res_GO <- new("topGOdata", 
               description = "Leishmaniasis project", 
               ontology    = ONT, 
@@ -45,8 +45,9 @@ res_GO <- new("topGOdata",
               mapping     = "org.Hs.eg.db", 
               ID          = "ensembl", 
               annot       = annFUN.org)
-res_GO
 
+# Displaying the info
+res_GO
 ```
 
 >Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
@@ -54,16 +55,18 @@ res_GO
 Then we perform the enrichment test. There are several tests, and here we will use ``Kolmogorv Smirnov``. This test is used when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, ``weigth01``, which is a mixture of the methods ``elim`` (a method that goes through the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and ``weight`` (a method that compares the significant scores to detect the most significant term in the hierarchy):
 
 ```r
-
+# Running the statistical test
 resultKS <- runTest(res_GO, 
                     algorithm = "weight01", 
                     statistic = "ks") # Statistical test KS
 
+# Creating a table with the results
 res_GO_table_BP <- GenTable(res_GO,
                             Weigth1_KS = resultKS, 
                             orderBy    = "Weigth1_KS",
                             ranksOf    = "Weigth1_KS",
                             topNodes   = 15)  #top 15 GO to a table 
+# Displaying the results
 res_GO_table_BP
 ```
 
@@ -80,6 +83,7 @@ The majority of the processes affected seem to be linked to the mitochondria.
 You can also visualize the results in the console. 
 
 ```r
+# displaying the GO graphic
 showSigOfNodes(res_GO, 
                score(resultKS), 
                firstSigNode = 1, 
@@ -89,7 +93,8 @@ showSigOfNodes(res_GO,
 Or save the plot directly to a pdf 
 
 ```r
-
+# printing the graph into a file, 
+# saved in the location you set as working directory
 printGraph(res_GO, 
            resultKS,  
            firstSigNodes = 1, 
@@ -132,7 +137,7 @@ res_GO_table_CC
 -->
 
 
->Q. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?**
+>Q. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?
 
 Now, do the same analysis with the final GO class ``molecular function`` (MF). _Hint: you just need to set ``ONT="MF"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_MF``_
 
@@ -170,13 +175,13 @@ res_GO_table_MF
 Let's merge the top 15 GO terms from each class and view it in a table:
 
 ```r
-
+# Merging results into one table
 Results_Topgo <- cbind(BP=res_GO_table_BP$Term,
                        CC=res_GO_table_CC$Term,
                        MF=res_GO_table_MF$Term)
 
+# Visualizing the table
 View(Results_Topgo)
-
 ```
 
 >Q. Do you find any hits in the different go terms that are known to be linked to visceral leishmaniasis?
