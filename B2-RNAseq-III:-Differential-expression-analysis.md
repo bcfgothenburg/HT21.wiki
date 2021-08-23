@@ -219,7 +219,7 @@ write.table(res_ann, file="VL_vs_Ctrl_DE.txt", col.names=TRUE, row.names=TRUE, s
 
 
 ***
-### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
+### Next: [RNAseq IV: Gene ontologies](https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-IV:-Gene-Ontologies-(GO)) 
 ### Previous: [RNAseq II: QC and data preprocessing](https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-II:-QC-and-data-preprocessing)
 ***
 
