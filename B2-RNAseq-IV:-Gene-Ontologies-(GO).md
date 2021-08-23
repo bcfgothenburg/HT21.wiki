@@ -1,17 +1,19 @@
 ### Course: HT21 Bioinformatics 2 (SC00038)
 <hr>
 
+## Gene Ontology analysis 
+
 The resulting gene list obtained of DE analysis can be very long and hard to interpret. In order to summarize the lists one could perform a Gene Onlogy analysis (GO). Gene ontologies describes 3 different aspects:  
 
-* Molecular function - A molecular process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities 
-* Cellular component  -  A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function
-* Biological process  - A biological process represents a specific objective that the organism is genetically programmed to achieve
+* __Molecular function__ - A molecular process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities 
+* __Cellular component__ -  A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function
+* __Biological process__ - A biological process represents a specific objective that the organism is genetically programmed to achieve
 
 You can read more about Gene Ontologies [here](http://geneontology.org/docs/ontology-documentation/)  
 
 In this part of the practical we will use our significant gene list from the differential expression analysis to perform a gene set enrichment analysis to find affected GO terms. 
 
-First lets install the tool, if you dont have it already remove the hash and run the BioCManager, otherwise go direcly to loading the package using library.  
+First lets install the tool, if you don't have it already remove the hash and run the ``BioCManager``, otherwise go directly to loading the package using ``library``.  
 
 ```r
 
@@ -22,103 +24,162 @@ library(topGO)
 
 First read in the result from the differential expression analysis.  
 
-```{R}
+```r
 
 res<-read.table("VL_vs_Ctrl_DE.txt", header=T, sep="\t")
 head(res)
 
 ```
 
-We start by generating the topgo object looking at the ontology biological process (BP). 
+We start by generating the ``topgo`` object looking at the ontology ``biological process`` (BP). 
 
-```{R}
+```r
 
 ONT="BP"
-res_GO_BP <- new("topGOdata", description = "Leishmaniasis project", ontology =ONT, allGenes    = setNames(res$padj, rownames(res)), geneSel     = function(x) x<0.01,  nodeSize = 10, mapping = "org.Hs.eg.db", ID = "ensembl", annot = annFUN.org)
-res_GO_BP
+res_GO <- new("topGOdata", 
+              description = "Leishmaniasis project", 
+              ontology    = ONT, 
+              allGenes    = setNames(res$padj, rownames(res)), 
+              geneSel     = function(x) x<0.01,  
+              nodeSize    = 10, 
+              mapping     = "org.Hs.eg.db", 
+              ID          = "ensembl", 
+              annot       = annFUN.org)
+res_GO
 
 ```
 
 >Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
 
-Then we perform an enrichment test using kolmogorv Smirnov. This is the test to use use when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, weigth01, which is a mixture of the methods elim (A method that goes throught the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and weight (that compares the significant scores to detect the most significant term in the hierachy).  
+Then we perform the enrichment test. There are several tests, and here we will use ``Kolmogorv Smirnov``. This test is used when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, ``weigth01``, which is a mixture of the methods ``elim`` (a method that goes through the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and ``weight`` (a method that compares the significant scores to detect the most significant term in the hierarchy):
 
-```{R}
+```r
 
-resultKS_BP <- runTest(res_GO_BP, algorithm = "weight01", statistic = "ks") # Statistical test KS
-res_GO_table_BP <- GenTable(res_GO_BP,Weigth1_KS = resultKS_BP, orderBy  = "Weigth1_KS",ranksOf  = "Weigth1_KS",topNodes =15)  #top 15 GO to a table 
+resultKS <- runTest(res_GO, 
+                    algorithm = "weight01", 
+                    statistic = "ks") # Statistical test KS
 
+res_GO_table_BP <- GenTable(res_GO,
+                            Weigth1_KS = resultKS, 
+                            orderBy    = "Weigth1_KS",
+                            ranksOf    = "Weigth1_KS",
+                            topNodes   = 15)  #top 15 GO to a table 
+res_GO_table_BP
 ```
 
-You read the different columns as described below  
-* GO.ID - gene ontology ID  
-* Term - Describing the go term  
-* Annotated - How many genes does the GO term contain  
-* Significant - How many of these GO terms are significantly enriched in your list  
-* Expected - How many would you expect by chance.  
-* Weigth1_KS - P-value from the KS test with the weigth method  
+You read the different columns as described below:  
+* **GO.ID** - Gene ontology ID  
+* **Term** - Describing the go term  
+* **Annotated** - How many genes does the GO term contain  
+* **Significant** - How many of these GO terms are significantly enriched in your list  
+* **Expected** - How many would you expect by chance 
+* **Weigth1_KS** - P-value from the KS test with the weight method  
 
 The majority of the processes affected seem to be linked to the mitochondria. 
+
 You can also visualize the results in the console. 
 
-```{R}
-
-showSigOfNodes(res_GO_BP, score(resultKS_BP), firstSigNode=1, useInfo ='all')
-
+```r
+showSigOfNodes(res_GO, 
+               score(resultKS), 
+               firstSigNode = 1, 
+               useInfo      = 'all')
 ```
 
 Or save the plot directly to a pdf 
 
-```{R}
+```r
 
-printGraph(res_GO_BP, resultKS_BP, firstSigNodes = 1, fn.prefix = "tGO", useInfo = "all", pdfSW = TRUE)
-
+printGraph(res_GO, 
+           resultKS,  
+           firstSigNodes = 1, 
+           fn.prefix     = "tGO", 
+           useInfo       = "all", 
+           pdfSW         = TRUE)
 ```
 
-In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and where it is located in the hierarchy. 
+In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and its location in the hierarchy. 
 
-Lets do the same analysis focusing at the Cellular component (CC). 
+Repeat the same analysis focusing on the ``cellular component`` (CC). _Hint: you just need to replace ``ONT="BP"`` to ``ONT="CC"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_CC``_
 
-```{R}
+<!--
+```r
 
 ONT="CC"
-res_GO_CC <- new("topGOdata", description = "Leishmaniasis project", ontology =ONT, allGenes    = setNames(res$padj, rownames(res)), geneSel     = function(x) x<0.01,  nodeSize = 10, mapping = "org.Hs.eg.db", ID = "ensembl", annot = annFUN.org)
-resultKS_CC<- runTest(res_GO_CC, algorithm = "weight01", statistic = "ks") # Statistical test KS
-res_GO_table_CC <- GenTable(res_GO_CC,Weigth1_KS = resultKS_CC, orderBy  = "Weigth1_KS",ranksOf  = "Weigth1_KS",topNodes =15)  #top 15 GO to a table 
+res_GO <- new("topGOdata", 
+                 description = "Leishmaniasis project", 
+                 ontology    = ONT, 
+                 allGenes    = setNames(res$padj, rownames(res)), 
+                 geneSel     = function(x) x<0.01,  
+                 nodeSize    = 10, 
+                 mapping     = "org.Hs.eg.db", 
+                 ID          = "ensembl", 
+                 annot       = annFUN.org)
+
+resultKS <- runTest(res_GO, 
+                       algorithm = "weight01", 
+                       statistic = "ks") # Statistical test KS
+
+res_GO_table_CC <- GenTable(res_GO,
+                            Weigth1_KS = resultKS, 
+                            orderBy    = "Weigth1_KS",
+                            ranksOf    = "Weigth1_KS",
+                            topNodes   = 15)  #top 15 GO to a table 
 
 res_GO_table_CC
 
 ```
-
->Q. Which is the most significant cellular component we find? How significant is it based on the KS test?**
-
-Lets do the same analysis with the final GO class molecular function (MF).
+-->
 
 
-```{R}
+>Q. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?**
+
+Now, do the same analysis with the final GO class ``molecular function`` (MF). _Hint: you just need to set ``ONT="MF"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_MF``_
+
+<!--
+```r
 
 ONT="MF"
-res_GO_MF <- new("topGOdata", description = "Leishmaniasis project", ontology =ONT, allGenes    = setNames(res$padj, rownames(res)), geneSel     = function(x) x<0.01,  nodeSize = 10, mapping = "org.Hs.eg.db", ID = "ensembl", annot = annFUN.org)
-resultKS_MF<- runTest(res_GO_MF, algorithm = "weight01", statistic = "ks") # Statistical test KS
-res_GO_table_MF <- GenTable(res_GO_MF,Weigth1_KS = resultKS_MF, orderBy  = "Weigth1_KS",ranksOf  = "Weigth1_KS",topNodes =15)  #top 15 GO to a table 
+res_GO <- new("topGOdata", 
+              description = "Leishmaniasis project", 
+              ontology    = ONT, 
+              allGenes    = setNames(res$padj, rownames(res)), 
+              geneSel     = function(x) x<0.01,  
+              nodeSize    = 10,  
+              mapping     = "org.Hs.eg.db", 
+              ID          = "ensembl", 
+              annot       = annFUN.org)
+
+resultKS <- runTest(res_GO, 
+                    algorithm = "weight01", 
+                    statistic = "ks") # Statistical test KS
+
+res_GO_table_MF <- GenTable(res_GO_MF,
+                            Weigth1_KS = resultKS, 
+                            orderBy    = "Weigth1_KS",
+                            ranksOf    = "Weigth1_KS",
+                            topNodes   = 15)  #top 15 GO to a table 
 
 res_GO_table_MF
 
 ```
+-->
 
->Q. Which is the most significant Mulecular function we find? How significant is it based on the KS test?
+>Q. Which is the most significant ``molecular function`` we find? How significant is it based on the KS test?
 
-Lets merge the top 15 goterms from each class and view it in a table.
+Let's merge the top 15 GO terms from each class and view it in a table:
 
-```{R}
+```r
 
-Results_Topgo<-cbind(BP=res_GO_table_BP$Term,CC=res_GO_table_CC$Term,MF=res_GO_table_MF$Term)
+Results_Topgo <- cbind(BP=res_GO_table_BP$Term,
+                       CC=res_GO_table_CC$Term,
+                       MF=res_GO_table_MF$Term)
 
 View(Results_Topgo)
 
 ```
 
->Q. Do you find any hits in the different go terms that are known to be linked to Visceral leishmaniasis?
+>Q. Do you find any hits in the different go terms that are known to be linked to visceral leishmaniasis?
 
 
 ***
@@ -126,4 +187,4 @@ View(Results_Topgo)
 ### Previous: [RNAseq III: Differential expression analysis](https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-III:-Differential-expression-analysis)
 ***
 
-
+_Developed by Sanna Abrahamsson, 2021._
