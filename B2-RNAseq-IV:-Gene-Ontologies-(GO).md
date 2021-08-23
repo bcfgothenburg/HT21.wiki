@@ -124,7 +124,7 @@ View(Results_Topgo)
 
 ***
 ### Home: [Bioinformatics 2](https://github.com/bcfgothenburg/HT21/wiki/Bioinformatics-II) 
-### Previous: [RNAseq III: Differential expression analysis](https://https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-III:-Differential-expression-analysis)
+### Previous: [RNAseq III: Differential expression analysis](https://github.com/bcfgothenburg/HT21/wiki/B2-RNAseq-III:-Differential-expression-analysis)
 ***
 
 
