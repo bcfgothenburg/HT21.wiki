@@ -3,9 +3,9 @@
 
 The resulting gene list obtained of DE analysis can be very long and hard to interpret. In order to summarize the lists one could perform a Gene Onlogy analysis (GO). Gene ontologies describes 3 different aspects:  
 
-* Molecular function  
-* Cellular component  
-* Biological process  
+* Molecular function - A molecular process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities 
+* Cellular component  -  A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function
+* Biological process  - A biological process represents a specific objective that the organism is genetically programmed to achieve
 
 You can read more about GO [here](http://geneontology.org/docs/ontology-documentation/)  
 
@@ -30,8 +30,6 @@ head(res_ann)
 ```
 
 We start by generating the topgo object looking at the ontology biological process (BP). 
-
-**BP - A biological process represents a specific objective that the organism is genetically programmed to achieve.** 
 
 ```{R}
 
@@ -83,9 +81,6 @@ In this graph you can see the significant GO-Term GO:0070126 mitochondrial trans
 
 Lets do the same analysis but looking at the Cellular component (CC)
 
-
-**CC - A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function.**
-
 ```{R}
 
 ONT="CC"
@@ -101,7 +96,6 @@ res_GO_table_CC
 
 Lets do the same analysis with the final GO class molecular function (MF).
 
-**MF - A molecular process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities**
 
 ```{R}
 
