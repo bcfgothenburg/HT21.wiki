@@ -14,10 +14,13 @@ As a reminder, let's plot the top 10 most variant genes:
 ```r
 LabelPoints(plot = VariableFeaturePlot(sceDataSubset), points = top10, repel = TRUE, xnudge = -2, ynudge = -2)
 ```
-now, let's visualize where these top features are located within our clusters.
+
+Now, let's visualize where these top features are located within our clusters.
 
 ```r
-FeaturePlot(sceDataSubset, features = top10)
+FeaturePlot(sceDataSubset, 
+            features = top10, 
+            ncol=3) + theme_minimal(base_size = 8)
 ```
 >Q. How are the genes distributed?
 
@@ -64,18 +67,19 @@ FeaturePlot(sceDataSubset, features = "Krt18.ENSMUSG00000023043")
 
 >Q. Which cluster(s) appear to show the most expression for this feature? Does that match with the paper?
 
-To get an overview of all the markers we identified in our dataset, we can use a heatmap to visualize the top 20 markers for each cluster.
+To get an overview of all the markers we identified in our dataset, we can use a heatmap to visualize the top 5 markers for each cluster.
 
 ```r
 mce.markers %>%
     group_by(cluster) %>%
-    top_n(n = 10, wt = avg_log2FC) -> top10_cluster
+    top_n(n = 5, wt = avg_log2FC) -> top5_cluster
 head(mce.markers)
 
-DoHeatmap(sceDataSubset, features = top10_cluster$gene) + NoLegend()
+DoHeatmap(sceDataSubset, features = top5_cluster$gene) + NoLegend()+
+    theme(text = element_text(size = 10))
 ```
 
->Q. Were you able to identify the same markers as they did in the paper? What difference may have resulted in these differences?
+>Q. Were you able to identify the same markers as they did in the paper? What could have resulted in these differences?
 
 
 
