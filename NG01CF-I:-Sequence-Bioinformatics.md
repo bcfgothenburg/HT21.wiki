@@ -1268,5 +1268,5 @@ Well done! now you have the general idea of databases and general tools used in 
 ### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications) 
 ***
 
-_Developed by Marcela Dávila, 20210._
+_Developed by Marcela Dávila, 2021._
 
