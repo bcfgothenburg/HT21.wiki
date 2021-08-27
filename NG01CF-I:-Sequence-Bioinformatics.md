@@ -1262,7 +1262,7 @@ ADD ANSWER HERE
 -->
 
 
-Well done! now you have the general idea of databases and general tools used in sequence bioinformatics
+**Well done! now you have the general idea of databases and general tools used in sequence bioinformatics**
 
 ***
 ### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications) 
