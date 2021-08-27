@@ -1,0 +1,515 @@
+_Course: HT21 Next Generation Sequencing Analysis with clinical applications (NG01CF)_
+<hr>
+
+**The aim of these exercises is to introduce you to the Integrative Genome Viewer (IGV) so you can visualize sequencing data as well as some common statistics.**
+ 
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/VT18/blob/master/IGV.png" width="40%"></p>
+
+
+
+***
+# Data
+
+For this practical, these are the files you will be using:
+
+```
+* Exome.bam
+* Exome.bam.bai
+* Exome_fastqc.html
+* Exome.bam.flagstat
+* Exome.bam.idxstats
+* RNAseq.bam
+* RNAseq.bam.bai
+* RNAseq_fastqc.html
+* RNAseq.bam.tdf
+```
+Download them from the ``002_QC/alignments`` folder if you haven't.
+
+
+# Sequencing quality with FastQC
+
+As we know, ``FastQC`` provides us with some statistics to do some quality control checks on raw sequencing data. Fortunately, it also can process ``BAM`` files.
+
+Start the ``FastQC`` analysis of the ``Exome.bam`` file. This will take a while, so in the meantime gave a look at the ``Exome_fastqc.html`` that we already processed:
+
+>Q1. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Len
+gth Distribution, Sequence Duplication Levels and Adapter Content
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+51M
+Per base sequence quality:ok, it fails because of the last position, can just be trimmed
+Per base sequence content: typical graph, a little biased at the beginning, enzymatic shearing
+Per base N content: none
+Sequence Length Distribution: some small sequences, usually means it has already been trimmed
+Sequence Duplication Levels: really los duplication levels
+Adapter Content:  none
+
+Overall: ok
+```
+</details><br>
+-->
+
+
+Have look at ``RNAseq_fastqc.html``.
+
+>Q2. What do you think about the quality of the sample? Focus on these statistics: Per base sequence quality, Per sequence quality scores, Per base sequence content, Per base N content, Sequence Len
+gth Distribution, Sequence Duplication Levels and Adapter Content
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+58.8M
+Per base sequence quality:ok, it falls at the end, not excellent but can just be trimmed
+Per base sequence content: typical graph, a little biased at the beginning, enzymatic shearing
+Per base N content: there is some, usually nowadays there are no N, so this may be an old run
+Sequence Length Distribution: a wide range of sequences, expected for RNAseq
+Sequence Duplication Levels: this has to fail, which it does, expected for RNAseq
+Adapter Content:  none
+
+Overall: ok
+```
+</details><br>
+-->
+
+
+Once your analysis finishes, have a look and confirm the results.
+
+# Statistics with samtools
+
+[Samtools](http://www.htslib.org/) is a suite of programs for interacting with high-throughput sequencing data. It is one of the most common tools used  to generate some statistics from the ``BAM``
+files. Since it is a command line tool, we processed the ``Exome.bam`` file using this code:
+
+```sh
+# indexing to generate Exome.bam.bai
+samtools index Exome.bam
+
+# calculating and printing statistics
+samtools flagstat Exome.bam > Exome.bam.flagstat
+
+# retrieving and printing stats from the index file
+samtools idxstats Exome.bam > Exome.bam.idxstats
+```
+
+Open in a text editor the ``Exome.bam.flagstat`` and ``Exome.bam.idxstats``. Inspect them and understand the different numbers, [here](http://www.htslib.org/doc/samtools.html) you can find some help
+.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+
+51199021 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 secondary
+30639 + 0 supplementary
+4164106 + 0 duplicates
+51185343 + 0 mapped (99.97% : N/A)
+51168382 + 0 paired in sequencing
+25584191 + 0 read1
+25584191 + 0 read2
+50916562 + 0 properly paired (99.51% : N/A)
+51149438 + 0 with itself and mate mapped
+5266 + 0 singletons (0.01% : N/A)
+110960 + 0 with mate mapped to a different chr
+92162 + 0 with mate mapped to a different chr (mapQ>=5)
+
+```
+</details><br>
+-->
+
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+
+chr   chr_lenth reads   failed_to_map
+
+chr1    249250621       5166250 270
+chr2    243199373       3758127 371
+chr3    198022430       3069848 167
+chr4    191154276       1990375 168
+chr5    180915260       2358273 166
+chr6    171115067       2784258 264
+chr7    159138663       2493326 855
+chr8    146364022       1760610 182
+chr9    141213431       2093272 119
+chr10   135534747       2096517 158
+chr11   135006516       3166391 292
+chr12   133851895       2785694 236
+chr13   115169878       944802  84
+chr14   107349540       1656843 107
+chr15   102531392       1759330 138
+chr16   90354753        2151083 196
+chr17   81195210        2997835 352
+chr18   78077248        791465  67
+chr19   59128983        3173460 265
+chr20   63025520        1347896 345
+chr21   48129895        559817  79
+chr22   51304566        1122766 59
+chrX    155270560       1056758 162
+chrY    59373566        78902   164
+chrM    16571   21445   0
+*       0       0       8412
+```
+</details><br>
+-->
+
+
+>Q3. Which chromosome has more sequencing data?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+chr19 covered ~5.36 times if you exclude chrM which is 129.4
+
+
+For each chr: reads / chr_length
+
+100 * 3173460 / 59128983
+
+you can use excel
+```
+</details><br>
+-->
+
+
+>Q4. What does "properly paired" mean?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+that the pairs face each other R1→  ←R2
+
+```
+</details><br>
+-->
+
+
+Now let's visualize the alignment files!
+
+# Integrative Genome Viewer - IGV
+
+[IGV](https://software.broadinstitute.org/software/igv/) is a high-performance, easy-to-use, interactive tool for the visual exploration of genomic data.
+Open ``IGV`` in your local computer. [Here](http://software.broadinstitute.org/software/igv/UserGuide) you can find some documentation in case you need it.
+
+* In the **Tool bar** make sure ``hg19`` is loaded.
+* In the **Menu bar** go to ``File -> Load from file`` and choose ``Exome.bam`` file.
+
+In the the **Search box**, type ``chr10:76,150,047-76,163,384``. This will zoom in to that specific position:
+
+As you can remember the **Exome.bam track** displays all the reads aligned to this position in the hg19 genome. And the **Exome.bam coverage track** displays the coverage (the sum of all the reads).
+
+
+>Q5. Which gene are we looking at? specifically which exons?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```{console}
+ADK, exons 5 and 6
+```
+![](igv_0.png)
+
+</details><br>
+-->
+
+Hover over or click on one of the reads. You will see a window with read information including read name, mapping quality (MAPQ), position where the read is mapped, how different parts of the read i
+s mapped (important when looking for structural variants), information where the mate is mapped etc. You can toggle off an on this feature by clicking the yellow speech bubble.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_2.png)
+
+</details><br>
+-->
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  ```{console}
+vs hg38
+
+```
+![](igv_ans_4.png)
+
+</details><br>
+-->
+
+
+## Alignment Customization
+
+By right clicking in the **alignment track** you will find different options:
+
+```
+- Color alignment by:
+   - insert size
+   - read strand
+   - first-of-pair strand
+
+- View as pairs
+```
+
+Move around the alignment as you try these options, not all the characteristics can be seen in the same location:
+
+- ``insert size`` - the length of DNA/RNA between the adapters, includes read1, read2 and the inner
+distance.<br>
+     **red** reads indicates inferred insertion site larger than expected.<br>
+     **blue** read indicates inferred insertion site smaller than expected.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_5.png)
+</details><br>
+-->
+
+
+- ``read strand`` - the mapping orientation of the read<br>
+    **red/pink** indicates reads in positive strand 5'->3', and
+<br>**blue/purple** the negative strand.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_6.png)
+</details><br>
+-->
+
+- ``first-of-pair stand``- useful for directional RNA libraries.<br>
+    **red/pink** shows the read or read pair with forward read first and <br>
+    **blue/purple** for read and read pairs with reverse read first.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_7.png)
+</details><br>
+-->
+
+- ``view as pairs``- Link pairs together displayed with a band connecting them.
+
+>Q6. Find a region with an read displaying an insert size larger than expected. Take a screenshot with the read pair linked. Hint: Remember to browse the alignment.
+
+
+## Single Nucleotide Variants
+
+As you have noted, you need to zoom in quite a bit in order to see any alignment/coverage. To overcome this, let's generate a **coverage track**:
+
+* Go to ``Tools -> Run igvtools``
+* Select ``count``
+* Select ``Exome.bam``
+* Click ``Run``
+
+This will create a ``tdf`` file, a pre-processed file for faster display. Load ``Exome.bam.tdf`` once you have it.
+
+Now if you zoom out, you will be able to identify regions with coverage.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_8.png)
+</details><br>
+-->
+
+Besides the reads, you can also view nucleotides. When zooming in (a lot!), you can see the reference sequence at the bottom of the window. If any base in the reads do not match the reference sequen
+ce it will be highlighted in a different color. By clicking on the **stack** in **coverage track** where you can see coloured nucleotides, a window pops up including information about how many reads
+ are mapped to this position and what nucleotides are represented:
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp1.png " width="30%">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_snp2.png " width="20%">
+</p>
+
+***
+
+As we will see later, mismatching nucleotides between the reference and the sample area, account for one type of genetic variation: Single Nucleotide Variants or SNVs. These can be ``heterozygous``
+if both alleles are different or ``homozygous`` if both alleles are identical. This can be easily visualized as follows:
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_heterohomo_.png" width="40%">
+</p>
+
+***
+
+>Q7. Browse the alignments and identify any heterozygous SNV, where about half of the nucleotides differ from the reference. Take a screenshot.
+
+### Insertions and deletions
+
+Another type of SNVs are insertions and deletions, these can also be visualized in ``IGV``:
+
+* Insertions - are viewed as an ``purple I``. If you hover over or click the ``I`` you can see the inserted bases:
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_insertion.png " width="30%"></p>
+</p>
+
+***
+
+>Q8. Identify any insertion and take a screenshot displaying the inserted bases.
+
+* Deletions - are displayed with a black bar spanning the deleted region:
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_deletion.png " width="30%"></p>
+</p>
+
+***
+
+>Q9. Identify any deletion and take a screenshot. What sequence has been deleted?
+
+## Splice variants
+
+Alternative splicing is an alternative splicing process during gene expression that allows a single gene to code for multiple proteins. They may differ  in the presence or absence of one or more exo
+n, in the length of an exon, etc. To visualize the different splice variants:
+
+* ``right-click`` on the **RefSeq Genes track**
+* Select ``Expanded``
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_9.png)
+
+</details><br>
+-->
+
+
+>Q10. Browse the alignment and identify a gene, where not all its splice variants are targeted (not sequenced)?
+
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_10.png)
+</details><br>
+-->
+
+>Q11. Are microRNAs or other long non-coding RNAs targeted? Hint: Remember that microRNAs are annotated as ``mir-..`` and lncRNA are annotated as ``lnc...``. You could of course google some names.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_11.png)
+</details><br>
+-->
+
+## Gapped alignment
+
+Now load ``RNAseq.bam`` and ``RNAseq.bam.tdf``.
+
+Adjust the height for the **tdf tracks**, this is useful when you want to compare the coverage of several samples:
+
+* Select both tracks
+* ``right-click`` on one of them
+* Select ``Set data range``
+* Set a ``Max`` value
+
+>Q12. What differences do you see between the ``Exome.bam`` and the ``RNAseq.bam`` alignments?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_14.png)
+</details><br>
+-->
+
+
+>Q13. Are there genes targeted in the exome data that are not expressed? Take a snapshot of one of these regions.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_12.png)
+</details><br>
+-->
+
+
+>Q14. What about expressed regions not covered by the exome data? Take a snapshot of one of these regions.
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+![](igv_ans_13.png)
+</details><br>
+-->
+
+## RNAseq and splice junctions
+
+You probably see a lot of light blue lines connecting the reads in the **RNAseq alignment track**. This indicates that one part of a read maps to one location in the reference genome and the other p
+art of the read maps to another location. For an RNAseq alignment, this is typically seen when one read expands between exons.
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_split_read.png " width="50%"></p>
+
+***
+
+Let's look a the **splice junctions track** (if you don't already see it):
+
+* ``right click`` in the **RNAseq alignment track**
+* Click ``Show Splice Junction track``
+
+This track is a visual representation of breaks in read coverage due to splice junctions:<br>
+
+* **red** junctions are on the plus strand and <br>
+* **blue** on the negative strand.
+
+The thickness is proportional with the number of reads spanning a given splice junction. Click on a specific splice junction to see information about how many reads spanning this specific junction.
+
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/IGV_splice_junction.png " width="100%"></p>
+
+
+***
+
+To see all splice junctions covering the same region:
+
+* ``right click`` in the **Splice junction track**
+* Select ``Expanded``
+
+Make sure you have the **RefSeq track** expanded.
+
+In the figure below, you can see an example of data expressing several isoforms of the same gene. The splice junction in the blue box indicates that we have an isoform with exon2-exon4 (skipping exo
+n3), that suggest that we have the variant ``A`` or ``E``. The splice junctions shown in the red box indicates that we have variants ``C`` or ``D``. To know which one, you need to inspect the whole
+gene.
+
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/igv_isoforms.png " width="100%"></p>
+
+***
+
+>Q15. Identify a region where you can find several isoforms of the same gene (similar to the one above). Take a screenshot and write a short description of what variants you found.
+
+
+
+### Well done! now you can visualize and inspect NGS sequencing data!
+
+***
+### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications) 
+***
+
+
+_Developed by Marcela Dávila, 2017. Modified by Vanja Börjesson, 2021_
