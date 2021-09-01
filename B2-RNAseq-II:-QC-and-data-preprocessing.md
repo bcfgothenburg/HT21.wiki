@@ -16,7 +16,7 @@ multiqc .
 
 Open ``multiqc_report_rawFastq.html`` in your web browser and inspect it.
 
->Q. What are your conclusions about the quality of the sequencing?
+>Q1. What are your conclusions about the quality of the sequencing?
 
 ## QC Filtering (TrimGalore)
 
@@ -31,7 +31,7 @@ multiqc .
 
 Have a look at ``multiqc_report_trimgalore.html`` report.
 
->Q. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
+>Q2. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
 
 ## Mapping (STAR, samtools, MultiQC)
 	
@@ -60,7 +60,7 @@ multiqc .
 
 Open ``multiqc_report_alignment.html`` in your web browser.
 
->Q. Have all the reads been mapped to the reference genome?
+>Q3. Have all the reads been mapped to the reference genome?
 	
 ## Alignment visualization (IGV)
 
@@ -76,27 +76,27 @@ Open ``IGV`` and load the following files, select a sample and a control:
 Right-click in the ``Annotation track`` to see all known/annotated splice forms.
 Try the ``view-as-pairs`` option.
 
->Q. Are the benefits using a “splice-junction-aware” aligner such as STAR visible? How many transcript isoforms are known (in RefSeq) for the BRCA1 gene? Do all of them seem to be expressed in this sample? 
+>Q4. Are the benefits using a “splice-junction-aware” aligner such as STAR visible? How many transcript isoforms are known (in RefSeq) for the BRCA1 gene? Do all of them seem to be expressed in this sample? 
 
 Color the alignment by ``First of pair strand``
 
->Q. Is this dataset “stranded” or “unstranded”? 
+>Q5. Is this dataset “stranded” or “unstranded”? 
 
 Right-click in the ``tdf track``. Select ``Set Data Range`` and set ``Max`` to 10000.
 
->Q. Are there any genes with exceptional expression level? Which ones? Are they annotated? What kind of genes are they?
+>Q6. Are there any genes with exceptional expression level? Which ones? Are they annotated? What kind of genes are they?
 
 Zoom in one of these genes. <br>On the tool bar, find and click the ``Define a Region of Interest`` icon. 
 <br>In the data panel, click at the start of the gene and then at the end of the gene. You will see a red line. <br>``Right-click`` on the red line and select ``Copy sequence`` (now you have the sequence in the clipboard). 
 <br>Try to annotate the sequence by using for instance [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch).
 
->Q. Could you annotate the sequence?
+>Q7. Could you annotate the sequence?
 
 ## Gene quantification (HTSeq)
 
 Counting reads that map to a gene may sound trivial. [HTseq-count](http://htseq.readthedocs.io/en/master/count.html), a python package that help us to process data from high-throughput sequencing assays, has a nice [figure](https://htseq.readthedocs.io/en/master/_images/count_modes.png) illustrating different cases. 
 
->Q. Would you prefer any of the 3 modes (union, intersection_strict, intersection_nonempty) as counting strategy? Why?
+>Q8. Would you prefer any of the 3 modes (union, intersection_strict, intersection_nonempty) as counting strategy? Why?
 
 This command line summarizes the data at the gene level by simply 
 counting the number of reads (or read pairs) mapped to the exons of each gene:
@@ -109,21 +109,21 @@ htseq-count \
    -s reverse \
    Ctrl1.sort.bam Homo_sapiens.GRCh37.75.gtf > Ctrl1.counts
 ```
->Q. Why are using ``reverse`` as strand-specific assay?
+>Q9. Why are using ``reverse`` as strand-specific assay?
 
 Now, we gather all the counts in a single file, ``geneCounts.txt``, where non-expressed genes (genes where all samples have 1 or less counts) were taken out. This is the 
 input we will need for the DE analysis.
 
 Have a look at the file.
 
->Q. Can you identify any DE gene? Is it possible to make any comparison among samples with count data?
+>Q10. Can you identify any DE gene? Is it possible to make any comparison among samples with count data?
 
 ## A note on normalization
 
  There are different methods to quantify genes, and there has been a lot of debate as to which is the best one.
 [Here](http://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) you can find an attempt to clarify some terms.
 
->Q. What would you say is the best counting method? RPKM, FKPM, TPM? Why?
+>Q11. What would you say is the best counting method? RPKM, FKPM, TPM? Why?
 
 
 ***
