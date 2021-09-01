@@ -50,7 +50,7 @@ res_GO <- new("topGOdata",
 res_GO
 ```
 
->Q. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
+>Q22. Looking at the object how many significant genes are used in the analysis, why are not all 1227 significant genes used?
 
 Then we perform the enrichment test. There are several tests, and here we will use ``Kolmogorv Smirnov``. This test is used when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, ``weigth01``, which is a mixture of the methods ``elim`` (a method that goes through the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and ``weight`` (a method that compares the significant scores to detect the most significant term in the hierarchy):
 
@@ -137,7 +137,7 @@ res_GO_table_CC
 -->
 
 
->Q. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?
+>Q23. Which is the most significant ``cellular component`` we find? How significant is it based on the KS test?
 
 Now, do the same analysis with the final GO class ``molecular function`` (MF). _Hint: you just need to set ``ONT="MF"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_MF``_
 
@@ -170,7 +170,7 @@ res_GO_table_MF
 ```
 -->
 
->Q. Which is the most significant ``molecular function`` we find? How significant is it based on the KS test?
+>Q24. Which is the most significant ``molecular function`` we find? How significant is it based on the KS test?
 
 Let's merge the top 15 GO terms from each class and view it in a table:
 
@@ -184,7 +184,7 @@ Results_Topgo <- cbind(BP=res_GO_table_BP$Term,
 View(Results_Topgo)
 ```
 
->Q. Do you find any hits in the different go terms that are known to be linked to visceral leishmaniasis?
+>Q25. Do you find any hits in the different go terms that are known to be linked to visceral leishmaniasis?
 
 
 ***
