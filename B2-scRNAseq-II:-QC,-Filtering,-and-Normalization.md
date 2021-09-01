@@ -32,10 +32,10 @@ Let's look a some attributes of the dataset:
 * ``rownames`` shows the name of the gene that is being quantified
 * ``colnames`` gives the different meta-data (or annotation) we have for each value, in this case we know the **cell**, the **sample** and the **condition**. 
 
->Q. How many cells are there in the dataset?
+>Q1. How many cells are there in the dataset?
 <!--25806 -->
 
->Q. What are the different conditions we are testing? Hint: use ``unique(sce$Condition)``
+>Q2. What are the different conditions we are testing? Hint: use ``unique(sce$Condition)``
 <!--[1] "Nulliparous"     "Gestation"       "Lactation"       "Post-involution"-->
 
 
@@ -99,13 +99,13 @@ FeatureScatter(sce.to.seurat, feature1 = "nCount_RNA", feature2 = "percent.mt")
 FeatureScatter(sce.to.seurat, feature1 = "nCount_RNA", feature2 = "nFeature_RNA")
 ```
 
->Q. What does the percentage of mitochondrial reads tell you about the cell?
+>Q3. What does the percentage of mitochondrial reads tell you about the cell?
 <!--high % = dead cell-->
 
->Q. What does a low ``nFeature_RNA`` indicate?
+>Q4. What does a low ``nFeature_RNA`` indicate?
 <!--the may be dead/dying or an empty droplet-->
 
->Q. What does a high ``nCount_RNA`` indicate?
+>Q5. What does a high ``nCount_RNA`` indicate?
 <!--the "cell" may in fact be a doublet (or multiplet)-->
 
 
@@ -150,11 +150,11 @@ VlnPlot(sceDataSubset, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"),
 ```
 Once you are satisfied with your thresholds you should know that the standard by ``Seurat`` for filtering cells suggests: **feature counts over 2,500 or less than 200 and cells that have more than 5% mitochondrial counts**. 
 
->Q. Are these standard thresholds similar to what you chose?
+>Q6. Are these standard thresholds similar to what you chose?
 
->Q. Why do we want to remove potential outliers?
+>Q7. Why do we want to remove potential outliers?
 
->Q. How many cells and genes did we start with and how many were removed after filtering?
+>Q8. How many cells and genes did we start with and how many were removed after filtering?
 
 <!--
 
@@ -187,7 +187,7 @@ sceDataSubset <- NormalizeData(sceDataSubset, normalization.method = "LogNormali
 sceDataSubset[["originalexp"]]@data[8:18,1:5]
 ```
 
->Q. Why do we Normalize the data?
+>Q9. Why do we Normalize the data?
 
 ## Finding Variable Features
 
@@ -212,7 +212,7 @@ Make a note of the top10 genes.
  [7] "Fabp4.ENSMUSG00000062515"  "Cd74.ENSMUSG00000024610"  
  [9] "Col3a1.ENSMUSG00000026043" "Col1a2.ENSMUSG00000029661"-->
 
->Q. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
+>Q10. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
 <!---->
 
 ## Scaling
