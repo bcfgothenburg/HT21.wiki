@@ -93,7 +93,7 @@ pheatmap(sampleDistMtx,
          annotation_colors=annotation_colors)
 ```
 
->Q. Is the clustering consistent with our different groups? 
+>Q12. Is the clustering consistent with our different groups? 
 
 Now we can proceed with the differential expression testing. The ``DESeq`` function does all the hard work, it basically performs three steps:
 
@@ -111,7 +111,7 @@ head(dds)
 res <- results(dds)
 head(res)
 ```
->Q. How many genes have you tested? use ``nrow(res)``
+>Q13. How many genes have you tested? use ``nrow(res)``
 
 Remember that since we are doing a lot of tests, as many as genes in our experiment, we need to correct our pvalues. ``DESeq`` already did this while testing for differences among our groups, so let's create a histogram of these adjusted pvalues and an MA-plot to inspect if there is any enrichment of DE genes:
 
@@ -135,7 +135,7 @@ plotMA(res,
        ylim=c(-foldChangeLimit,foldChangeLimit))
 ```
 
->Q. What does the histogram tell you? What are the highest and lowest fold changes (approx) found in our dataset?
+>Q14. What does the histogram tell you? What are the highest and lowest fold changes (approx) found in our dataset?
 
 There are genes that have very low counts across all the samples, these can't be tested for DE so they end up with an ``NA`` p-adj. Let's remove them:
 
@@ -153,7 +153,7 @@ res <- res[ ! is.na(res$padj), ]
 nrow(res)
 ```
 
->Q. How many genes were removed?
+>Q15. How many genes were removed?
 
 We can now explore our data a little bit more. We can focus on genes that are significant according to some criteria: false discovery rate (FDR) or log fold change. For example, we can filter the results so that 1% are expected to be false positives (genes with no actual difference in expression):
 
@@ -163,7 +163,7 @@ res_sig <- res[ which(res$padj < padjusted), ]
 res_sig
 ```
 
->Q. How many significant genes do you have?
+>Q16. How many significant genes do you have?
 
 To see the top 20 most upregulated genes:
 
@@ -172,9 +172,9 @@ top=INSERT_NUMBER_HERE
 print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing=TRUE),][1:top,]))
 ```
 
->Q. Make a note of the genes. 
+>Q17. Make a note of the genes. 
 
->Q. Change the ``decreasing ``argument to ``FALSE``, what type of genes do you get? Make also a note of these genes.
+>Q18. Change the ``decreasing ``argument to ``FALSE``, what type of genes do you get? Make also a note of these genes.
 
 It is also important to have a graphical representation of these results. A heatmap of the significantly DE genes can be generated as follows:
 
@@ -193,7 +193,7 @@ pheatmap(sig2heatmap_Mean,
          show_rownames=FALSE)
 ```
 
->Q.  What does the heatmap tell you?
+>Q19.  What does the heatmap tell you?
 
 You can of course plot the top 20 most significant genes:
 
@@ -214,7 +214,7 @@ pheatmap(top2heatmap_Mean,
          annotation_colors=annotation_colors)
 ```
 
->Q. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated list? 
+>Q20. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated list? 
 
 It is also possible to plot the counts for individual genes:
 
@@ -222,7 +222,7 @@ It is also possible to plot the counts for individual genes:
 plotCounts(dds, gene="ENSG00000178752", intgroup="condition")
 ```
 
->Q. Try to plot some other genes
+>Q21. Try to plot some other genes
 
 Adding different types of identifiers to our significant genes help us to use web-based tools, especially when they require a specific identifier (different to the ones we have for instance). Let's use ``R`` this time! 
 
