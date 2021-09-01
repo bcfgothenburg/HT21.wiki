@@ -22,7 +22,7 @@ FeaturePlot(sceDataSubset,
             features = top10, 
             ncol=3) + theme_minimal(base_size = 8)
 ```
->Q. How are the genes distributed?
+>Q16. How are the genes distributed?
 
 ## Finding Marker genes
 
@@ -49,7 +49,7 @@ mce.markers %>%
 mce.markers
 ```
 
->Q. Do these markers match the top10 features you looked at previously?
+>Q17. Do these markers match the top10 features you looked at previously?
 
 ## Visualizing Markers
 
@@ -65,7 +65,7 @@ VlnPlot(sceDataSubset, features = "Krt18.ENSMUSG00000023043")
 FeaturePlot(sceDataSubset, features = "Krt18.ENSMUSG00000023043")
 ```
 
->Q. Which cluster(s) appear to show the most expression for this feature? Does that match with the paper?
+>Q18. Which cluster(s) appear to show the most expression for this feature? Does that match with the paper?
 
 To get an overview of all the markers we identified in our dataset, we can use a heatmap to visualize the top 5 markers for each cluster.
 
@@ -79,7 +79,7 @@ DoHeatmap(sceDataSubset, features = top5_cluster$gene) + NoLegend()+
     theme(text = element_text(size = 10))
 ```
 
->Q. Were you able to identify the same markers as they did in the paper? What could have resulted in these differences?
+>Q19. Were you able to identify the same markers as they did in the paper? What could have resulted in these differences?
 
 
 
