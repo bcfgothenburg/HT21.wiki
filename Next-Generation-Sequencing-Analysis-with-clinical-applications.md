@@ -4,10 +4,10 @@
 Some exercises for the course:
 
   * [Sequence bioinformatics](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-I:-Sequence-Bioinformatics) 
-  * [Alignment visualization](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-I:-Alignment-visualization) 
-  * [R intro exercises](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-I:-R-intro-exercises) 
-  * [Mutation analysis of Papillion-Lefèvre Syndrome](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-I:-PLS-mutation-analysis) 
-  * [Comparison of pedriatic and adult patients with COVID-19](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-I:-covid-gene-expression) 
+  * [Alignment visualization](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-II:-Alignment-visualization) 
+  * [R intro exercises](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-III:-R-intro-exercises) 
+  * [Mutation analysis of Papillion-Lefèvre Syndrome](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-IV:-PLS-mutation-analysis) 
+  * [Comparison of pedriatic and adult patients with COVID-19](https://github.com/bcfgothenburg/HT21/wiki/NG01CF-V:-covid-gene-expression) 
 
 
 ***
