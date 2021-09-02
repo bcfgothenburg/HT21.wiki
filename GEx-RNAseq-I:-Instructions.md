@@ -226,7 +226,7 @@ Plot the top 20 most significant genes:
 
 Adding different types of identifiers to our significant genes help us to use web-based tools, especially when they require a specific identifier (different to the ones we have for instance). You could do this directly at BioMart's webpage, but let's use R this time!
 
-1. Load the ``AnnotationDbi`` package. [Here](https://www.bioconductor.org/packages/release/bioc/vignettes/AnnotationDbi/inst/doc/IntroToAnnotationPackages.pdf) you can find useful information about how to run the tool. 
+1. Load the ``AnnotationDbi`` and the ``org.Hs.eg.db`` packages. [Here](https://www.bioconductor.org/packages/release/bioc/vignettes/AnnotationDbi/inst/doc/IntroToAnnotationPackages.pdf) you can find useful information about how to run the tool. 
 
 2. Annotate your data you need to use the function ``mapIds()``. The keys are your genes, the column is ``SYMBOL`` and the keytype is ``ENSEMBL``. 
 
