@@ -5,6 +5,8 @@ _Course: HT21 Gene expression analysis using R (SC00034)_
 PCR is typically used to measure the amount of gene transcripts or double-stranded DNA in a sample and is used for both diagnostic and basic research. 
 In these exercises we will assess efficiency and quantify gene expression of a target gene ``c-myc``, normalized by a ``control GAPDH`` in kidney samples relative to the brain samples. We will use the ΔΔCT method to get the relative quantification and we will also compare the expression between groups.
 
+_Based on [Analysis of real-time qPCR data](https://cran.r-project.org/web/packages/pcr/vignettes/qpcr_analysis.html)_
+
 Good Luck\!
 
 ## Relative quantification using the ΔΔCT method
