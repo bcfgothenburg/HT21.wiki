@@ -45,7 +45,6 @@ _Course: HT21 Gene expression analysis using R (SC00034)_
 4.  **Which pairs of comparisons have the most common significant genes?**
 
 ***
-### Next: [If you have time I](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VIII:-If-you-have-time-I) 
 ### Previous: [Data analysis](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VI:-Data-analysis) 
 ### Home: [Gene Expression Analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 ***
