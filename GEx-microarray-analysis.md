@@ -35,7 +35,7 @@ BiocManager::install(c("limma", "oligo","annotate",
 
 2.  Load all the packages using the function `library()`.
 
-**Q1. Use the function `sessionInfo()` to see which versions you are
+>**Q1. Use the function `sessionInfo()` to see which versions you are
     using of the R packages. Write which versions of the above packages
     you are using in your report.**
 
@@ -138,7 +138,7 @@ head(targets)
         you can use this together with the `sampleNames` argument to
         give the samples proper names.
 
-**Q2. Describe the dataset that you have just read into R. Your
+>**Q2. Describe the dataset that you have just read into R. Your
     description should include: array annotation, sample size, number of probes, study design, which groups are present in the dataset, is it a
         paired or unpaired design?**
 
@@ -182,7 +182,7 @@ normalize and background arguments, and you will still get an
         patient groups and/or phenotypes in different colors.
       - *Include the two MDSplots in your report.*
 
-**Q3. Write a comment in your report about the differences you can see
+>**Q3. Write a comment in your report about the differences you can see
     before and after normalization and background correction.**
 
 
@@ -240,7 +240,7 @@ keep <- which(!is.na(fData(esetBN)$Symbol))
 esetBNfiltered<-esetBN[keep,]
 ```
 
-**Q4. Why do you think we want to remove the probes that do not annotate to
+>**Q4. Why do you think we want to remove the probes that do not annotate to
 a gene in our downstream analysis?**
 
 ## Data analysis
@@ -291,7 +291,7 @@ data\!
     t-statistics for the linear models and store the results in
     a variable.
 
-**Q5. Above you are doing 4 comparisons, which comparisons are
+>**Q5. Above you are doing 4 comparisons, which comparisons are
     paired/unpaired?**
 
 ## Results
@@ -339,7 +339,7 @@ data\!
 
 <!-- end list -->
 
-**Q6. Which pairs of comparisons have the most common significant genes?**
+>**Q6. Which pairs of comparisons have the most common significant genes?**
 
 ***
 ### Home: [Gene Expression Analysis using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
