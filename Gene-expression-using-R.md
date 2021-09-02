@@ -20,8 +20,7 @@ Some exercises for the course:
      * [Annotation](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-V:-Annotation) 
      * [Data analysis](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VI:-Data-analysis) 
      * [Results](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VII:-Results) 
-     * [If you have time I](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VIII:-If-you-have-time-I) 
-     * [If you have time II](https://github.com/bcfgothenburg/HT21/wiki/GEx-MA-VIII:-If-you-have-time-II) 
+    
 
   * RNAseq
     * [Instructions](https://github.com/bcfgothenburg/HT21/wiki/GEx-RNAseq-I:-Instructions) 
