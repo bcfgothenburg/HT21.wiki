@@ -4,9 +4,6 @@ _Course: HT21 Gene expression analysis using R (SC00034)_
 ## Background 
 PCR is typically used to measure the amount of gene transcripts or double-stranded DNA in a sample and is used for both diagnostic and basic research. 
 In these exercises we will assess efficiency and quantify gene expression, as well as compare expression between groups
-## Instructions
-One question per exercise is highlighted bold. These question needs to be addressed in your report to pass this course.  
-The report can be written in Word or a similar program and should reply to the questions. You don’t need to include your code. 
 
 Good Luck\!
 
