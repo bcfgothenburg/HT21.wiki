@@ -3,7 +3,11 @@ _Course: HT21 Next Generation Sequencing Analysis with clinical applications (NG
 
 The aim of this practical is to get you started using ``Galaxy``, an open source, web-based platform for data intensive biomedical research.
 
+***
+<p  align="center">
+<img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy.png" width="60%"></p>
 
+***
 # The Data
 
 Download ``xlaev_unknown.fasta`` from CANVAS.
