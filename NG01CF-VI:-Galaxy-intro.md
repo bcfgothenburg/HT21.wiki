@@ -210,3 +210,12 @@ Look for the following sequences:
 
 
 -->
+
+### Well done! Now you should be able to use Galaxy for future exercises!
+
+***
+### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications) 
+***
+
+
+_Developed by Marcela Dávila, 2021_
