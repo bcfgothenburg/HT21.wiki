@@ -135,7 +135,7 @@ Inspect the file by clicking on the ``eye icon``
 * Click on the ``eye icon``
    * You will see the list of identifiers from the BLAST results
 
-      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_12.png" width="40%"></p>
+      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_12.png" width="50%"></p>
 
    
 
@@ -153,13 +153,13 @@ Set the following parameters as indicated:
    5. **MAFFT flavour** --> ``auto`
    6. Click **Execute**
    
-   <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_11.png" width="50%"></p>
+      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_11.png" width="50%"></p>
 
 * Click on the ``job's name`` 
    * Click on the ``download symbol`` and open with ``Jalview``
    * Have a quick look at the alignment
 
-   <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_13.png" width="80%"></p>
+      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_13.png" width="50%"></p>
 
 
 # Phylogenetic tree 
@@ -177,7 +177,7 @@ Set the following parameters as indicated:
    5. **Protein or nucleotide alignment** --> ``Protein``
    6. Click **Execute**
    
-   <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_14.png" width="50%"></p>
+      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_14.png" width="50%"></p>
 
 * Click on the ``eye icon``
    * You will see a file format based on the Newick file format, which embed additional information about each node in the tree. This format is known as the NHX format or the New Hampshire X format.
