@@ -83,7 +83,6 @@ Set the following parameters as indicated:
 
 * Click on the ``eye icon``
 
-   <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_6.png" width="50%"></p>
 
 >Q4. Based on these results, what kind of sequence do you have?
 
@@ -136,12 +135,6 @@ Inspect the file by clicking on the ``eye icon``
    <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_10.png" width="40%"></p>
 
 
-* Click on the ``eye icon``
-   * You will see the list of identifiers from the BLAST results
-
-      <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_12.png" width="50%"></p>
-
-   
 
 # Multiple sequence alignment with MAFFT
 
