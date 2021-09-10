@@ -22,7 +22,7 @@ FeaturePlot(sceDataSubset,
             features = top10, 
             ncol=3) + theme_minimal(base_size = 8)
 ```
->Q16. How are the genes distributed?
+>Q17. How are the genes distributed?
 
 ## Finding Marker genes
 
