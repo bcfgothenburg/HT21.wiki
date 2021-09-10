@@ -1145,8 +1145,6 @@ missense => nt change with aa change
 -->
 
 
-## Variant filtering using R
-
 You could do some filtering within in VEP however, it will be quicker if we download the files and work with them locally.
 
 * Under the ``Download`` box
@@ -1154,31 +1152,518 @@ You could do some filtering within in VEP however, it will be quicker if we down
      * Save the files with the corresponding sample name.
      
      
+## Variant filtering using R     
+
+
+The following code will help you to filter the variants. 
+
+In most of the cases, you should `copy/paste` the code. There will be some instances where you will be asked to decide on a value/threshold/color and this will be highlighted in **bold** within the instructions and in ``CAPS`` within the code. 
+
+You are not expected to understand all the code, however you are more than welcome to ask!. **Learning R takes a lot of practice!**
+
+     
+Start ``R`` in your local computer.     
+     
+     
+Select your working directory (where you saved the annotated files):
+  ``Session -> Set Working Directory -> Choose directory``
+  
+
+  
+Let's load the packages we will be using. Remember that ``packages`` bundle together code, data, documentation, and tests, and is easy to share with others. They are an excellent way to reuse code, specially because the chances that someone has already solved a problem that you’re working on are big and you don't need to start from scratch:
+
+```r
+# Install them first if you don't have them already
+# install.packages("tidyverse")
+# install.packages("ggvenn") 
+
+
+# Load required packages
+library(tidyverse) # data manipulation
+library(ggvenn) # Venn diagram
+```
+
+
+Now we need to read the data in R. <font color="SteelBlue"> In the code below, replace the text with your annotated file names. Make sure the name is within double quotes</font>:
+
+```r
+# Read in data
+A <- read_table("WRITE_THE_NAME_OF_YOUR_SampleA_FILE")
+B <- read_table("WRITE_THE_NAME_OF_YOUR_SampleB_FILE")
+
+# Inspect the data
+colnames(A)
+knitr::kable(head(A), caption = "Sample A")
+```
      
 
->Q. What are the most likely mutations to be related to PLS? In which gene(s) are they?
-
 <!--
+```{r, echo=FALSE}
+# Read in data
+A <- read_table("SampleA_aUaYGmGJov17rFmQ.txt")
+B <- read_table("SampleB_pWKLMpLg7CqPlITz.txt")
+
+colnames(A)
+```
+
+```{console}
+Table: Sample A
+
+|#Uploaded_variation |Location             |Allele                                    |Consequence                                  |IMPACT   |SYMBOL    |Gene   |Feature_type |Feature     |BIOTYPE                |EXON |INTRON |HGVSc |HGVSp |cDNA_position |CDS_position |Protein_position |Amino_acids |Codons |Existing_variation |DISTANCE |STRAND |FLAGS |SYMBOL_SOURCE |HGNC_ID |MANE_SELECT |MANE_PLUS_CLINICAL |TSL |APPRIS |REFSEQ_MATCH |REFSEQ_OFFSET |GIVEN_REF |USED_REF |BAM_EDIT |SIFT |PolyPhen |AF     |CLIN_SIG |SOMATIC |PHENO |PUBMED |MOTIF_NAME |MOTIF_POS |HIGH_INF_POS |MOTIF_SCORE_CHANGE |TRANSCRIPTION_FACTORS |
+|:-------------------|:--------------------|:-----------------------------------------|:--------------------------------------------|:--------|:---------|:------|:------------|:-----------|:----------------------|:----|:------|:-----|:-----|:-------------|:------------|:----------------|:-----------|:------|:------------------|:--------|:------|:-----|:-------------|:-------|:-----------|:------------------|:---|:------|:------------|:-------------|:---------|:--------|:--------|:----|:--------|:------|:--------|:-------|:-----|:------|:----------|:---------|:------------|:------------------|:---------------------|
+|.                   |11:49359646-49359646 |A                                         |intergenic_variant                           |MODIFIER |-         |-      |-            |-           |-                      |-    |-      |-     |-     |-             |-            |-                |-           |-      |rs7929980          |-        |-      |-     |-             |-       |-           |-                  |-   |-      |-            |-             |-         |-        |-        |-    |-        |-      |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+|.                   |11:49359664-49359664 |C                                         |intergenic_variant                           |MODIFIER |-         |-      |-            |-           |-                      |-    |-      |-     |-     |-             |-            |-                |-           |-      |rs73475109         |-        |-      |-     |-             |-       |-           |-                  |-   |-      |-            |-             |-         |-        |-        |-    |-        |-      |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+|.                   |11:49737518-49737518 |G                                         |intron_variant,non_coding_transcript_variant |MODIFIER |LOC440040 |440040 |Transcript   |NR_027044.1 |transcribed_pseudogene |-    |2/6    |-     |-     |-             |-            |-                |-           |-      |rs77352298         |-        |1      |-     |EntrezGene    |-       |-           |-                  |-   |-      |-            |-             |A         |A        |OK       |-    |-        |-      |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+|.                   |11:80291755-80291792 |ATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTA |intergenic_variant                           |MODIFIER |-         |-      |-            |-           |-                      |-    |-      |-     |-     |-             |-            |-                |-           |-      |rs63220460         |-        |-      |-     |-             |-       |-           |-                  |-   |-      |-            |-             |-         |-        |-        |-    |-        |-      |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+|.                   |11:80292380-80292380 |T                                         |intergenic_variant                           |MODIFIER |-         |-      |-            |-           |-                      |-    |-      |-     |-     |-             |-            |-                |-           |-      |rs17364751         |-        |-      |-     |-             |-       |-           |-                  |-   |-      |-            |-             |-         |-        |-        |-    |-        |0.0443 |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+|.                   |11:80292484-80292484 |T                                         |intergenic_variant                           |MODIFIER |-         |-      |-            |-           |-                      |-    |-      |-     |-     |-             |-            |-                |-           |-      |rs17298955         |-        |-      |-     |-             |-       |-           |-                  |-   |-      |-            |-             |-         |-        |-        |-    |-        |0.0635 |-        |-       |-     |-      |-          |-         |-            |-                  |-                     |
+```
+-->
+
+## Summarizing data 
+
+It is important to have an overview of the entire dataset, so summary statistics and graphs are quite helpful to scan our data. We will look at:
+
+1. Amount of mutations per sample
+2. Amount of mutations per chromosome per sample
+3. Distribution of mutations based on their annotated consequences
+4. Distribution of mutations based on selected consequences
+5. Distribution of mutations based on functional effects
+
+### 1. Amount of mutations per sample
+
+```r
+# How many mutations per sample
+A %>% 
+  distinct(Location, Allele, .keep_all = TRUE) %>% 
+  nrow
+
+B %>% 
+  distinct(Location, Allele, .keep_all = TRUE) %>% 
+  nrow
+```
+
+### 2. Amount of mutations per chromosome per sample
+
+
+```r
+# How many mutations per chromosome per sample
+A %>% 
+  mutate(CHROM = str_replace(Location, ":.+", "")) %>% 
+  group_by(CHROM) %>% 
+  distinct(Location, Allele) %>% 
+  summarise(N_mutations=n())
+
+B %>% 
+  mutate(CHROM = str_replace(Location, ":.+", "")) %>% 
+  group_by(CHROM) %>% 
+  distinct(Location, Allele) %>% 
+  summarise(N_mutations=n())
+```
+
+>Q31. Which chromosome has more mutations in each sample? Was this expected?
+<!--
+
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
-ADD ANSWER
+chr11 has more SNPs, it is expected since our data is mostly only form chr11
 ```
 
 </details><br>
 -->
 
->Q. What was your strategy to idenfity the mutation(s)?
+### 3. Distribution of mutations based on their annotated consequences
+
+```r
+A_tmp <- A %>% select(Consequence) %>% mutate(Sample = "A"); head(A_tmp)
+B_tmp <- B %>% select(Consequence) %>% mutate(Sample = "B"); head(B_tmp)
+
+# Barplot
+bind_rows(A_tmp, B_tmp) %>% 
+          ggplot(aes(x=Consequence, fill=Sample)) + 
+          geom_bar(stat="count", position="dodge") +
+          theme_classic() +
+          theme(axis.text.x = element_text(angle = 45, vjust = 0.9, hjust=1))
+```
+
+
+### 4. Distribution of mutations based on selected consequences
+
+Sometimes we need to show partial results, showing all the results is not always the best, specially when the data does not add any value.
+
+To list the different ``Consequences`` values run:
+
+```r
+unique(A$Consequence)
+```
+
+>Q32. Which consequences would you select to create a simplified overview? [Here](http://www.ensembl.org/info/genome/variation/prediction/predicted_data.html) is a reminder of what each consequence means.
 
 <!--
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+* intronic_variant: this is interesting because the data is exome, this of course may look different if we load the complete datasets
+* intron_variant,non_coding_transcript_variant: overlaping ncRNAs are always interesting
+* synonymous_variant: even if they do not make any damage (hopefully) is good to have an idea of how mutated are the coding regions
+* missense_variant: most important
+* regulatory and upstream_variants: may affect the level of transcription of a gene
+
+This will of course depend on what you want to show!
+```
+
+</details><br>
+-->
+
+For our example, let's display only the ``synonymous_variant``, ``missense_variant``, ``protein_altering_variant`` and  ``regulatory_region_variant``. **In the code below, add these consequences. Remember to add the term within double quotes**: 
+
+```r
+
+bind_rows(A_tmp, B_tmp) %>% 
+  filter(Consequence %in% c("ADD_CONSEQUENCE_TERM", "ADD_CONSEQUENCE_TERM", "ADD_CONSEQUENCE_TERM", "ADD_CONSEQUENCE_TERM")) %>% 
+  ggplot(aes(x=Consequence, fill=Sample)) + 
+  geom_bar(stat="count", position="dodge") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 0.9, hjust=1))
+
+```
+<!--
+
+```{r, echo=FALSE}
+
+bind_rows(A_tmp, B_tmp) %>% 
+  filter(Consequence %in% c("synonymous_variant", "missense_variant", "protein_altering_variant",  "regulatory_region_variant")) %>% 
+  ggplot(aes(x=Consequence, fill=Sample)) + 
+  geom_bar(stat="count", position="dodge") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 0.9, hjust=1))
+
+```
+-->
+
+
+### 5. Distribution of mutations based on functional effects
+
+Let's look at the ``SIFT`` score distribution. Remember that SIFT predicts whether an amino acid substitution is likely to affect protein function based on sequence homology and the physico-chemical similarity between the alternate amino acids. 
+
+```r
+A_tmp <- A %>% select(SIFT) %>% mutate(Sample = "A"); head(A_tmp)
+B_tmp <- B %>% select(SIFT) %>% mutate(Sample = "B"); head(B_tmp)
+
+# Barplot
+bind_rows(A_tmp, B_tmp) %>% 
+          ggplot(aes(x=SIFT, fill=Sample)) + 
+          geom_bar(stat="count", position="dodge") +
+          theme_classic() +
+          theme(axis.text.x = element_text(angle = 45, vjust = 0.9, hjust=1))
+```
+
+>Q33. At first sight, what can you conclude form this plot?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+It seems as if no mutation has been annotated in terms of functional effects
+```
+</details><br>
+-->
+Display the counts for the different functional effects:
+
+```r
+knitr::kable(table(A_tmp), caption="Functional effect for Sample A")
+knitr::kable(table(B_tmp), caption="Functional effect for Sample B")
+```
+
+>Q34. Was your previous conclusion valid?
+
+<!--
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+The annotated SNPs are few in comparison to the unannotated ones
+that is why we can not see them in the plot. Be careful and always
+inspect your data from different angles
+```
+</details><br>
+-->
+
+**A quick note on annotation tools**
+
+As we have discussed, there are a lot of algorithms and software for one task. In Bioinformatics, we need to set some initial assumptions to analyze the data and therefor, different tools give different results. Specially because these are predictions.
+
+To exemplify this, compare the scores from ``SIFT`` and ``Polyphen-2``:
+
+```r
+A %>% 
+  mutate(SIFT_num = parse_number(SIFT),
+         PolyPhen_num = parse_number(PolyPhen)) %>% 
+  ggplot(aes(x=SIFT_num, y=PolyPhen_num)) + 
+  geom_point(alpha=0.2, size = 3) +
+  scale_x_reverse()+
+  annotate("text", x=0.8, y=0.2, label= "benign/tolerated") + 
+  annotate("text", x=0.2, y=0.8, label= "damaging/deleterious") + 
+  annotate(geom="rect", xmin=0.5, xmax=0, ymin=0, ymax=0.5, fill="#F8766D", alpha=0.2) +
+  annotate(geom="rect", xmin=1, xmax=0.5, ymin=0.5, ymax=1, fill="#619CFF", alpha=0.2) +
+  theme_classic() 
+```
+
+As you can see there are mutations being predicted as benign by ``SIFT`` while those same mutations are annotated as damaging by ``PolyPhen-2`` (red rectangle) and viceversa (blue rectangle). Always be critical about the results you get.
+
+## Data filtering
+
+Now that we have an overall look of our data, it is time to filter the mutations. A common strategy is to focus on mutations that:
+
+* are within exons (or ``protein_coding``)
+* are annotated as a ``missense_variant``
+* are classified other than ´´tolerated/benign`` 
+
+Let's do this step by step:
+
+```r
+# 1. BIOTYPE == protein_coding 
+A %>% 
+  filter(BIOTYPE == "protein_coding") %>% 
+  distinct(Location, Allele, .keep_all = TRUE) %>% 
+  nrow
+
+B %>% 
+  filter(BIOTYPE == "protein_coding") %>% 
+  distinct(Location, Allele, .keep_all = TRUE) %>% 
+  nrow
+```
+
+>Q35. Which percentage of mutations did you filter out?
+<!--
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+A - 94.76113%
+B - 94.73759%
+```
+</details><br>
+-->
+
+```r
+# 2. CONSEQUENCE == missense_variant
+A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant") %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+
+B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant") %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+```
+
+>Q36. Which percentage of mutations did you filter out from the total?
+<!--
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  
+```{console}
+A - 99.98375%
+B - 99.98321%
+```
+
+</details><br>
+-->
+**For this filtering step, select either ``SIFT`` or ``PolyPhen`` (without quotes in the code). Remember that SIFT label is ``tolerated``, while PolyPhen uses ``benign`` (in between double quotes in the code).**
+
+
+```r
+# 3. SIFT != tolerated and Polyphen != benign
+A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(ADD_SIFT_OR_PolyPhen, "ADD_tolerated_OR_benign")) %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+
+B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(ADD_SIFT_OR_PolyPhen, "ADD_tolerated_OR_benign")) %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+```
+
+<!--
+
+```{r}
+as <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(SIFT, "tolerated")) %>%  
+  distinct(Location, Allele) %>% 
+  nrow; head(as)
+
+ap <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(PolyPhen, "benign")) %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+
+bs <- B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(SIFT, "tolerated")) %>%  
+  distinct(Location, Allele) %>% 
+  nrow
+
+bp <- B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(PolyPhen, "benign")) %>% 
+  distinct(Location, Allele) %>% 
+  nrow
+
+knitr::kable(data.frame(as,bs,ap,bp), caption="SIFT vs PolyPhen")
+```
+-->
+
+>Q37. Why are we using the ``Location`` and ``Allele`` to differentiate between mutations? Wouldn't the ``Location`` be enough?
+<!--
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+In a same location we can have different mutations
+
+1:10-10   A > C
+1:10-10   A > G
+
+We need to include both to make sure it is the same mutation causing the effect
+```
+-->
+</details><br>
+
+Display the filtered information adding the name of the gene (``SYMBOL``), the aminoacid change (``Amino_acids``) and the dbSNP identifier (``Existing_variation``). **In the code below, add the column names under the ``distinct()`` function**:
+
+```r
+# 3. SIFT != tolerated and Polyphen != benign
+A_filtered <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(ADD_SIFT_OR_PolyPhen, "ADD_tolerated_OR_benign")) %>% 
+  distinct(Location, Allele, ADD_HERE_THE_COLUMN_NAMES) 
+
+knitr::kable(A_filtered, caption = "Filtered mutations from Sample A")
+
+B_filtered <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(ADD_SIFT_OR_PolyPhen, "ADD_tolerated_OR_benign")) %>% 
+  distinct(Location, Allele, ADD_HERE_THE_COLUMN_NAMES) 
+
+knitr::kable(A_filtered, caption = "Filtered mutations from Sample B")
+```
+
+<!--
+
+
+```{r, echo=FALSE}
+A_filtered <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(SIFT, "tolerated")) %>%  
+  distinct(Location, Allele, SYMBOL, Amino_acids, Existing_variation) 
+
+A_filtered_p <- A %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(PolyPhen, "benign")) %>% 
+  distinct(Location, Allele, SYMBOL, Amino_acids, Existing_variation)
+
+B_filtered <- B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(SIFT, "tolerated")) %>%  
+  distinct(Location, Allele, SYMBOL, Amino_acids, Existing_variation) 
+
+B_filtered_p <- B %>% 
+  filter(BIOTYPE == "protein_coding" & Consequence == "missense_variant" & !str_detect(PolyPhen, "benign")) %>% 
+  distinct(Location, Allele, SYMBOL, Amino_acids, Existing_variation)
+
+knitr::kable(A_filtered, caption = "SIFT filtered mutations from Sample A")
+
+knitr::kable(A_filtered, caption = "PolyPhen filtered mutations from Sample B")
+
+knitr::kable(A_filtered, caption = "SIFT filtered mutations from Sample A")
+
+knitr::kable(A_filtered, caption = "PolyPhen iltered mutations from Sample B")
+
+```
+-->
+
+## Sample comparison
+
+Since we have two samples from two patients that suffer the same disease, we should focus on those mutations that are shared by both individuals. **In the code below, select two different colors for the venn diagram. Don't forget to add them within double quotes**:
+
+```r
+A_mutations <- A_filtered %>%  
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+B_mutations <- B_filtered %>% 
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+ggvenn(list(A=A_mutations, B=B_mutations), fill_color = c("ADD_COLOR1_HERE", "ADD_COLOR2_HERE"))
+
+```
+<!--
+
+Filtered mutations based on ``SIFT``:
+
+```{r, echo=FALSE}
+A_mutations <- A_filtered %>%  
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+B_mutations <- B_filtered %>% 
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+ggvenn(list(A=A_mutations, B=B_mutations), fill_color = c("red", "blue"))
+```
+
+Filtered mutations based on ``PolyPhen``:
+
+```{r, echo=FALSE}
+
+A_mutations <- A_filtered_p %>%  
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+B_mutations <- B_filtered_p %>% 
+  mutate(Mutation = paste(Location, Allele, SYMBOL, Amino_acids, Existing_variation, sep="|")) %>% 
+  pull(Mutation)
+
+ggvenn(list(A=A_mutations, B=B_mutations), fill_color = c("green", "purple"))
+
+```
+-->
+
+To get the final candidate mutations:
+
+```r
+# Table/List of common mutations
+intersect(A_mutations, B_mutations)
+```
+
+From this result, you should end up with 8 candidate genes. 
+
+The next step would be to read about these genes and try to find a connection to the disease, in our case, to *PLS*. Once you have justified some of those genes to be causitive, then you would do some experimental validations to probe that your mutation(s) is indeed responsible for *PLS*. 
+
+## Optional
+
+>Q.38 Try to identify the gene that could be related to the **Papillion-Lefèvre Syndrome**
+
+<!--
+
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
 CTSC 88 309 301
 ```
-
-</details><br>
 -->
+</details><br>
+
+
+
+
+
+
+
+
+
+
 
 
 *Well done! now you have the general workflow to identify disease causing mutations!*
@@ -1188,4 +1673,5 @@ CTSC 88 309 301
 ***
 
 
-_Developed by Marcela Dávila, 2021_
+
+_Developed by Marcela Dávila, Jari Martikainen and Björn Andersson, 2021_
