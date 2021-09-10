@@ -149,9 +149,9 @@ sceDataSubset
 VlnPlot(sceDataSubset, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
 ```
 
->Q8. Why do we want to remove potential outliers?
+>Q6. Why do we want to remove potential outliers?
 
->Q9. How many cells and genes did we start with and how many were removed after filtering?
+>Q7. How many cells and genes did we start with and how many were removed after filtering?
 
 <!--
 
@@ -184,7 +184,7 @@ sceDataSubset <- NormalizeData(sceDataSubset, normalization.method = "LogNormali
 sceDataSubset[["originalexp"]]@data[8:18,1:5]
 ```
 
->Q10. Why do we Normalize the data?
+>Q8. Why do we Normalize the data?
 
 ## Finding Variable Features
 
@@ -209,7 +209,7 @@ Make a note of the top10 genes.
  [7] "Fabp4.ENSMUSG00000062515"  "Cd74.ENSMUSG00000024610"  
  [9] "Col3a1.ENSMUSG00000026043" "Col1a2.ENSMUSG00000029661"-->
 
->Q11. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
+>Q9. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
 <!---->
 
 ## Scaling
