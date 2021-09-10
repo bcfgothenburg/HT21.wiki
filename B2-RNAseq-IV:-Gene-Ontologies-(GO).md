@@ -17,8 +17,9 @@ First lets install the tool, if you don't have it already remove the hash and ru
 
 ```r
 #BiocManager::install("topGO")
+#BiocManager::install("Rgraphviz")
 library(topGO)
-
+library(Rgraphviz)
 ```
 
 First read in the result from the differential expression analysis.  
