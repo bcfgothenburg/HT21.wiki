@@ -148,13 +148,10 @@ sceDataSubset
 
 VlnPlot(sceDataSubset, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
 ```
-Once you are satisfied with your thresholds you should know that the standard by ``Seurat`` for filtering cells suggests: **feature counts over 2,500 or less than 200 and cells that have more than 5% mitochondrial counts**. 
 
->Q6. Are these standard thresholds similar to what you chose?
+>Q8. Why do we want to remove potential outliers?
 
->Q7. Why do we want to remove potential outliers?
-
->Q8. How many cells and genes did we start with and how many were removed after filtering?
+>Q9. How many cells and genes did we start with and how many were removed after filtering?
 
 <!--
 
@@ -187,7 +184,7 @@ sceDataSubset <- NormalizeData(sceDataSubset, normalization.method = "LogNormali
 sceDataSubset[["originalexp"]]@data[8:18,1:5]
 ```
 
->Q9. Why do we Normalize the data?
+>Q10. Why do we Normalize the data?
 
 ## Finding Variable Features
 
@@ -212,7 +209,7 @@ Make a note of the top10 genes.
  [7] "Fabp4.ENSMUSG00000062515"  "Cd74.ENSMUSG00000024610"  
  [9] "Col3a1.ENSMUSG00000026043" "Col1a2.ENSMUSG00000029661"-->
 
->Q10. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
+>Q11. Do you think 2000 variable features is reasonable for the number of features we started with? What about after filtering?
 <!---->
 
 ## Scaling
@@ -231,4 +228,3 @@ GetAssayData(sceDataSubset, slot = "scale.data")[8:18,1:5]
 ***
 
 _Developed by Alina Orozco, 2021._
-_Modified by Alina Orozco, 2021_
