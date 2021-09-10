@@ -38,7 +38,7 @@ DimHeatmap(sceDataSubset, dims = 6, cells = 100, balanced = TRUE, ncol = 3)
 
 These visualizations are useful to explore our data and have an idea of how many PCs we need to include for downstream analyses.
 
->Q12. Select one visualization and describe it.
+>Q10. Select one visualization and describe it.
 
 
 ## Determing the dimensionality of your data
@@ -48,7 +48,7 @@ Next we need to remove excess noise from too many principal components for later
 ```r
 ElbowPlot(sceDataSubset, reduction = "pca")
 ```
->Q13. According to the ``ElbowPlot``, around which PCs do we see that the majority of true variance is captured?
+>Q11. According to the ``ElbowPlot``, around which PCs do we see that the majority of true variance is captured?
 
 <!--15 maybe-->
 
@@ -79,7 +79,7 @@ sceDataSubset <- FindClusters(sceDataSubset, resolution = 0.5)
 ```
 The ``resolution`` dictates the amount of clusters you want to obtain, values ``above 1.0`` gives you ``more clusters``, while values ``below 1.0`` generates ``less clusters``.
 
->Q14. How many clusters did you generate with ``resolution = 0.5``?
+>Q12. How many clusters did you generate with ``resolution = 0.5``?
 
 ## Non-linear Dimensional Reduction
 
@@ -101,7 +101,7 @@ DimPlot(sceDataSubset, reduction = "tsne")
 
 Going back to the [paper](https://www.nature.com/articles/s41467-017-02001-5)
 
->Q15. Did you identify the same amount of clusters? If not, try using different parameters for both dimensions and resolution. Comment on how the results differ
+>Q13. Did you identify the same amount of clusters? If not, try using different parameters for both dimensions and resolution. Comment on how the results differ
 
 
 To visualize the separation of cells ``by condition``, we would need to change the current active identity as shown below:
@@ -123,7 +123,7 @@ DimPlot(sceDataSubset)
 Idents(sceDataSubset) <- "seurat_clusters"
 ```
 
->Q16. Given the above plot, do you think the parameters used for variable features, dimensional reduction and clustering accurately represent the
+>Q14. Given the above plot, do you think the parameters used for variable features, dimensional reduction and clustering accurately represent the
 transcriptomic profile of our MEC data?
 <!---->
 
