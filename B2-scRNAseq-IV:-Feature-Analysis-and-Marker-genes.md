@@ -92,4 +92,4 @@ DoHeatmap(sceDataSubset, features = top5_cluster$gene) + NoLegend()+
 ***
 
 _Developed by Alina Orozco, 2021._
-_Modified by Alina Orozco, 2021_
+
