@@ -1637,11 +1637,10 @@ To get the final candidate mutations:
 intersect(A_mutations, B_mutations)
 ```
 
-From this result, you should end up with 8 candidate genes. 
+From this result, you should end up with 7 candidate genes: ``CTSC``, ``CHORDC1``, ``FOLH1B``, ``NOX4``, ``SYTL2``, ``TMEM135`` and ``TRIM49C`` with a total of 13 point mutations.
 
 The next step would be to read about these genes and try to find a connection to the disease, in our case, to *PLS*. Once you have justified some of those genes to be causitive, then you would do some experimental validations to probe that your mutation(s) is indeed responsible for *PLS*. 
 
-## Optional
 
 >Q.38 Try to identify the gene that could be related to the **Papillion-Lefèvre Syndrome**
 
