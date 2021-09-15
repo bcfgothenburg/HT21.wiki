@@ -1642,7 +1642,7 @@ From this result, you should end up with 7 candidate genes: ``CTSC``, ``CHORDC1`
 The next step would be to read about these genes and try to find a connection to the disease, in our case, to *PLS*. Once you have justified some of those genes to be causitive, then you would do some experimental validations to probe that your mutation(s) is indeed responsible for *PLS*. 
 
 
->Q.38 Try to identify the gene that could be related to the **Papillion-Lefèvre Syndrome**
+>Q38. For each gene, justify why/why not they could be a disease causing gene for **Papillion-Lefèvre Syndrome**. Hint: Browse ``Pubmed`` for some biological information.
 
 <!--
 
