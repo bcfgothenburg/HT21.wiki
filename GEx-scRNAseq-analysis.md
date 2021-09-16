@@ -116,9 +116,9 @@ Now it's time to cluster our cells. Seurat uses a graph-based method to cluster 
 
 2. Cluster your cells using `FindClusters()`. Here you have to decide on what resolution to use. Normally setting the resolution between 0.2-1.2 gives a good result. Lower resolution gives you fewer clusters and a higher resolution give you more clusters. One suggestion is to try with different parameters and look at the UMAP!
 
-Visualize the clusters using non-linear dimensional reduction techniques tSNE and UMAP. 
+Visualize the clusters using non-linear dimensional reduction technique UMAP (if UMAP doesn't work for you use tSNE instead `RunTSNE()`). 
 
-3. Run `RunUMAP` using the same number of dims as before. 
+3. Run `RunUMAP()` using the same number of dims as before. 
 
 4. Plot using `DimPlot()`. Don't forget to specify the reduction method.
 
@@ -163,7 +163,7 @@ Remember that
 
 9. Do a heat map using `DoHeatmap()` showing the expression for the top10 genes of each condition by adding `features=top10$gene` as argument.
 
->**Q6. In this cell type, do APP/PS1 differ a lot from WT? What are the top positive marker genes?** 
+>**Q6. In this cell type, do APP/PS1 differ from WT? What are the top positive marker genes?** 
 
 
 Well done everyone! Now you have a good understanding about what information you can get out from singe-cell RNA-seq data.
