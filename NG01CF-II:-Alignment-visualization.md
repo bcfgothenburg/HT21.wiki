@@ -25,7 +25,10 @@ For this practical, these are the files you will be using:
 * RNAseq_fastqc.html
 * RNAseq.bam.tdf
 ```
-Download them from the ``002_QC/alignments`` folder if you haven't.
+You find this files in CANVAS under the ``NGS introduction`` module: 
+
+* ``Exome.zip`` 
+* ``RNAseq.zip``
 
 
 # Sequencing quality with FastQC
