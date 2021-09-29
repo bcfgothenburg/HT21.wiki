@@ -230,6 +230,8 @@ Adding different types of identifiers to our significant genes help us to use we
 
 2. Annotate your data you need to use the function ``mapIds()``. The keys are your genes, the column is ``SYMBOL`` and the keytype is ``ENSEMBL``. 
 
+## Gene Ontology 
+
 **_OPTIONAL_**
 This final part goes through a gene ontology analysis using topgo. This is optional.
 
