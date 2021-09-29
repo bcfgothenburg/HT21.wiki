@@ -233,7 +233,7 @@ Adding different types of identifiers to our significant genes help us to use we
 ## Gene Ontology 
 
 **_OPTIONAL_**
-This final part goes through a gene ontology analysis using topgo. This is optional.
+This final part goes through a gene ontology analysis using topgo.
 
 *Gene Ontology analysis*
 
