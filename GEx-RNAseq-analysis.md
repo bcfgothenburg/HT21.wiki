@@ -230,6 +230,45 @@ Adding different types of identifiers to our significant genes help us to use we
 
 2. Annotate your data you need to use the function ``mapIds()``. The keys are your genes, the column is ``SYMBOL`` and the keytype is ``ENSEMBL``. 
 
+**_OPTIONAL_**
+This final part goes through a gene ontology analysis using topgo. This is optional.
+
+*Gene Ontology analysis*
+
+The resulting gene list obtained of DE analysis can be very long and hard to interpret. In order to summarize the lists one could perform a Gene Onlogy analysis (GO). Geneontologies describes 3 different aspects:
+
+* __Molecular function__ - A molecular process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities
+* __Cellular component__ -  A location, relative to cellular compartments and structures, occupied by a macromolecular machine when it carries out a molecular function
+* __Biological process__ - A biological process represents a specific objective that the organism is genetically programmed to achieve
+
+You can read more about Gene Ontologies [here](http://geneontology.org/docs/ontology-documentation/)
+
+In this part of the practical we will use our significant gene list from the differential expression analysis to perform a gene set enrichment analysis to find affected GO terms.
+
+1. First lets install the tool ``topGO`` , if you don't have it already remove the hash and run the ``BioCManager``, otherwise go directly to loading the package using ``library``. You might also need ``Rgraphviz``:
+
+2. Then we generate the ``topgo`` object looking at the ontology ``biological process`` (BP). Read more in the [vingette](https://bioconductor.org/packages/release/bioc/vignettes/topGO/inst/doc/topGO.pdf)  
+
+3. Next step is to perform the enrichment test. There are several tests to choose from, here we will use ``Kolmogorv Smirnov``. This test is used when you have manipulated data as input (P-values). KS test compares the distribution of P-values expected at random to the observed distribution of P-values. There are different methods to use in topGO, here we use the default one, ``weigth01``, which is a mixture of the methods ``elim`` (a method that goes through the hierarchy of the go terms and discards significant descendant GO-terms if it hits further up) and ``weight`` (a method that compares the significant scores to detect the most significant term in the hierarchy).
+
+The columns of the output from the analysis are described below:
+* **GO.ID** - Gene ontology ID
+* **Term** - Describing the go term
+* **Annotated** - How many genes does the GO term contain
+* **Significant** - How many of these GO terms are significantly enriched in your list
+* **Expected** - How many would you expect by chance
+* **Weigth1_KS** - P-value from the KS test with the weight method
+
+3. You can use ``showSigOfNodes`` within topgo to plot the hierarchy out to console, you can also save the hierarchy directly using ``printGraph``. Lets try that out. 
+
+In this graph you can see the significant ``GO-Term GO:0070126 mitochondrial translational termination`` in the red square at the lower part of the plot and its location in the hierarchy.
+
+4. Repeat the same analysis focusing on the ``cellular component`` (CC). _Hint: you just need to replace ``ONT="BP"`` to ``ONT="CC"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_CC``
+
+
+5. Now, do the same analysis with the final GO class ``molecular function`` (MF). _Hint: you just need to set ``ONT="MF"`` and when running the ``GeneTable()`` function, save it as ``res_GO_table_MF``
+
+6 Finally let's merge the top 15 GO terms from each class and view it in a table using ``cbind``. 
 
 ***
 ### Home: [Gene expression analysis using R](https://github.com/bcfgothenburg/HT21/wiki/R-programming-applied-to-genomic-data)
