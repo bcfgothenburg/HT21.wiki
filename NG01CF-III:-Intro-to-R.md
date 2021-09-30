@@ -80,12 +80,21 @@ packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
 
 15. Install and load the `mlbench` R package
-16. Run `data(PimaIndiansDiabetes)` to load this dataset.
-17. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`.
+16. Run `data(PimaIndiansDiabetes)` to load the dataset
+17. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`
 
 ### Create a scatterplot
-18. Create a scatterplot with glucose on the x-axis and insuline on the y-axis using the following command:
+18. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
 
-`ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + geom_point()`
+`ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + 
+geom_point()`
 
 where the dots need to be replaced with the variable names.
+
+19. The plot function uses the column names from the data frame as labels for the axis. Now change the x-label and y-label to "Plasma Glucose Concentration" and "Serum insulin (mu U/ml)" by adding the `labs` layer to the previous lines of code. Hint:
+
+`+ labs(x = "...", y = "...")`
+
+20. Next color the points by if the patients have diabetes or not by adding `col=diabetes` within the aes() in the ggplot call
+
+`aes(x=..., y=..., col=diabetes)`
