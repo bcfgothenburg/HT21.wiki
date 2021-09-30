@@ -38,13 +38,22 @@ either a t-test or a wilcoxon test. Test if the length of odotoblasts are equal 
 
 Here we continue with the same dataset as in the previous part. Above we compared the two types of supplements. Here we will instead compare the different doses.
 
-Make a boxplot of the variable len in the dataframe my_data, use the variable dose as grouping variable.
+6. Make a boxplot of the variable len in the dataframe my_data, use the variable dose as grouping variable.
 
 ### One-way ANOVA
 
-1.  We are going to make a one-way anova with `dose` as independent variable. Since `dose` is a numerical variable we need to specify to the ANOVA function that it should be a factor variable. This can be done within the formula: `len ~ factor(dose)`.
+We are going to make a one-way anova with `dose` as independent variable. Since `dose` is a numerical variable we need to specify to the ANOVA function that it should be a factor variable. This can be done within the formula: `len ~ factor(dose)`.
 
-    Use the `aov()` function to do the ANOVA and assign the results into a variable. Use the `summary()` function to look at the results. Is there a significant difference between on tooth length based on the dose? 
+7. Use the `aov()` function to do the ANOVA and assign the results into a variable. Use the `summary()` function to look at the results. Is there a significant difference between on tooth length based on the dose? 
+
+## Linear regression
+Here we will use the Orange dataset. The Orange dataset has 35 rows and 3 columns of records of the growth of orange trees.
+
+8. Examine the dataset `Orange` using the functions `head`, `str` and `?Orange`
+
+9. Make a scatterplot of the columns `age` and `circumference` using the `plot` function
+
+3. Now make a linear regression using the function `lm()` with circumference as response and age as predictor. Use the function `summary` to get coefficient estimates and p-values. What is the coefficient for intercept and age? Is age significant?
 
 
 
@@ -65,3 +74,19 @@ packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth
 
 2.  If we assume the same effect size and significance level are the
     same, how large samples are needed to obtain 80 % power?
+
+## ggplot basics
+
+Here we will use the Pima Indians Diabetes dataset from the mlbench R package
+1. Install and load the `mlbench` R package
+2. Run `data(PimaIndiansDiabetes)` to load this dataset.
+3. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`.
+
+### Create a ggplot
+1. Type the line below:
+
+`ggplot(PimaIndiansDiabetes2)`
+
+what is created by this line of code?
+
+2. Now add aesthetics for glucose for x and pressure for y, what changed?
