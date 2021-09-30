@@ -95,6 +95,37 @@ where the dots need to be replaced with the variable names.
 
 `+ labs(x = "...", y = "...")`
 
-20. Next color the points by if the patients have diabetes or not by adding `col=diabetes` within the aes() in the ggplot call
+20. Next color the points by if the patients have diabetes or not by adding `col=diabetes` within the `aes()` in the ggplot call
 
 `aes(x=..., y=..., col=diabetes)`
+
+### Histogram
+21. Create a histogram with glucose on the x-axis using the following command:
+
+`ggplot(PimaIndiansDiabetes2, aes(x=...)) + geom_histogram()`
+
+22. Make another histogram where you color the bars by diabetes status by adding `fill=diabetes` within the `aes()`. Which group has the largest number of samples?
+
+## Boxplot
+23. Make a boxplot with diabetes on the x-axis and glucose on the y-axis using the following command:
+
+`ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + geom_boxplot()`
+
+Which group has the highest glucose levels?
+
+24. Now save the previous boxplot using the ggsave command.
+
+`ggsave("My_boxplot.pdf")`
+
+The file will be saved in your working directory. Check your working directory with `getwd()`
+
+## Heatmap
+
+24. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`
+
+`heatmap(scale(...), cex.row=0.7)`
+
+Which car is most similar (lies next to) to the car Maserati Bora?
+
+## PCA
+
