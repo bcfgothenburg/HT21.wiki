@@ -53,7 +53,7 @@ Here we will use the Orange dataset. The Orange dataset has 35 rows and 3 column
 
 9. Make a scatterplot of the columns `age` and `circumference` using the `plot` function
 
-3. Now make a linear regression using the function `lm()` with circumference as response and age as predictor. Use the function `summary` to get coefficient estimates and p-values. What is the coefficient for intercept and age? Is age significant?
+10. Now make a linear regression using the function `lm()` with circumference as response and age as predictor. Use the function `summary` to get coefficient estimates and p-values. What is the coefficient for intercept and age? Is age significant?
 
 
 
@@ -63,30 +63,30 @@ For the power analysis we need the R package `pwr`, and for calculating
 the effect size we need the package `effsize`. Install and load these 2
 packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth` in the console for more info about the dataset.
 
-1.  For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want
+11.  For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want
     to statistically compare the two supplements we would perform a
     t-test. Now we will use this dataset to calculate effect size and
     power of this dataset.
-    1.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
-    2.  Use the calculated effect size and the sample sizes of the
+    12.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
+    13.  Use the calculated effect size and the sample sizes of the
         dataset, as we did in the demo, to calculate the power of a t-test. What is the power at
         this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?, type=?` (question marks should be replaced with appropriate input)
 
-2.  If we assume the same effect size and significance level are the
+14.  If we assume the same effect size and significance level are the
     same, how large samples are needed to obtain 80 % power?
 
 ## ggplot basics
 
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
-1. Install and load the `mlbench` R package
-2. Run `data(PimaIndiansDiabetes)` to load this dataset.
-3. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`.
+15. Install and load the `mlbench` R package
+16. Run `data(PimaIndiansDiabetes)` to load this dataset.
+17. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`.
 
 ### Create a ggplot
-1. Type the line below:
+18. Type the line below:
 
 `ggplot(PimaIndiansDiabetes2)`
 
 what is created by this line of code?
 
-2. Now add aesthetics for glucose for x and pressure for y, what changed?
+19. Now add aesthetics for glucose for x and pressure for y, what changed?
