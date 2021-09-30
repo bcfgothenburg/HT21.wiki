@@ -78,15 +78,14 @@ packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth
 ## ggplot basics
 
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
+
 15. Install and load the `mlbench` R package
 16. Run `data(PimaIndiansDiabetes)` to load this dataset.
 17. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`.
 
-### Create a ggplot
-18. Type the line below:
+### Create a scatterplot
+18. Create a scatterplot with glucose on the x-axis and insuline on the y-axis using the following command:
 
-`ggplot(PimaIndiansDiabetes2)`
+`ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + geom_point()`
 
-what is created by this line of code?
-
-19. Now add aesthetics for glucose for x and pressure for y, what changed?
+where the dots need to be replaced with the variable names.
