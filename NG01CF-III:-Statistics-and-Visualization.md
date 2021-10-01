@@ -14,7 +14,7 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC).”
 ### Examine the data
 
 2. Create a histogram of the length variable `len` in the data frame `my_data` to
-see how the data is distributed. Also create a qqplot comparing `len` with a normal distribution. 
+see how the data is distributed.
 
 ### Check normality
 
