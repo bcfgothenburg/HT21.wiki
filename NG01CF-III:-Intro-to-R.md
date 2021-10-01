@@ -78,8 +78,10 @@ Multiple testing correction adjust p-values from multiple statistical tests to c
 
 13. Use `R` to count how many of the unadjusted and adjusted pvalues are significant (<0.05)
 
-`sum(...<0.05)`
-`sum(...<0.05)`
+```{r}
+sum(...<0.05)
+sum(...<0.05)
+```
 
 # Part II: Experimental design and visualization
 
