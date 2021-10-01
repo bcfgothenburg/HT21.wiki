@@ -61,19 +61,11 @@ Here we will use the Orange dataset. The Orange dataset has 35 rows and 3 column
 
 For the power analysis we need the R package `pwr`, and for calculating
 the effect size we need the package `effsize`. Install and load these 2
-packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth` in the console for more info about the dataset.
+packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth` in the console for more info about the dataset. For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want to statistically compare the two supplements we would perform a t-test. Now we will use this dataset to calculate effect size and power of this dataset.
 
-11.  For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want
-    to statistically compare the two supplements we would perform a
-    t-test. Now we will use this dataset to calculate effect size and
-    power of this dataset.
-    12.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
-    13.  Use the calculated effect size and the sample sizes of the
-        dataset, as we did in the demo, to calculate the power of a t-test. What is the power at
-        this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?, type=?` (question marks should be replaced with appropriate input)
-
-14.  If we assume the same effect size and significance level are the
-    same, how large samples are needed to obtain 80 % power?
+11.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
+12.  Use the calculated effect size and the sample sizes of the dataset, as we did in the demo, to calculate the power of a t-test. What is the power at this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?, type=?` (question marks should be replaced with appropriate input)
+14.  If we assume the same effect size and significance level are the same, how large samples are needed to obtain 80 % power?
 
 ## ggplot basics
 
@@ -95,7 +87,7 @@ where the dots need to be replaced with the variable names.
 
 `+ labs(x = "...", y = "...")`
 
-20. Next color the points by if the patients have diabetes or not by adding `col=diabetes` within the `aes()` in the ggplot call
+20. Next color the points by their diabetes status by adding `col=diabetes` within the `aes()` in the ggplot call
 
 `aes(x=..., y=..., col=diabetes)`
 
