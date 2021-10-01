@@ -134,16 +134,12 @@ The file will be saved in your working directory. Check your working directory w
 
 ## Heatmap
 
-27. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`
+27. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`. Which car is most similar (clusters next to) to the car Valiant?
 
 `heatmap(scale(...), scale="none", cexRow=0.7)`
 
-Which car is most similar (clusters next to) to the car Valiant?
-
 ## PCA
 
-28. Create a PCA plot using the built in dataset `mtcars` using the function `autoplot` from the library `ggfortify`. Hint: Install the package using `install.packages(ggfortify)` and then load it with `library(ggfortify)`.
+28. Create a PCA plot using the built in dataset `mtcars` using the function `autoplot` from the library `ggfortify`. Hint: Install the package using `install.packages(ggfortify)` and then load it with `library(ggfortify)`. Which car is most similar (lies closest to) to the car Valiant in the PCA plot?
 
 `autoplot(prcomp(...), shape=FALSE)`
-
- Which car is most similar (lies closest to) to the car Valiant in the PCA plot?
