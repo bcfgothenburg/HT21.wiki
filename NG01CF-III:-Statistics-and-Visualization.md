@@ -14,7 +14,9 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC).”
 ### Examine the data
 
 2. Create a histogram of the length variable `len` in the data frame `my_data` to
-see how the data is distributed.
+see how the data is distributed. Hint: use the `hist` function. Type `?hist` in the console for more info.
+
+
 
 ### Check normality
 
