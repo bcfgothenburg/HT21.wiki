@@ -1,3 +1,5 @@
+# Part I: Intro to Statistics
+
 ## Tests comparing two groups
 
 Here, we will use the built-in R data set named `ToothGrowth`. “The
@@ -55,7 +57,26 @@ Here we will use the Orange dataset. The Orange dataset has 35 rows and 3 column
 
 10. Now make a linear regression using the function `lm()` with circumference as response and age as predictor. Use the function `summary` to get coefficient estimates and p-values. What is the coefficient for intercept and age? Is age significant?
 
+## Multiple testing correction - adjusting p-values
 
+Multiple testing correction adjust p-values from multiple statistical tests to correct for the occurrence of false positives. Assume you have performed 10 t-tests which resulted in the following p-values 
+
+`0.0311, 0.7845, 0.8539, 0.0013, 0.1731, 0.2986, 0.0591, 0.0432, 0.4376, 0.0001`. 
+
+11. Create the vector `pval` containing these pvalues using the `c` function in `R`
+
+`pval <- c(...)`
+
+12. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni"` and store the adjusted p-values in a vector called `adj_pval`
+
+`adj_pval <- p.adjust(..., method="bonferroni")`
+
+13. Use `R` to count how many of the unadjusted and adjusted pvalues are significant (<0.05)
+
+`sum(...<0.05)`
+`sum(...<0.05)`
+
+# Part II: Experimental design and visualization
 
 ## Power and Sample Size
 
@@ -63,49 +84,49 @@ For the power analysis we need the R package `pwr`, and for calculating
 the effect size we need the package `effsize`. Install and load these 2
 packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth` in the console for more info about the dataset. For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want to statistically compare the two supplements we would perform a t-test. Now we will use this dataset to calculate effect size and power of this dataset.
 
-11.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
-12.  Use the calculated effect size and the sample sizes of the dataset, as we did in the demo, to calculate the power of a t-test. What is the power at this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?` (question marks should be replaced with appropriate input)
-13.  If we assume the same effect size and significance level are the same, how large samples are needed to obtain 80 % power?
+14.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
+15.  Use the calculated effect size and the sample sizes of the dataset, as we did in the demo, to calculate the power of a t-test. What is the power at this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?` (question marks should be replaced with appropriate input)
+16.  If we assume the same effect size and significance level are the same, how large samples are needed to obtain 80 % power?
 
 ## ggplot basics
 
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
 
-14. Install and load the `mlbench` R package
-15. Run `data(PimaIndiansDiabetes2)` to load the dataset
-16. Examine the dataset `PimaIndiansDiabetes2` using the functions `head` and `str`
+17. Install and load the `mlbench` R package
+18. Run `data(PimaIndiansDiabetes2)` to load the dataset
+19. Examine the dataset `PimaIndiansDiabetes2` using the functions `head` and `str`
 
 ### Create a scatterplot
-17. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
+20. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + 
 geom_point()`
 
 where the dots need to be replaced with the variable names.
 
-18. The plot function uses the column names from the data frame as labels for the axis. Now change the x-label and y-label to "Plasma Glucose Concentration" and "Serum insulin (mu U/ml)" by adding the `labs` layer to the previous lines of code. Hint:
+21. The plot function uses the column names from the data frame as labels for the axis. Now change the x-label and y-label to "Plasma Glucose Concentration" and "Serum insulin (mu U/ml)" by adding the `labs` layer to the previous lines of code. Hint:
 
 `+ labs(x = "...", y = "...")`
 
-19. Next color the points by their diabetes status by adding `col=diabetes` within the `aes()` in the ggplot call
+22. Next color the points by their diabetes status by adding `col=diabetes` within the `aes()` in the ggplot call
 
 `aes(x=..., y=..., col=diabetes)`
 
 ### Histogram
-20. Create a histogram with glucose on the x-axis using the following command:
+23. Create a histogram with glucose on the x-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=...)) + geom_histogram()`
 
-21. Make another histogram where you color the bars by diabetes status by adding `fill=diabetes` within the `aes()`. Which group has the largest number of samples?
+24. Make another histogram where you color the bars by diabetes status by adding `fill=diabetes` within the `aes()`. Which group has the largest number of samples?
 
 ## Boxplot
-22. Make a boxplot with diabetes on the x-axis and glucose on the y-axis using the following command:
+25. Make a boxplot with diabetes on the x-axis and glucose on the y-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + geom_boxplot()`
 
 Which group has the highest glucose levels?
 
-23. Now save the previous boxplot using the ggsave command.
+26. Now save the previous boxplot using the ggsave command.
 
 `ggsave("My_boxplot.pdf")`
 
@@ -113,7 +134,7 @@ The file will be saved in your working directory. Check your working directory w
 
 ## Heatmap
 
-24. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`
+27. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`
 
 `heatmap(scale(...), scale="none", cexRow=0.7)`
 
@@ -121,27 +142,8 @@ Which car is most similar (clusters next to) to the car Valiant?
 
 ## PCA
 
-25. Create a PCA plot using the built in dataset `mtcars` using the function `autoplot` from the library `ggfortify`. Hint: Install the package using `install.packages(ggfortify)` and then load it with `library(ggfortify)`.
+28. Create a PCA plot using the built in dataset `mtcars` using the function `autoplot` from the library `ggfortify`. Hint: Install the package using `install.packages(ggfortify)` and then load it with `library(ggfortify)`.
 
 `autoplot(prcomp(...), shape=FALSE)`
 
  Which car is most similar (lies closest to) to the car Valiant in the PCA plot?
-
-## Multiple testing correction - adjusting p-values
-
-Multiple testing correction adjust p-values from multiple statistical tests to correct for the occurrence of false positives. Assume you have performed 10 t-tests which resulted in the following p-values 
-
-`0.0311, 0.7845, 0.8539, 0.0013, 0.1731, 0.2986, 0.0591, 0.0432, 0.4376, 0.0001`. 
-
-26. Create the vector `pval` containing these pvalues using the `c` function in `R`
-
-`pval <- c(...)`
-
-27. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni"` and store the adjusted p-values in a vector called `adj_pval`
-
-`adj_pval <- p.adjust(..., method="bonferroni")`
-
-28. Use `R` to count how many of the unadjusted and adjusted pvalues are significant (<0.05)
-
-`sum(...<0.05)`
-`sum(...<0.05)`
