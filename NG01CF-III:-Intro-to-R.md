@@ -64,48 +64,48 @@ the effect size we need the package `effsize`. Install and load these 2
 packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth` in the console for more info about the dataset. For the dataset `ToothGrowth`, we have two supplements (supp variable). If we want to statistically compare the two supplements we would perform a t-test. Now we will use this dataset to calculate effect size and power of this dataset.
 
 11.  Calculate the effect size using the len and supp variables and the function `cohen.d` from the `effsize` package
-12.  Use the calculated effect size and the sample sizes of the dataset, as we did in the demo, to calculate the power of a t-test. What is the power at this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?, type=?` (question marks should be replaced with appropriate input)
-14.  If we assume the same effect size and significance level are the same, how large samples are needed to obtain 80 % power?
+12.  Use the calculated effect size and the sample sizes of the dataset, as we did in the demo, to calculate the power of a t-test. What is the power at this sample size? Hint: Use `pwr.t.test`  with the arguments `d=?, n=?, sig.level=?` (question marks should be replaced with appropriate input)
+13.  If we assume the same effect size and significance level are the same, how large samples are needed to obtain 80 % power?
 
 ## ggplot basics
 
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
 
-15. Install and load the `mlbench` R package
-16. Run `data(PimaIndiansDiabetes)` to load the dataset
-17. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`
+14. Install and load the `mlbench` R package
+15. Run `data(PimaIndiansDiabetes)` to load the dataset
+16. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`
 
 ### Create a scatterplot
-18. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
+17. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + 
 geom_point()`
 
 where the dots need to be replaced with the variable names.
 
-19. The plot function uses the column names from the data frame as labels for the axis. Now change the x-label and y-label to "Plasma Glucose Concentration" and "Serum insulin (mu U/ml)" by adding the `labs` layer to the previous lines of code. Hint:
+18. The plot function uses the column names from the data frame as labels for the axis. Now change the x-label and y-label to "Plasma Glucose Concentration" and "Serum insulin (mu U/ml)" by adding the `labs` layer to the previous lines of code. Hint:
 
 `+ labs(x = "...", y = "...")`
 
-20. Next color the points by their diabetes status by adding `col=diabetes` within the `aes()` in the ggplot call
+19. Next color the points by their diabetes status by adding `col=diabetes` within the `aes()` in the ggplot call
 
 `aes(x=..., y=..., col=diabetes)`
 
 ### Histogram
-21. Create a histogram with glucose on the x-axis using the following command:
+20. Create a histogram with glucose on the x-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=...)) + geom_histogram()`
 
-22. Make another histogram where you color the bars by diabetes status by adding `fill=diabetes` within the `aes()`. Which group has the largest number of samples?
+21. Make another histogram where you color the bars by diabetes status by adding `fill=diabetes` within the `aes()`. Which group has the largest number of samples?
 
 ## Boxplot
-23. Make a boxplot with diabetes on the x-axis and glucose on the y-axis using the following command:
+22. Make a boxplot with diabetes on the x-axis and glucose on the y-axis using the following command:
 
 `ggplot(PimaIndiansDiabetes2, aes(x=..., y=...)) + geom_boxplot()`
 
 Which group has the highest glucose levels?
 
-24. Now save the previous boxplot using the ggsave command.
+23. Now save the previous boxplot using the ggsave command.
 
 `ggsave("My_boxplot.pdf")`
 
