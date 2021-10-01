@@ -72,8 +72,8 @@ packages. In this part we will use the dataset `ToothGrowth`. Type `?ToothGrowth
 Here we will use the Pima Indians Diabetes dataset from the mlbench R package
 
 14. Install and load the `mlbench` R package
-15. Run `data(PimaIndiansDiabetes)` to load the dataset
-16. Examine the dataset `PimaIndiansDiabetes` using the functions `head` and `str`
+15. Run `data(PimaIndiansDiabetes2)` to load the dataset
+16. Examine the dataset `PimaIndiansDiabetes2` using the functions `head` and `str`
 
 ### Create a scatterplot
 17. Create a scatterplot with glucose on the x-axis and insulin on the y-axis using the following command:
