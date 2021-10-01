@@ -135,7 +135,7 @@ Multiple testing correction adjust p-values from multiple statistical tests to c
 
 `pval <- c(...)`
 
-27. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni" and store the adjusted p-values in a vector called `adj_pval"
+27. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni" and store the adjusted p-values in a vector called `adj_pval`
 
 `adj_pval <- p.adjust(..., method="bonferroni")`
 
