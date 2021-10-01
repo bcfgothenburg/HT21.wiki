@@ -136,9 +136,10 @@ Multiple testing correction adjust p-values from multiple statistical tests to c
 `pval <- c(...)`
 
 27. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni" and store the adjusted p-values in a vector called `adj_pval"
-`adj_pval <- p.adjust(pval, method="bonferroni")`
+
+`adj_pval <- p.adjust(..., method="bonferroni")`
 
 28. Use `R` to count how many of the unadjusted and adjusted pvalues are significant (<0.05)
 
-`sum(pval<0.05)`
-`sum(adj_pval<0.05)`
+`sum(...<0.05)`
+`sum(...<0.05)`
