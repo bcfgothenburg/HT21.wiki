@@ -125,7 +125,12 @@ The file will be saved in your working directory. Check your working directory w
 
 `heatmap(scale(...), cex.row=0.7)`
 
-Which car is most similar (lies next to) to the car Maserati Bora?
+Which car is most similar (clusters next to) to the car Valiant?
 
 ## PCA
 
+25. Create a PCA plot using the built in dataset `mtcars` using the function `autoplot` from the library `ggfortify`. Hint: Install the package using `install.packages(ggfortify)` and then load it with `library(ggfortify)`.
+
+`autoplot(prcomp(...), shape=FALSE)`
+
+ Which car is most similar (lies closest to) to the car Valiant in the PCA plot?
