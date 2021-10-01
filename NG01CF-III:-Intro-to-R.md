@@ -126,3 +126,19 @@ Which car is most similar (clusters next to) to the car Valiant?
 `autoplot(prcomp(...), shape=FALSE)`
 
  Which car is most similar (lies closest to) to the car Valiant in the PCA plot?
+
+## Multiple testing correction - adjusting p-values
+
+Multiple testing correction adjust p-values from multiple statistical tests to correct for the occurrence of false positives. Assume you have performed 10 t-tests which resulted in the following p-values `0.0311, 0.7845, 0.8539, 0.0013, 0.1731, 0.2986, 0.0591, 0.0432, 0.4376, 0.0001`. 
+
+26. Create the vector `pval` containing these pvalues using the `c` function in `R`
+
+`pval <- c(...)`
+
+27. Adjust the p-values using the `p.adjust` function with the argument `method="bonferroni" and store the adjusted p-values in a vector called `adj_pval"
+`adj_pval <- p.adjust(pval, method="bonferroni")`
+
+28. Use `R` to count how many of the unadjusted and adjusted pvalues are significant (<0.05)
+
+`sum(pval<0.05)`
+`sum(adj_pval<0.05)`
