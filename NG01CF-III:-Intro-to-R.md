@@ -57,6 +57,11 @@ Here we will use the Orange dataset. The Orange dataset has 35 rows and 3 column
 
 10. Now make a linear regression using the function `lm()` with circumference as response and age as predictor. Use the function `summary` to get coefficient estimates and p-values. What is the coefficient for intercept and age? Is age significant?
 
+```{r}
+mymodel <- lm(your_response ~ your_predictor, data=Orange)
+summary(mymodel)
+```
+
 ## Multiple testing correction - adjusting p-values
 
 Multiple testing correction adjust p-values from multiple statistical tests to correct for the occurrence of false positives. Assume you have performed 10 t-tests which resulted in the following p-values 
