@@ -139,7 +139,7 @@ Which group has the highest glucose levels?
 
 `ggsave("My_boxplot.pdf")`
 
-The file will be saved in your working directory. Check your working directory with `getwd()`
+The file will be saved in your working directory. Check your working directory with `getwd()`. Note: If you are using a rmarkdown-file, as we are doing in this course, the file will be saved in the same directory as the rmarkdown-file.
 
 ## Heatmap
 
