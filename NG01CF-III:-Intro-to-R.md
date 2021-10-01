@@ -115,7 +115,7 @@ The file will be saved in your working directory. Check your working directory w
 
 24. Create a basic heatmap using the built in dataset `mtcars` using the function `heatmap`
 
-`heatmap(scale(...), cex.row=0.7)`
+`heatmap(scale(...), cexRow=0.7)`
 
 Which car is most similar (clusters next to) to the car Valiant?
 
