@@ -147,7 +147,7 @@ Set the following parameters as indicated:
 
    3. **Sequences to align** --> ``4: Sequeces from blastdbmcd``
    4. **Data type** --> ``Amino acids``
-   5. **MAFFT flavour** --> ``auto`
+   5. **MAFFT flavour** --> ``auto`` 
    6. Click **Execute**
    
       <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_11.png" width="50%"></p>
