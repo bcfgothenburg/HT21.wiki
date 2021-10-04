@@ -1,5 +1,7 @@
 # Part I: Intro to Statistics
 
+Download _Statistics_template.Rmd_ from Canvas and fill in your code in the template. To save your output as a html file click knit in RStudio. The html file is what you hand in and if you have problems with saving it as an html file you can hand in the rmd file.
+
 ## Tests comparing two groups
 
 Here, we will use the built-in R data set named `ToothGrowth`. “The
