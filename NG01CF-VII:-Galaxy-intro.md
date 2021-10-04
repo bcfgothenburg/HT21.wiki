@@ -70,8 +70,8 @@ Set the following parameters as indicated:
    4. **Subject database/sequences** --> ``Locally installed BLAST database``
    5. **Protein BLAST database** --> ``SwissProt (22 Jan 2018)``
    6. **Type of BLAST** --> ``blastp - Traditional BLASTP to compare a protein query to a protein database``
-   7. **Output format** --> ``Tabula (select which columns)``
-   8. **Othre identifier columns** --> ``stitle = Subject Title``
+   7. **Output format** --> ``Tabular (select which columns)``
+   8. **Other identifier columns** --> ``stitle = Subject Title``
    9. Click **Execute**
 
    <img src="https://github.com/bcfgothenburg/HT21/blob/main/galaxy_5.png" width="50%"></p>
