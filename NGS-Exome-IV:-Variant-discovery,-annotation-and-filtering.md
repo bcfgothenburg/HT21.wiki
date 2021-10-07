@@ -142,9 +142,9 @@ Once you have your list, visual inspection of your candidates helps
 in assessing them further. Have a look at your candidates in ``IGV``, 
 you may want to load both of your VCF files as well as the BAM files
 
-When you have multiple files and positions to investigate in IGV you can save time by creating a bat script. The following script takes snapshots of the coord chr11:1017135 across the AS_2 and Control with both bam and mutation file. 
+When you have multiple files and positions to investigate in IGV you can save time by creating a ``bat script``. The following script take snapshots of the coordinate chr11:1017135 across AS_2 and Control using both their bams and mutation files. 
 
-Copy this script to a file called ``bashIGV.bat``, make sure that the paths to the bam and vcf files are correct.
+Copy this script to a file called ``bashIGV.bat``, make sure that the paths to the bams and vcf files are correct. 
 
 ```
 new # open new igv session
@@ -168,7 +168,7 @@ $igv -b bashIGV.bat
 ```
 Examine the resulting png ``1017135_Exomedata.png``. 
 
-Change the script to zoom into other mutations of interest as well, don't forget to change the output name of the png file  ``snapshot`` to the corresponding coordinate.
+Change the script to zoom into other mutations of interest, don't forget to change the output name of the png file  ``snapshot`` to the corresponding position.
 
 >Q. How are the mutations distributed? Are they all in exons?
 How do you differentiate between heterozygous and homozygous mutations?
