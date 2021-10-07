@@ -168,7 +168,7 @@ $igv -b bashIGV.bat
 ```
 Examine the resulting png ``1017135_Exomedata.png``. 
 
-Change the script to zoom into other mutations of interest, don't forget to change the output name of the png file  ``snapshot`` to the corresponding position.
+Change the script to zoom into other mutations of interest, don't forget to change the output name of the png file to the corresponding position.
 
 >Q. How are the mutations distributed? Are they all in exons?
 How do you differentiate between heterozygous and homozygous mutations?
