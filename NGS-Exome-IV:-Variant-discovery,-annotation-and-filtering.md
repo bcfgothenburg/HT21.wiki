@@ -147,7 +147,7 @@ When you have multiple files and positions to investigate in IGV you can save ti
 Copy this script to a file called ``bashIGV.bat``, make sure that the paths to the bams and vcf files are correct. 
 
 ```
-new # open new igv session
+new 
 genome hg19 
 load AS_2.sort.mkdup.bam 
 load AS_2.gatk.raw.flag.vcf
