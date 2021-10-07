@@ -13,7 +13,7 @@ There are many software packages for analyzing single cell RNA data; Monocle, Sc
 
 2. If you don't have them go ahead and install them using `install.packages()`. 
 
-3. Check that you have the correct version of Seurat, should be 3.something. To do this you can run `sessionInfo()`
+3. Check that you have the correct version of Seurat, should be 4.something. To do this you can run `sessionInfo()`
 
 4. Download the Gene-cell count matrix for "16M old APPS/PS1 and WT aggregate" from CANVAS or from the [Brain immune atlas](https://www.brainimmuneatlas.org/download.php). Unzip the folder (`tar xvzf` or `unzip`).              
 
@@ -172,4 +172,4 @@ Well done everyone! Now you have a good understanding about what information you
 ### Home: [Gene expression using R](https://github.com/bcfgothenburg/HT21/wiki/Gene-expression-using-R)
 
 ***
-_Developed by Vanja Börjesson, 2019. Revised by Vanja Börjesson 2020._
+_Developed by Vanja Börjesson, 2019. Revised by Vanja Börjesson 2020 and 2021.
