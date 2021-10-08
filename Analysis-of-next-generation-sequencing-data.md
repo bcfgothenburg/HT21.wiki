@@ -8,7 +8,7 @@ Some exercises for the course:
   * [Mapping and visualization](https://github.com/bcfgothenburg/HT21/wiki/NGS-Mapping) 
   * [Variant discovery in an Alpers syndrome patient](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome) 
   * [RNAseq gene expression - paired and time point data](https://github.com/bcfgothenburg/HT21/wiki/NGS-RNAseq) 
-  * [Functional analysis using R](https://github.com/bcfgothenburg/HT21/wiki/NGS-FA) 
+
 
 ***
 ### Home: [HT21 courses](https://github.com/bcfgothenburg/HT21)
