@@ -437,7 +437,7 @@ Some mutations are slightly faded, what does this mean?
 
 >Q14. Could you filter out some of your candidates with your visual inspection? Which are you final candidate genes? 
 
-
+## Structural variants
 
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
@@ -445,4 +445,4 @@ Some mutations are slightly faded, what does this mean?
 
 ***
 _Developed by Marcela Dávila, 2017._
-_Modified by Marcela Davila and Sanna Abrahamsson, 2021._
+_Modified by Marcela Davila, Sanna Abrahamsson and Vanja Börjesson, 2021._
