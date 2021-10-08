@@ -441,7 +441,7 @@ Some mutations are slightly faded, what does this mean?
 
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
-### Previous: [Exome III: Alignment processing](https://github.com/bcfgothenburg/HT21/wiki/NGS-Exome-III:-Alignment-processing)
+
 
 ***
 _Developed by Marcela Dávila, 2017._
