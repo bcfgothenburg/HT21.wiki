@@ -867,7 +867,7 @@ Reverse stranded:
 forward reads (pink) match a transcript
 on the negative strand
 
-revese reads (purple) match a transcript
+reverse reads (purple) match a transcript
 on the positive strand
 
 this is the typical illumina protocol
@@ -959,14 +959,13 @@ Now you will use ``DESeq2``, an R package that estimates variance-mean dependenc
 
 ``covid_metadata.tsv`` is a metadata file. This contains information about the samples that can help us later on to investigate batch effects or confounding elements, among others.
 
-
 Open ``R`` and load the following packages:
 
 ```r
-# Loading necessary libraries
 library(DESeq2)
 library(pheatmap)
 library(knitr)
+library(ggplot2)
 ```
 ## Load the data
 
@@ -974,7 +973,9 @@ Now let's read the counts and the metadata:
 
 ```r
 # Reading the counts data 
-counts<-read.table("covid_counts.tsv", sep="\t", header=T, row.names=1, as.is=T)
+
+counts<-read.table("covid_counts.tsv", sep="\t",
+                   header=T, row.names=1, as.is=T)
 head(counts)
 ```
 
@@ -994,11 +995,65 @@ dim(counts)
 
 ```r
 # Reading the sample information (metadata)
-sampleInfo<-read.table("covid_metadata.tsv", sep="\t", header=T, row.names=1, as.is=T)
-sampleInfo
 
-# ADD PIE CHART OF GROUP, SEX AND A HISTOGRAMS OF AGE
+sampleInfo<-read.table("covid_metadata.tsv", sep="\t",
+                       header=T, row.names=1, as.is=T)
+sampleInfo
 ```
+
+Let's create some summary graphs. **In the code below, add ``group`` where it is indicated (in lower case and without quotes)**:
+
+
+```r
+# group or sex distribution
+# Creating a dataframe with frequencies
+ADD_HERE_GROUP_OR_SEX <- data.frame(round(100*table(sampleInfo$ADD_HERE_GROUP_OR_SEX)/nrow(sampleInfo),2))   
+colnames(ADD_HERE_GROUP_OR_SEX) <- c("ADD_HERE_GROUP_OR_SEX","freq")
+ADD_HERE_GROUP_OR_SEX
+
+# Plotting pie chart
+ggplot(ADD_HERE_GROUP_OR_SEX, aes(x="", y=freq, fill=ADD_HERE_GROUP_OR_SEX))+
+       geom_bar(stat = "identity") +
+       coord_polar("y", start=0) +
+       theme_void() +
+       geom_text(aes(label = paste0(freq, "%")), position = position_stack(vjust=0.5)) 
+
+```
+
+<!--
+```{r, echo=FALSE}
+# group distribution 
+group <- data.frame(round(100*table(sampleInfo$group)/nrow(sampleInfo),2))   
+colnames(group) <- c("group","freq")
+group
+
+ggplot(group, aes(x="", y=freq, fill=group))+
+  geom_bar(stat = "identity") +
+  coord_polar("y", start=0) +
+  theme_void() +
+  geom_text(aes(label = paste0(freq, "%")), position = position_stack(vjust=0.5)) 
+
+```
+-->
+
+**Do the same but now adding ``sex``**:
+
+<!--
+```{r, echo=FALSE}
+# sex distribution 
+sex <- data.frame(round(100*table(sampleInfo$sex)/nrow(sampleInfo),2))   
+colnames(sex) <- c("sex","freq")
+sex
+
+ggplot(sex, aes(x="", y=freq, fill=sex))+
+  geom_bar(stat = "identity") +
+  coord_polar("y", start=0) +
+  theme_void() +
+  geom_text(aes(label = paste0(freq, "%")), position = position_stack(vjust=0.5)) 
+
+```
+-->
+
 
 >Q30. What percentage of females are there in our dataset? What is the ratio between adult and pediatric samples?
 
@@ -1006,8 +1061,7 @@ sampleInfo
 <!--
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-
-```r
+```{r}
 
 table(sampleInfo$sex)/21
 
@@ -1017,6 +1071,15 @@ table(sampleInfo$group)/21
 </details><br>
 -->  
 
+
+Now let's see how the ages are distributed across the groups:
+
+
+```r
+# age distribution
+ggplot(sampleInfo, aes(x=age, fill=group)) + 
+       geom_histogram( bins=10)
+```
 
 
 ## Set up the sample information
@@ -1029,9 +1092,10 @@ condition <- data.frame(condition=sampleInfo$group)
 condition
 
 # Creating the DESeqDataSet
-dds <- DESeqDataSetFromMatrix(countData=counts, colData=condition, design =~condition)
+dds <- DESeqDataSetFromMatrix(countData=counts,
+                              colData=condition, 
+                              design =~condition)
 dds
-
 # Actual data
 head(assay(dds))
 ```
@@ -1052,10 +1116,6 @@ head(assay(rld))
 
 # Plotting PCA
 plotPCA(rld)
-
-
-# ADD SAMPLE NAMES TO PCA
-
 ```
 
 Another way to evaluate how similar or different the samples are based on the overall difference on gene expression is plotting the **euclidean distances**. First we calculate the euclidean distance of the transformed data using the ``dist()`` function and then we plot the matrix with the ``pheatmap()`` function:
@@ -1076,7 +1136,6 @@ annotation_col
 
 # Defining the colors to use - SELECT THE COLORS TO BE USED
 annotation_colors <- list(Group = c(adult="TYPE_YOUR_COLOR_HERE",pediatric="TYPE_YOUR_COLOR_HERE"))
-annotation_colors
 
 # Plotting the distances
 pheatmap(sampleDistMtx, cluster_rows=sampleDist, cluster_cols=sampleDist,
@@ -1084,15 +1143,13 @@ pheatmap(sampleDistMtx, cluster_rows=sampleDist, cluster_cols=sampleDist,
          annotation_col=annotation_col, annotation_colors=annotation_colors)
 ```
 
->Q31. What do you conclude from the clustering, do the PCA and the heatmap reflect each other? Are there any sample outliers? Save the pheatmap plot.
+>Q31. What do you conclude from the clustering, do the PCA and the heatmap reflect eachother? Are there any sample outliers? Save the pheatmap plot.
 
 <!--
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
-annotation_colors <- list(Group = c(adult="deeppink3",pediatric="cadetblue2"))
-
-ADD ANSWER
+Most of the adult samples cluster together, the PCA reflects the same
 ```
 </details><br>
 -->  
@@ -1121,17 +1178,19 @@ It is important to remember that since we are doing a lot of tests, as many test
 
 ```r
 # Padjusted histogram - SELECT THE BREAKS AND COLORS TO USE
-hist(res$padj, breaks=TYPE_A_NUMBER_HERE, col="TYPE_A_COLOR_HERE", border="TYPE_A_COLOR_HERE", main="child_vs_adult", xlab="padj")
+hist(res$padj, breaks=TYPE_A_NUMBER_HERE, 
+     col="TYPE_A_COLOR_HERE", border="TYPE_A_COLOR_HERE", 
+     main="child_vs_adult", xlab="padj")
 ```
 
->Q32. What does the histogram tell you? Save the histogram.
+>Q32. What does the histogram tell you?
 
 <!--
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ```{console}
-ADD ANSWER
+most of the genes are not differentially expressed, but there are some (<0.01) that are different among the groups
 ```
 </details><br>
 -->  
@@ -1150,7 +1209,7 @@ _Optional_: You can use ``ylim=c(LOWER_LIMIT_HERE,UPPER_LIMIT_HERE)`` to adjust 
 <!--
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-```r
+```{r}
 # MA-plot
 plotMA(res, main="child_vs_adult", alpha=0.01)
 
@@ -1195,7 +1254,7 @@ We can filter our significant genes based on the false discovery rate (FDR), we 
 
 ```r
 # Selecting significant genes - SELECT THE THRESHOLD TO USE
-sig <- which(res$padj < 0.01)
+sig <- which(res$padj < TYPE_A_NUMBER_HERE)
 
 # Extracting the data based on the significant genes
 res_sig <- res[sig,]
@@ -1206,7 +1265,6 @@ res_sig_sorted<-res_sig[order(res_sig$log2FoldChange),]
 res_sig_sorted
 
 # OPTIONAL: You can use replace ``log2FoldChange`` with ``padj`` and you will have your list sorted by padj
-
 ```
 
 >Q35. How many significant genes do we have after filtering?
@@ -1225,23 +1283,27 @@ res_sig_sorted_padj
 To see the top 20 most up-regulated genes:
 
 ```r
-# CHANGE TO USE kntir table
-print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing=TRUE),][1:20,]))
+# extracting the top 20 genes based on fold change
+sig_up_20 <- res_sig[ order(res_sig$log2FoldChange, decreasing=FALSE),][1:20,]
+
+knitr::kable(sig_up_20, caption = "20 most up-regulated genes")
 ```
+
 >Q36. Make a note of the genes.
 
 To see the top 20 most down-regulated genes, run the same code replacing ``decreasing=TRUE`` with ``decreasing=FALSE``
 
->Q37. Make a note of the genes.
 
 <!--
-<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{r}
-print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing=FALSE),][1:20,]))
+sig_down_20 <- res_sig[ order(res_sig$log2FoldChange, decreasing=TRUE),][1:20,]
+
+knitr::kable(sig_down_20, caption = "20 most down-regulated genes")
 ```
-</details><br>
--->  
+-->
+
+>Q37. Make a note of the genes.
+
 
 Let's create a heatmap of the significantly DE genes:
 
@@ -1253,7 +1315,11 @@ sig2heatmap <- assay(rld)[rownames(assay(rld))%in%rownames(res_sig),]
 sig2heatmap_Mean <- sig2heatmap - rowMeans(sig2heatmap)
 
 # Plotting
-pheatmap(sig2heatmap_Mean, main="Child vs Adult significant DE genes (padj 0.01)", annotation_col=annotation_col, annotation_colors=annotation_colors, show_rownames=FALSE)
+pheatmap(sig2heatmap_Mean, 
+         main="Child vs Adult significant DE genes (padj 0.01)", 
+         annotation_col=annotation_col,
+         annotation_colors=annotation_colors,
+         show_rownames=FALSE)
 ```         
          
 >Q38. What do you conclude from this heatmap?
@@ -1262,7 +1328,7 @@ pheatmap(sig2heatmap_Mean, main="Child vs Adult significant DE genes (padj 0.01)
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
-ADD ANSWER
+There are genes than can differentiate between adults and children
 ```
 </details><br>
 -->  
@@ -1281,7 +1347,10 @@ top2heatmap <- assay(rld)[rownames(assay(rld))%in%rownames(res_top),]
 top2heatmap_Mean <- top2heatmap - rowMeans(top2heatmap)
 
 # Plotting
-pheatmap(top2heatmap_Mean, main="Child vs Adult 20 top significant DE genes (padj 0.01)",  annotation_col=annotation_col,  annotation_colors=annotation_colors)
+pheatmap(top2heatmap_Mean, 
+         main="Child vs Adult 20 top significant DE genes (padj 0.01)",  
+         annotation_col=annotation_col,
+         annotation_colors=annotation_colors)
 ```
 
 >Q39. Are the plotted genes in your top 20 most up/down regulated list?
@@ -1318,7 +1387,9 @@ TNIP3       up
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
-ADD ANSWER
+Besides the amount of genes, taking the top 20 may not be enough to accurately separate the groups, though one misclassification may be ok. 
+
+It can also be distinguished a subclassification among the adults (maybe)
 ```
 </details><br>
 -->  
@@ -1327,10 +1398,8 @@ ADD ANSWER
 
 *Well done! now you have the general workflow to identify differentially expressed genes!*
 
-
-
 ***
-### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications) 
+### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/bcfgothenburg/HT21/wiki/Next-Generation-Sequencing-Analysis-with-clinical-applications)
 ***
 
 
