@@ -43,6 +43,7 @@ For this part, you will be using [Galaxy](https://galaxyproject.eu/).
 </details><br>
 -->
 
+**Select one of the siblings to work with.**
 
 ## Upload your data
 
@@ -1064,7 +1065,7 @@ Filtered entries are transparent
 
 Now we need to annotate our variants in terms of genomic context, aminoacid change and effect, previous mutation knowledge, etc. so we can evaluate and filter mutations that are irrelevant. For this we will use [VEP website](https://useast.ensembl.org/info/docs/tools/vep/index.html), an online tool that determines the effect of variants (SNPs, insertions, deletions, CNVs or structural variants) on genes, transcripts, and protein sequence, as well as regulatory regions, among other types of annotation.
 
-**Share your corresponding VCF files with your partner so you have both ``SampleA.vcf`` and ``SampleB.vcf``**
+**Download the other sibling VCF file from CANVAS, so you have both ``SampleA.vcf`` and ``SampleB.vcf``**
 
 * Go to the [VEP website](https://useast.ensembl.org/info/docs/tools/vep/index.html)
 * Click on ``Launch Ve!P``
