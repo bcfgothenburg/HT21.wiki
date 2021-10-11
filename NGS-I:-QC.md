@@ -138,7 +138,7 @@ This a collection of command line tools that preprocess FASTA/FASTQ files. We ca
 Create a directory called ``Filter_fastx`` and save the results from this section there. 
 Make use of: ``$FASTX_HOME/fastx_clipper``, ``$FASTX_HOME/fastq_quality_filter`` and ``$FASTX_HOME/fastq_quality_trimmer`` to trim your data. You can use ``AGATCGGAAGAGC`` as an adapter sequence.
 
-Have a look a the files created.
+Have a look at the files created.
 
 
 ## [Trim Galore!](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
