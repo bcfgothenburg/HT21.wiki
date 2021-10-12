@@ -27,8 +27,6 @@ Connect to the server using MobaXterm (PC users) or your local Terminal (MACS us
 Set the environment by adding the following paths to your ``.bashrc`` file:
 
 ```
-SAMTOOLS_HOME=$bin/samtools-1.9/bin
-MULTIQC_HOME=$bin
 SUBREAD_HOME=$bin/../.local/bin
 SUBREADFC_HOME=$bin/subread-2.0.0-Linux-x86_64/bin
 ```
@@ -63,29 +61,32 @@ for i in /home/teacher5/rnaseq/Alignment/*; do ln -s $i Alignment/; done
 Go into your ``Alignment`` directory and ``index`` your BAM files, using this CMD line:
 
 ```
-$SAMTOOLS_HOME/samtools index YOUR_BAM_FILE
+samtools index YOUR_BAM_FILE
 ```
 
-_NOTE: Remember that we can use a _**loop**_ to run a command on multiple samples. See below how you can do it for the ``flagstat`` command:_
-```
-for i in  *.bam; do $SAMTOOLS_HOME/samtools flagstat $i > ${i%.bam}.flagstat; done
-```
-
-Now, create statistic files using ``flagstat`` files and ``idxstats`` for each sample:
+_NOTE: Remember that we can use a_ **loop** _to run a command on multiple samples. See below how you can do it for the ``flagstat`` command_:
 
 ```
-$SAMTOOLS_HOME/samtools flagstat YOUR_BAM_FILE > YOUR_BAM_FILE.flagstat
-$SAMTOOLS_HOME/samtools idxstats YOUR_BAM_FILE > YOUR_BAM_FILE.idxstats
+for i in  *.bam; do /samtools flagstat $i > ${i%.bam}.flagstat; done
+```
+
+Now, create ``idxstats` files for each sample:, create statistic files using ``flagstat`` files and ``idxstats`` for each sample:
+
+```
+samtools flagstat YOUR_BAM_FILE > YOUR_BAM_FILE.flagstat
+samtools idxstats YOUR_BAM_FILE > YOUR_BAM_FILE.idxstats
 ``` 
 
-Run also ``$FASTQC_HOME/fastqc`` on each sample, using the following CMD line: 
+Run also ``fastqc`` on each sample, using the following CMD line: 
+
 ```
-$FASTQC_HOME/fastqc YOUR_BAM_FILE
+fastqc YOUR_BAM_FILE
 ```
 
-When all these statistic reports are generated, merge them using ``$MULTIQC_HOME/multiqc``:
+When all these statistic reports are generated, merge them using ``multiqc``:
+
 ```
-$MULTIQC_HOME/multiqc .
+multiqc .
 ```
 
 Have a look at the ``multiqc HTML report``.
@@ -97,10 +98,11 @@ Have a look at the ``multiqc HTML report``.
 The header of the alignment file contains information of used chromosomes, as well as command lines used to generate the ``BAM`` file among others. This can be handy if you don't know how the alignment was created. Use ``$SAMTOOLS_HOME/samtools view`` with the ``-H`` flag to display the header:
 
 ```
-$SAMTOOLS_HOME/samtools view -H YOUR_BAM_FILE
+samtools view -H YOUR_BAM_FILE
 ```
 
->Q4. Which aligner was used to map the reads? 
+>Q4. Which aligner was used to map the reads? Which organism and version are we using?
+
 
 ## Alignment QC using RSeQC 
 
@@ -146,7 +148,7 @@ We can also use [samtools](http://www.htslib.org/doc/samtools.html) to inspect a
 
 ### Extracting reads
 
-Use ``samtools view`` with the flag for filter ``-f`` to extract all the unmapped reads from the ``SRS308866_Aligned.sortedByCoord.out.bam`` in /home/teacher5 and save to a new file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to find the correct value to ``-f``. The flag values are found in the second column in the alignment file and contains the properties of the different reads (mapped, unmapped, first in pair, mapping strain etc).  
+Use ``samtools view`` with the flag for filter ``-f`` to extract all the unmapped reads from the ``SRS308866_Aligned.sortedByCoord.out.bam`` in ``/home/teacher5`` and save to a new file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to find the correct value to ``-f``. The flag values are found in the second column in the alignment file and contains the properties of the different reads (mapped, unmapped, first in pair, mapping strain etc).  
 
 Extract all mapped read from chr5 and save it as ``SRS308866_chr5_Aligned.sortedByCoord.out.bam``. Don't forget to create the corresponding index file.
 
@@ -191,38 +193,27 @@ Zoom in to ``SRR479053.3965599``.
 ## Gene counts
 
 The next step is to count the amount of reads aligned towards the genes in the reference genome so we can assess gene expression. 
+
 There are multiple tools to extract the gene counts, here we will be using [featureCounts](http://subread.sourceforge.net/), one program from the ``Subread`` package which comprises a suite of software programs for processing next-gen sequencing read data.
 
 Run ``$SUBREADFC_HOME/featureCounts`` on your ``bam`` files. Use ``Homo_sapiens.GRCh38.90.chr21.gtf`` as the reference ``gtf`` file, which contains the feature (exon/genes) coordinates in the reference genome. Dont forget to set the flags for paired-end data and for unstranded data. Save the results in your ``Counts`` directory and go to that location:
 
 ```
-$SUBREADFC_HOME/featureCounts -p -s 2 -t exon -a LOCATION_OF_YOUR_FILE/Homo_sapiens.GRCh38.90.chr21.gtf -o COUNTS_DIRECTORY/YOUR_BAM_FILE.count YOUR_BAM_FILE
+$SUBREADFC_HOME/featureCounts -p -s FLAG_FOR_UNSTRANDED_DATA -t exon -a LOCATION_OF_YOUR_FILE/Homo_sapiens.GRCh38.90.chr21.gtf -o COUNTS_DIRECTORY/21.counts YOUR_BAM_FILES_SEPARATED_BY_SPACE
 ```
 
-Familiarize yourself with the ``*.count`` output files and answer the following:
+Familiarize yourself with the ``*.counts`` output files and answer the following:
 
->Q14. How many genes have no expression at all, in each sample?. Try to use a _for loop_ 
+>Q14. How many genes have no expression across all samples?
  
->Q15. If you inspect the 5 top genes (those with the most amount of reads) are they the same across all samples? 
-
-Now, let's normalize our counts. There are different methods to normalize our counts: PKM, RPFK, FPKM and TPM. [This](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) is a nice blog that discusses their calculation, pro and cons. Here we will use ``TPMs``. 
-
-Run ``/home/teacher5/rnaseq/tpm.pl`` on each sample. And answer questions ``Q8`` and ``Q9`` with the newly created files:
-
-```
-/home/teacher5/rnaseq/tpm.pl YOUR_COUNTS_FILE > YOUR_COUNTS_FILE.tpm
-```
-
->Q16. Are the same top genes in the raw counts and in the normalized ones? Why/Why not?
-
+## Paired DE analysis (DESeq2)
 
 ``DESeq2``, one of the statistical packages to perform DE analysis, needs a count matrix of the raw counts as input, meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. 
 
-Create such matrix. Hint: you can use a combination of ``paste`` and ``cut`` can help you to merge data files horizontally and select the corresponding columns. Before you start, you need to know that the gene tables are in the same order and contains the same amount of data.
+Create such matrix. 
 
->Q17. What are the dimensions of your matrix? 
+>Q15. What are the dimensions of your matrix? 
 
-## Paired DE analysis (DESeq2)
 
 Now you will use ``DESeq2``, an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution. In this exercise you will try some different design options.
 
@@ -238,13 +229,21 @@ Select your working directory (where you have the ``all_counts.txt`` file) by cl
 Let's load the program ``DESeq2`` and read the count data (``all_counts.txt``) and information about the samples (``sample_description.txt``):
 
 ```r
+# loading library
 library(DESeq2)
-counts <- read.delim("all_counts.txt", row.names=1)
-head(counts)                                             # look at the data
 
+# reading data
+counts <- read.delim("all_counts.txt", row.names=1)
+
+# look at the data
+head(counts)                                             
 samples <-read.delim("sample_description.txt")
-samples                                                  # check what information you have about the samples 
-samples$patient <-as.factor(samples$patient)             # make sure patient number is not numeric
+
+# check what information you have about the samples 
+samples                                                  
+
+# make sure patient number is not numeric
+samples$patient <-as.factor(samples$patient)      
 ```
 
 ### Single factor design
@@ -252,26 +251,41 @@ samples$patient <-as.factor(samples$patient)             # make sure patient num
 Run the following design, where we are only taking into account the treatment for comparing the samples:
 
 ```r
-ds <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~treatment)                                       
-data.frame(colData(ds))                                  # check data
-dst <- DESeq(ds)                                         # run the DE analysis
+ds <- DESeqDataSetFromMatrix(countData=counts, 
+                             colData=samples, 
+                             design=~treatment)                                       
+
+# check data
+data.frame(colData(ds))                                  
+
+# run the DE analysis
+dst <- DESeq(ds)                                         
 dst
 ```
 
 Now let's transform the data using ``vst`` (variance stabilizing transformation) in a form that makes it more suitable for clustering and visualization. Then plot the results of the Principal Component Analysis:
 
 ```r
-vsd <- vst(dst, blind = FALSE)                           # blind means the dispersion will not be recalculated
-plotPCA( vsd, intgroup = c( "patient", "treatment"))
+# blind means the dispersion will not be recalculated
+vsd <- vst(dst, blind=FALSE)                           
+
+# Plotting the PCA
+plotPCA(vsd, intgroup=c( "patient", "treatment"))
 ```
->Q18. What does the PCA plot tell you? What type of data cluster together?
+>Q16. What does the PCA plot tell you? What type of data cluster together?
 
 You can customize the PCA plot, to better visualize the different samples:
 
 ```r
-library(ggplot2)
-pcaData <- plotPCA(vsd, intgroup=c("treatment", "patient"), returnData=TRUE)
+# obtaining the PCA values
+pcaData <- plotPCA(vsd, 
+                   intgroup=c("treatment", "patient"), 
+                   returnData=TRUE)
+
+# Calculating the variance
 percentVar <- round(100 * attr(pcaData, "percentVar"))
+
+# Plotting the PCA
 ggplot(pcaData, aes(PC1, PC2, color=treatment, shape=patient)) +
   geom_point(size=3) +
   xlab(paste0("PC1: ",percentVar[1],"% variance")) +
@@ -281,71 +295,106 @@ ggplot(pcaData, aes(PC1, PC2, color=treatment, shape=patient)) +
 Another way to visualize the clustering of the samples is by applying the ``dist()`` function to the transpose of the transformed count matrix to get sample-to-sample distances, and then provide a hierarchical clustering (hc) to the heatmap function based on the sample distances:
 
 ```r
+# Calculating per sample not per gene
 sampleDists <- dist(t(assay(vsd)))
-library("RColorBrewer")
+
+suppressMessages(library("RColorBrewer"))
+
+# Calculating distances
 sampleDistMatrix <- as.matrix(sampleDists)
+
+# Prettifying sample names
 rownames(sampleDistMatrix) <- paste(dst$treatment, dst$patient, sep="-")
 colnames(sampleDistMatrix) <- rownames(sampleDistMatrix)
-colors <- colorRampPalette( rev(brewer.pal(9, "Blues")) )(255)
-library(pheatmap)
+
+# SELECT ONE PALETTE: Reds, Blues, Greens, Purples, Oranges or Greys
+colors <- colorRampPalette( rev(brewer.pal(9, "ADD_YOUR_COLOR_HERE")) )(255)
+
+suppressMessages(library(pheatmap))
+
+# printing heatmap
 pheatmap(sampleDistMatrix,
          clustering_distance_rows=sampleDists,
          clustering_distance_cols=sampleDists,
          col=colors)
 ```
->Q19. Is the hierarchical clustering in accordance with the PCA?
+>Q17. Is the hierarchical clustering in accordance with the PCA?
 
 Let's have a look at the results from the DE analysis:
 
 ```r
-resultsNames(dst)                                         # results generated during the DE analysis
-res_DPN <-results(dst,name="treatment_DPN_vs_Control")    # extracting DPN_vs_Control
-head(res_DPN[order(res_DPN$padj),], 10)                   # look at 10 most associated for DPN treatment
+# results generated during the DE analysis
+resultsNames(dst)                                        
+
+# extracting DPN_vs_Control
+res_DPN <-results(dst, name="treatment_DPN_vs_Control")    
+
+# look at 10 most associated for DPN treatment
+head(res_DPN[order(res_DPN$padj),], 10)            
 ```
 
->Q20. Do you find any significantly (padj < 0.05) differentially expressed genes?
+>Q18. Do you find any significantly (padj < 0.05) differentially expressed genes?
 
 Another way to visualize the amount of significant genes is by plotting a histogram of the adjusted pvalues:
 
 ```r
-hist(res_DPN$padj, breaks=100, col="skyblue", border="slateblue", main="res_DPN", xlab="padj", xlim=c(0,1))
+# Creating histogram of padj
+hist(res_DPN$padj, 
+     breaks=100, 
+     col="ADD_COLOR_HERE", 
+     border="ADD_COLOR_HERE", 
+     main="res_DPN", 
+     xlab="padj", 
+     xlim=c(0,1))
 ```
 Do the same visualization, but now extracting ``OHT_vs_Control``. _Hint: You can just replace each ``DPN`` in the code above with ``OHT``_
 
->Q21. Do you fine any significantly (padj < 0.05) differentially expressed genes?
+>Q19. Do you fine any significantly (padj < 0.05) differentially expressed genes in res_DPN and res_OHT?
 
 ### Multifactor design
 
 Now we will try to do a paired analysis instead, since we have information for the same patient for different treatments.
 
 ```r
-dsp <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~patient + treatment)
+# setting the design
+dsp <- DESeqDataSetFromMatrix(countData=counts, 
+                              colData=samples, 
+                              design=~patient + treatment)
+# running the analysis
 dsp <- DESeq(dsp)
-resultsNames(dsp)  
+
+# Comparisons automatically generated
+resultsNames(dsp)   
 ```
->Q22. Which comparisons are available through this design? 
+>Q20. Which comparisons are available through this design? 
                                       
 Let's extract ``DPN_vs_Control``:
 
 ```r
-res_DPN_paired <-results(dsp,name="treatment_DPN_vs_Control")   # extracting results
+# extracting results
+res_DPN_paired <-results(dsp, name="treatment_DPN_vs_Control")  
+
+# checking data
 head(res_DPN_paired[order(res_DPN_paired$padj),], 10)
 ```
->Q23. Do you find any significant DEG now when using this paired design instead? 
+>Q21. Do you find any significant DEG now when using this paired design instead? 
 
->Q24. Generate a histogram of the adjusted values for this paired design and compare it to the one from the previous design. Why are they different?
+>Q22. Generate a histogram of the adjusted values for this paired design and compare it to the one from the previous design. Why are they different?
 
 Now, check the statistically significant genes:
 
 ```r
-res_DPN_OHT_paired_sig <- res_DPN_OHT_paired[ which(res_DPN_OHT_paired$padj < 0.01), ]
-res_DPN_OHT_paired_sig
+# selecting with 0.01 as threshold
+res_DPN_paired_sig <- res_DPN_paired[ which(res_DPN_paired$padj < 0.01), ]
+
+# checking data
+res_DPN_paired_sig
 ```
->Q25. How many genes have a adjusted p-value < 0.01?
+>Q23. How many genes have an adjusted p-value < 0.01?
 
 Follow the same procedure, and extract ``DPN_vs_Control`` (you can just replace each ``DPN`` in the code above with ``OHT``)
 
->Q26. How many genes have a adjusted p-value < 0.01?
+>Q24. How many genes have a adjusted p-value < 0.01?
 
 You can can investigate if there are common genes:
 
@@ -357,32 +406,44 @@ And make a graphical representation:
 
 ```
 library("ggvenn")
-ggvenn(list(DPN=rownames(res_DPN_paired_sig),OHT=rownames(res_OHT_paired_sig)),   # gene names
-       fill_color = c("#0073C2FF", "#EFC000FF"))
+
+# gene names
+ggvenn(list(DPN=rownames(res_DPN_paired_sig),
+            OHT=rownames(res_OHT_paired_sig)),   
+       fill_color = c("ADD_COLOR_HERE", "ADD_COLOR_HERE"))
 ```
->Q27. How many genes are statistically significant and are shared among the treatments? Briefly describe the function of these genes.
+>Q25. How many genes are statistically significant and are shared among the treatments? Briefly describe the function of these genes.
 
 **Not all pairwise comparisons are rendered in the default analysis**. Therefore, if you are interested in one comparison that hasn't been calculated, you just need to use the ``contrast`` argument. For instance, to check differences between the two treatments **DPN** and **OHT** :
 
 ```r
+# calculating extra comparison
 res_DPN_OHT_paired<-results(dsp,contrast=c("treatment","DPN","OHT"))
+
+# checking data
 head(res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),], 10)
 ```
 Checking the statistically significant genes:
 
 ```r
+# filtering based on 0.01 
 res_DPN_OHT_paired_sig <- res_DPN_OHT_paired[ which(res_DPN_OHT_paired$padj < 0.01), ]
+
+# checking data
 res_DPN_OHT_paired_sig
 ```
 
->Q28. How many genes have a adjusted p-value < 0.01 between treatments?
+>Q26. How many genes have a adjusted p-value < 0.01 between treatments?
 
 You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a red dot shows statistically significant genes:
 
 ```r
-plotMA(res_DPN_OHT_paired, main="res_DPN_OTH_paired",cex=0.8, ylim=c(-3,3))
+plotMA(res_DPN_OHT_paired, 
+       main="res_DPN_OHT_paired",
+       cex=0.8, 
+       ylim=c(-3,3))
 ```
->Q29. What does the triangles in the graph mean?
+>Q27. What does the triangles in the graph mean?
 
 Modify the ``ylim`` parameter so you include all the values. _Hint: one way is to find the min/max values of the foldchanges: summary(res_DPN_OHT_paired$log2FoldChange)_
 
@@ -390,19 +451,35 @@ Now let's make a list ordered by ``padj`` and then select the top 50 genes:
 
 ```r
 top=ADD_THRESHOLD
+
+# ordering based on padj
 res_DPN_OHT_paired_order <- res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),]
+
+# selecting the top 50
 res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:top,]
+
+#checking data
 res_DPN_OHT_paired_top
 ```
 
 You can also generate a heatmap of the normalized counts:
 
 ```r
+# transforming data 
 vsd <- vst(dsp, blind = FALSE)
+
+# selecting data
 res_DPN_OHT_paired_top2heatmap <- assay(vsd)[rownames(assay(vsd))%in%rownames(res_DPN_OHT_paired_top),]
+
+# normalizing to the mean value
 res_DPN_OHT_paired_top2heatmap_Mean <- res_DPN_OHT_paired_top2heatmap - rowMeans(res_DPN_OHT_paired_top2heatmap)
+
 library(pheatmap)
-pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, main="res_DPN_OHT_paired top 20 genes (padj)", cluster_cols=FALSE)
+
+# printing heatmap
+pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, 
+         main="res_DPN_OHT_paired top 50 genes (padj)",
+         cluster_cols=FALSE)
 ```
 
 And add some annotation for an easier interpretation:
@@ -411,29 +488,44 @@ And add some annotation for an easier interpretation:
 # Defining the annotation
 annotation_col <- data.frame(
   Treatment = rep(c("Ctrl", "DPN", "OHT"),4),
-  Patient = rep(c("A", "B", "C","D"),each=3)
+  Patient = rep(c("A1", "A2", "A3","A4"),3)
 )
 
 # Defining the colors by group for plotting 
 annotation_colors <- list(
-  Treatment = c(Ctrl="cadetblue2", DPN ="deeppink3", OHT = "purple"),
-  Patient = c(A="palegreen", B ="olivedrab2", C= "olivedrab3", D="olivedrab4")
+  Treatment = c(Ctrl="ADD_COLOR_HERE", 
+                DPN ="ADD_COLOR_HERE", 
+                OHT = "ADD_COLOR_HERE"),
+  Patient = c(A1="ADD_COLOR_HERE", 
+              A2 ="ADD_COLOR_HERE", 
+              A3= "ADD_COLOR_HERE", 
+              A4="ADD_COLOR_HERE")
 )
 
 rownames(annotation_col) = samples$sample
 
-pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, main="res_DPN_OHT_paired top 20 genes (padj)",annotation_col=annotation_col, annotation_colors=annotation_colors, cluster_cols=FALSE)
+pheatmap(res_DPN_OHT_paired_top2heatmap_Mean,
+         main="res_DPN_OHT_paired top 50 genes (padj)",
+         annotation_col=annotation_col,
+         annotation_colors=annotation_colors, 
+         cluster_cols=TRUE)
+
 ```
+
 Repeat the visualization using the top 20 genes instead.
 
 
 You could also visualize the counts of a specific gene grouped by treatment. In this case we are visualizing the gene with smallest ``padj``:
 
 ```r
-d<-plotCounts (dsp, gene=which.min(res_DPN_OHT_paired$padj), intgroup=c("treatment","patient"), returnData=TRUE)
-ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) +
-  ggtitle(rownames(res_DPN_OHT_paired[which.min(res_DPN_OHT_paired$padj),])) +
-  geom_point(position=position_jitter(w=0.1,h=0)) + 
+# retrieving data with smallest padj
+d<-plotCounts (dsp, gene=which.min(res_DPN_OHT_paired$padj),
+               intgroup=c("treatment","patient"), 
+               returnData=TRUE)
+
+# plotting counts from the different treatments
+ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) + 
+  geom_point(position=position_jitter(w=0.1,h=0)) +
   scale_y_log10(breaks=c(25,100,400))
 ```
 
@@ -442,7 +534,13 @@ ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) +
 Remember that you can save these results for processing outside R:
 
 ```r
-write.table(res_DPN_OHT_paired, file="res_DPN_OHT_paired.txt", col.names=TRUE, row.names=TRUE, sep="\t", quote=FALSE, na="NA")
+write.table(res_DPN_OHT_paired, 
+            file="res_DPN_OHT_paired.txt", 
+            col.names=TRUE, 
+            row.names=TRUE, 
+            sep="\t", 
+            quote=FALSE,
+            na="NA")
 ```
 
 ## Functional analysis
