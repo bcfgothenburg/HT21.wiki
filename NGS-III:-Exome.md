@@ -34,6 +34,7 @@ BWAMEM2_HOME=$bin/bwa-mem2-2.0pre1_x64-linux
 GATK_HOME=$bin/gatk-4.1.8.1
 ANNOVAR_HOME=$bin/annovar_2018
 MULTIQC_HOME=$bin
+IGV_HOME=$bin/IGV_Linux_2.6.3
 ```
 Don't forget to reload it using the ``source`` command.
 
@@ -130,21 +131,37 @@ To better understand this data, let's make a plot with this information. (Work w
 * First we transform our file so we have columns instead of rows and convert it to percentage (remember you can use your own code, this is just one way of doing it):
 
 ```
-tail -1 SAMPLE_NAME.sample_cumulative_coverage_proportions  | sed 's/\t/\n/g' | tail -n +2 | awk 'OFS="\t" {print $1*100,num++}' > SAMPLE_NAME.proportions
+tail -1 SAMPLE_NAME.sample_cumulative_coverage_proportions  | \
+   sed 's/\t/\n/g' | \
+   tail -n +2 | \
+   awk 'OFS="\t" {print $1*100,num++}' > SAMPLE_NAME.proportions
 ```
 
 * Open R in the terminal by typing ``R``
 * Type in the following code (Remember to change the name of the file you want to use):
 
 ```r
+# reading the data
 data <- read.table("SAMPLE_NAME.proportions")
+
+# setting name of figure
 png("SAMPLE_NAME.coverage.png")
+
+# scatter plot
 plot (data$V2,data$V1,type="l",log="x",ylim=c(0,100),
       ylab ="% On-target",xlab="Depth", main="On-target coverage SAMPLE_NAME")
+
+# adding lines at different coveraged
 abline(v=c(10,20,30,50),col="gray",lty=2)
+
+# adding lines at different % of on-target
 abline(h=c(50,70,80),col=c(51,"gray",51),lty=2)
+
+# adding X and % within the graph
 text(c(8,17,26,43),c(100,100,100,100),c("10x","20x","30x","50x"),col="gray")
 text(c(1,1,1),c(47,67,77),c("50%","70%","80%"),col=c(51,"gray",51))
+
+# closing graphical device
 dev.off()
 ```
 * Type ``q()`` to exit the ``R`` session
@@ -410,10 +427,10 @@ Copy this script to a file called ``bashIGV.bat``, make sure that the paths to t
 ```
 new 
 genome hg19 
-load AS_2.sort.mkdup.bam 
-load AS_2.gatk.raw.flag.vcf
-load AS_ctrl.sort.mkdup.bam
-load AS_ctrl.gatk.raw.flag.vcf
+load PATH_TO_FILE/AS_2.bwa.sort.fix.mkdup.recal.bam 
+load PATH_TO_FILE/AS_2.gatk.raw.flag.vcf
+load PATH_TO_FILE/AS_ctrl.bwa.sort.fix.mkdup.recal.bam 
+load PATH_TO_FILE/AS_ctrl.gatk.raw.flag.vcf
 snapshotDirectory . 
 squish 
 goto chr11:1017135 
@@ -425,7 +442,7 @@ exit
 Run the script with the following command (don't forget to make it executable!):
 
 ```
-$igv -b bashIGV.bat
+$IGV_HOME/igv.sh -b bashIGV.bat
 ```
 Examine the resulting png ``1017135_Exomedata.png``. 
 
