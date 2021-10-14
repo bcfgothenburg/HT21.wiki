@@ -545,6 +545,94 @@ write.table(res_DPN_OHT_paired,
 
 ## Functional analysis
 
+In the final part of the RNA seq practical we will perform an over-representation analysis using the package ReactomePA to find pathways linked to our significant gene list were we compared DPN to OHT treatment.  
+
+We start by importing the result table from DESeq2. 
+
+```
+res<-read.csv("res_DPN_OHT_paired.txt", header=T, sep="\t")
+
+```
+
+Then we load the packages. 
+
+```
+library(ReactomePA)
+library(AnnotationDbi)
+library(org.Hs.eg.db)
+library(DOSE)
+
+#install.packages("ggnewscale")
+
+
+```
+We select the significant genes (padj < 0.05) and save them to new dataframe called ``res_sig``. 
+
+```
+
+res_sig<-res[ which(res$padj < 0.05), ]
+
+```
+
+Reactome does not work with enesembl ids. We need to convert them to entrez before performing the pathway analysis. 
+
+```
+
+res_sig$Entrez <- mapIds(org.Hs.eg.db, keys = row.names(res_sig), column = "ENTREZID", keytype ="ENSEMBL")
+
+```
+
+We extract the foldchanges of all the significant genes. Then we set the entrez ids as name and save it to the variable called ``ressigFC``. All genes that are NA (no possible conversion between ensemble and entrez) are removed. 
+
+```
+ressigFC<-res_sig$log2FoldChange
+names(ressigFC)<-res_sig$Entrez
+ressigFC<-ressigFC[!is.na(names(ressigFC))]
+
+```
+Then we run an over-representation analysis using enrichPathway. This function uses a hypergeometric model to test if the amount of genes from the input list associated to the pathway is larger then expected. Read more [here](https://yulab-smu.top/biomedical-knowledge-mining-book/enrichment-overview.html#ora-algorithm).
+
+```
+x <- enrichPathway(gene=names(ressigFC),pvalueCutoff=0.05, readable=T)
+dfx<-data.frame(x)
+write.table(x = dfx,"DPN_OHT_ReactomePA.txt", sep="\t", quote=FALSE, col.names = NA)
+
+```
+
+Output columns are described as follows 
+
+* ID - [Reactome](https://reactome.org/) identifier 
+* Description - Pathway description 
+* GeneRatio - How many genes in our list hit this pathway of the entire input list 
+* BgRatio - How many genes does the pathway contain of the total background 
+* Pvalue - significant level 
+* p.adj - Adjusted Pvalue, default Benjamini hochberg 
+* qvalue - Adjusted Pvalue (FDR)
+* geneID - the genes from the input list that hits the pathway 
+
+Lets plot the most significant pathway 
+
+```
+
+edox <- setReadable(x, 'org.Hs.eg.db', 'ENTREZID')
+p1 <- cnetplot(x, foldChange=ressigFC)
+p2 <- cnetplot(x, foldChange=ressigFC, circular = TRUE, colorEdge = TRUE) 
+
+pdf("DPN_OHT_ReactomePA_Plots.pdf", height = 15, width= 15)
+p1
+p2
+dev.off()
+
+```
+
+Investigate the outputs ``DPN_OHT_ReactomePA.txt`` and ``DPN_OHT_ReactomePA_Plots.pdf``. 
+
+> Q28. Do you find any interesting pathways that can be linked to this study? 
+
+Metabolism of steroids, estrogen is a steroid so it makes sense it is affected. 
+Estrogen affect blood cholesterol. In postmenapausal women lack of estrogen can lead to elevated blood cholesterol. 
+
+
 
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
