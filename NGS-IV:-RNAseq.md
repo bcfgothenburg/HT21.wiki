@@ -629,8 +629,6 @@ Investigate the outputs ``DPN_OHT_ReactomePA.txt`` and ``DPN_OHT_ReactomePA_Plot
 
 > Q28. Do you find any interesting pathways that can be linked to this study? 
 
-Metabolism of steroids, estrogen is a steroid so it makes sense it is affected. 
-Estrogen affect blood cholesterol. In postmenapausal women lack of estrogen can lead to elevated blood cholesterol. 
 
 
 
