@@ -16,12 +16,12 @@ The data has been kindly provided by [Johan Bylund](https://www.gu.se/en/about/f
 
 
 * Download these files from Canvas:
-    * Sibling one: 
+    * Sibling one (Sample_A.zip): 
         * ``A_R1.fastq.gz`` and ``A_R2.fastq.gz``
         * ``Sample_A.raw.html``
         * ``aligned_A.html``
 
-    * Sibling two: 
+    * Sibling two (Sample_B.zip): 
         * ``B_R1.fastq.gz`` and ``B_R2.fastq.gz``
         * ``Sample_B.raw.html``
         * ``aligned_B.html``
