@@ -215,9 +215,8 @@ Familiarize yourself with the ``*.counts`` output files and answer the following
  
 ## Paired DE analysis (DESeq2)
 
-``DESeq2``, one of the statistical packages to perform DE analysis, needs a count matrix of the raw counts as input, meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. 
+``DESeq2``, one of the statistical packages to perform DE analysis, needs a count matrix of the raw counts as input. A count matrix is a table where the columns represents the samples and the rows represents the genes. Create such a matrix from the count file from the featureCounts step. 
 
-Create such matrix. 
 
 >Q15. What are the dimensions of your matrix? 
 
