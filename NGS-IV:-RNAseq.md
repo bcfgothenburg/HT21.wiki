@@ -237,6 +237,7 @@ Let's load the program ``DESeq2`` and read the count data (``all_counts.txt``) a
 ```r
 # loading library
 library(DESeq2)
+library(ggplot2)
 
 # reading data
 counts <- read.delim("all_counts.txt", row.names=1)
