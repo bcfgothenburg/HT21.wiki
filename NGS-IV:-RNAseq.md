@@ -197,7 +197,7 @@ Zoom in to ``SRR479053.3965599``.
 >Q13.  What is the nucleotide sequence that has been soft-clipped? 
 
 ## Gene counts
-Lets go back to our original alignmentfiles of chromosome 21.
+Lets go back to our original alignment files of chromosome 21.
 
 The next step is to count the amount of reads aligned towards the genes in the reference genome so we can assess gene expression. 
 
