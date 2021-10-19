@@ -1383,6 +1383,17 @@ TNIP3       up
 
 >Q40. Are there any differences between this heatmap and the one using all significant genes?
 
+Finally save the results to a text file. This file will used later on for the the GO and pathway analyses:
+
+```r
+write.table(res, 
+            file="covid_res.tsv", 
+            col.names=TRUE, 
+            row.names=TRUE, 
+            sep="\t", 
+            quote=FALSE, 
+            na="NA")
+```
 <!--
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
