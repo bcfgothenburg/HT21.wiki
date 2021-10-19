@@ -182,11 +182,17 @@ Load ``SRS308866_chr5_Aligned.sortedByCoord.out.bam`` into [IGV](http://software
 
 Zoom in so you can see the ``SRR479053.3965599``
 
+* Tips 1: Remember that the position of that read is chr5:10250370
+* Tips 2: You can select a read by rightclick the read track, and click select by name... (type the readname there).
+
 >Q12. To which region does the ``N`` of the CIGAR string corresponds to? Would you have a higher/lower proportion of ``Ns`` in your alignments if you would've mapped towards the transcriptome instead of the entire reference genome?
 
 Now let's have a look a the soft clipped reads. Go to ``View -> Preferences -> Alignments -> Show soft-clipped bases`` if it is not already enabled. 
 
 Zoom in to ``SRR479053.3965599``.
+
+* Tips 1: Remember that the position of that read is chr5:14651936
+* Tips 2: You can select a read by rightclick at the read track, and click select by name... (type the readname there).
 
 >Q13.  What is the nucleotide sequence that has been soft-clipped? 
 
