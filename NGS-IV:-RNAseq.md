@@ -442,7 +442,7 @@ res_DPN_OHT_paired_sig
 
 >Q26. How many genes have a adjusted p-value < 0.01 between treatments?
 
-You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a red dot shows statistically significant genes:
+You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a blue dot shows statistically significant genes:
 
 ```r
 plotMA(res_DPN_OHT_paired, 
@@ -469,7 +469,7 @@ res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:top,]
 res_DPN_OHT_paired_top
 ```
 
-You can also generate a heatmap of the normalized counts:
+You can also generate a heatmap of the transformed normalized counts:
 
 ```r
 # transforming data 
