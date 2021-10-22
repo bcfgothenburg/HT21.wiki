@@ -253,41 +253,52 @@ samples
 samples$patient <-as.factor(samples$patient)      
 ```
 
-### Single factor design
+### Single factor design  
 
-Run the following design, where we are only taking into account the treatment for comparing the samples:
+Run the following design, where we are only taking into account the treatment for comparing the samples:  
 
 ```r
-ds <- DESeqDataSetFromMatrix(countData=counts, 
-                             colData=samples, 
-                             design=~treatment)                                       
 
+ds <- DESeqDataSetFromMatrix(countData = counts, 
+                             colData   = samples, 
+                             design    = ~treatment)
 # check data
 data.frame(colData(ds))                                  
 
 # run the DE analysis
 dst <- DESeq(ds)                                         
 dst
+
 ```
 
-Now let's transform the data using ``vst`` (variance stabilizing transformation) in a form that makes it more suitable for clustering and visualization. Then plot the results of the Principal Component Analysis:
+Now let's transform the data using ``vst`` (variance stabilizing transformation) in a form that makes it more suitable for clustering and visualization. Then plot the results of the Principal Component Analysis:  
 
 ```r
 # blind means the dispersion will not be recalculated
-vsd <- vst(dst, blind=FALSE)                           
-
+vsd <- vst(dst, blind=FALSE)
 # Plotting the PCA
-plotPCA(vsd, intgroup=c( "patient", "treatment"))
+plotPCA(vsd, intgroup=c("patient", "treatment"))
 ```
->Q16. What does the PCA plot tell you? What type of data cluster together?
 
-You can customize the PCA plot, to better visualize the different samples:
+>Q16. What does the PCA plot tell you? What type of data cluster together?
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+The data clusters based on patient, this means that the main difference is between patients not within the treatments. This means that you need to take the pairing into account!
+
+
+```
+</details><br>
+-->
+You can customize the PCA plot, to better visualize the different samples:  
 
 ```r
 # obtaining the PCA values
 pcaData <- plotPCA(vsd, 
-                   intgroup=c("treatment", "patient"), 
-                   returnData=TRUE)
+                   intgroup   = c("treatment", "patient"), 
+                   returnData = TRUE)
 
 # Calculating the variance
 percentVar <- round(100 * attr(pcaData, "percentVar"))
@@ -297,9 +308,11 @@ ggplot(pcaData, aes(PC1, PC2, color=treatment, shape=patient)) +
   geom_point(size=3) +
   xlab(paste0("PC1: ",percentVar[1],"% variance")) +
   ylab(paste0("PC2: ",percentVar[2],"% variance")) + 
-  coord_fixed()
+    coord_fixed()
+
 ```
-Another way to visualize the clustering of the samples is by applying the ``dist()`` function to the transpose of the transformed count matrix to get sample-to-sample distances, and then provide a hierarchical clustering (hc) to the heatmap function based on the sample distances:
+
+Another way to visualize the clustering of the samples is by applying the ``dist()`` function to the transpose of the transformed count matrix to get sample-to-sample distances, and then provide a hierarchical clustering (hc) to the heatmap function based on the sample distances:  
 
 ```r
 # Calculating per sample not per gene
@@ -315,7 +328,7 @@ rownames(sampleDistMatrix) <- paste(dst$treatment, dst$patient, sep="-")
 colnames(sampleDistMatrix) <- rownames(sampleDistMatrix)
 
 # SELECT ONE PALETTE: Reds, Blues, Greens, Purples, Oranges or Greys
-colors <- colorRampPalette( rev(brewer.pal(9, "ADD_YOUR_COLOR_HERE")) )(255)
+colors <- colorRampPalette( rev(brewer.pal(9, "Blues")) )(255)
 
 suppressMessages(library(pheatmap))
 
@@ -325,70 +338,179 @@ pheatmap(sampleDistMatrix,
          clustering_distance_cols=sampleDists,
          col=colors)
 ```
->Q17. Is the hierarchical clustering in accordance with the PCA?
 
-Let's have a look at the results from the DE analysis:
+>Q17. Is the hierarchical clustering in accordance with the PCA?
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+Yes still see the clustering based on the patients
+
+
+```
+</details><br>
+-->
+
+Let's have a look at the results from the DE analysis:  
 
 ```r
 # results generated during the DE analysis
-resultsNames(dst)                                        
+resultsNames(dst)
 
 # extracting DPN_vs_Control
-res_DPN <-results(dst, name="treatment_DPN_vs_Control")    
+res_DPN <-results(dst, name="treatment_DPN_vs_Control")
 
 # look at 10 most associated for DPN treatment
-head(res_DPN[order(res_DPN$padj),], 10)            
+head(res_DPN[order(res_DPN$padj),], 10)
 ```
 
 >Q18. Do you find any significantly (padj < 0.05) differentially expressed genes?
 
-Another way to visualize the amount of significant genes is by plotting a histogram of the adjusted pvalues:
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+Nothing is significant based on adjusted p-values
+
+
+```
+</details><br>
+-->
+
+Another way to visualize the amount of significant genes is by plotting a histogram of the adjusted pvalues:  
 
 ```r
 # Creating histogram of padj
 hist(res_DPN$padj, 
-     breaks=100, 
-     col="ADD_COLOR_HERE", 
-     border="ADD_COLOR_HERE", 
-     main="res_DPN", 
-     xlab="padj", 
-     xlim=c(0,1))
+     breaks = 100, 
+     col    = "skyblue", 
+     border = "slateblue", 
+     main   = "res_DPN", 
+     xlab   = "padj", 
+     xlim   = c(0,1))
+
+res_DPN$padj
 ```
-Do the same visualization, but now extracting ``OHT_vs_Control``. _Hint: You can just replace each ``DPN`` in the code above with ``OHT``_
 
->Q19. Do you fine any significantly (padj < 0.05) differentially expressed genes in res_DPN and res_OHT?
+Do the same visualization, but now extracting ``OHT_vs_Control``. _Hint: You can just replace each ``DPN`` in the code above with ``OHT``_  
 
-### Multifactor design
 
-Now we will try to do a paired analysis instead, since we have information for the same patient for different treatments.
+```r
+res_OHT <-results(dst, name="treatment_OHT_vs_Control")
+head(res_OHT[order(res_OHT$padj),], 10)
+
+hist(res_OHT$padj, 
+     breaks = 100, 
+     col    = "skyblue", 
+     border = "slateblue", 
+     main   = "res_OHT", 
+     xlab   = "padj", 
+     xlim   = c(0,1))
+```
+
+>Q19. Do you find any significantly (padj < 0.05) differentially expressed genes in res_DPN and res_OHT?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+No significant genes in either res_DPN or res_OHT
+
+```
+</details><br>
+
+-->
+### Multifactor design  
+
+Now we will try to do a paired analysis instead, since we have information for the same patient for different treatments.  
 
 ```r
 # setting the design
-dsp <- DESeqDataSetFromMatrix(countData=counts, 
-                              colData=samples, 
-                              design=~patient + treatment)
+dsp <- DESeqDataSetFromMatrix(countData = counts, 
+                              colData   = samples, 
+                              design    = ~patient + treatment)
 # running the analysis
 dsp <- DESeq(dsp)
 
 # Comparisons automatically generated
-resultsNames(dsp)   
+resultsNames(dsp)
+
 ```
->Q20. Which comparisons are available through this design? 
-                                      
-Let's extract ``DPN_vs_Control``:
+>Q20. Which comparisons are available through this design?
+<!--                               
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+patient_2_vs_1
+patient_3_vs_1
+patient_4_vs_1
+treatment_DPN_vs_Control
+treatment_OHT_vs_Control
+
+```
+</details><br>
+-->								  
+
+Let's extract ``DPN_vs_Control``:  
 
 ```r
 # extracting results
 res_DPN_paired <-results(dsp, name="treatment_DPN_vs_Control")  
 
+# selecting with 0.01 as threshold
+res_DPN_paired_sig <- res_DPN_paired[ which(res_DPN_paired$padj < 0.01), ]
+
 # checking data
 head(res_DPN_paired[order(res_DPN_paired$padj),], 10)
-```
->Q21. Do you find any significant DEG now when using this paired design instead? 
 
+dim(res_DPN_paired[which(res_DPN_paired$padj < 0.05), ])
+
+```
+>Q21. Do you find any significant DEG now when using this paired design instead?
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+Yes we find 138 significant genes based on padjusted < 0.05
+
+```
+</details><br>
+
+-->
 >Q22. Generate a histogram of the adjusted values for this paired design and compare it to the one from the previous design. Why are they different?
 
-Now, check the statistically significant genes:
+<!--
+
+```r
+hist(res_DPN_paired$padj, 
+     breaks = 100, 
+     col    = "skyblue", 
+     border = "slateblue", 
+     main   = "res_DPN",
+     xlab   = "padj", 
+     xlim   = c(0, 1))
+
+```
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+We now have some at the 0.00 treshold of the padj. Most is still not significant though.
+
+
+```
+</details><br>
+
+-->
+Now, check the statistically significant genes:  
 
 ```r
 # selecting with 0.01 as threshold
@@ -397,31 +519,81 @@ res_DPN_paired_sig <- res_DPN_paired[ which(res_DPN_paired$padj < 0.01), ]
 # checking data
 res_DPN_paired_sig
 ```
->Q23. How many genes have an adjusted p-value < 0.01?
+>Q23. How many genes have an adjusted p-value < 0.01? 
 
-Follow the same procedure, and extract ``DPN_vs_Control`` (you can just replace each ``DPN`` in the code above with ``OHT``)
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+67 st genes
+
+```
+</details><br>
+
+-->
+Follow the same procedure, and extract ``DPN_vs_Control`` (you can just replace each ``DPN`` in the code above with ``OHT``)  
+
+
+```r
+res_OHT_paired <-results(dsp, name="treatment_OHT_vs_Control")  
+
+# selecting with 0.01 as threshold
+res_OHT_paired_sig <- res_OHT_paired[ which(res_OHT_paired$padj < 0.01), ]
+
+# checking data
+res_OHT_paired_sig
+```
 
 >Q24. How many genes have a adjusted p-value < 0.01?
 
-You can can investigate if there are common genes:
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+
+9 significant genes in the OHT comparison
+
+```
+</details><br>
+
+-->
+You can can investigate if there are common genes:  
 
 ```r
 intersect(rownames(res_DPN_paired_sig),rownames(res_OHT_paired_sig))
 ```
 
-And make a graphical representation:
+And make a graphical representation:  
 
-```
+```r
 library("ggvenn")
 
 # gene names
 ggvenn(list(DPN=rownames(res_DPN_paired_sig),
             OHT=rownames(res_OHT_paired_sig)),   
-       fill_color = c("ADD_COLOR_HERE", "ADD_COLOR_HERE"))
+       fill_color = c("red", "blue"))
 ```
+
 >Q25. How many genes are statistically significant and are shared among the treatments? Briefly describe the function of these genes.
 
-**Not all pairwise comparisons are rendered in the default analysis**. Therefore, if you are interested in one comparison that hasn't been calculated, you just need to use the ``contrast`` argument. For instance, to check differences between the two treatments **DPN** and **OHT** :
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+There are 3 significant genes that are shared in the treatments these are 
+
+ENSG00000142192 - App gene, amyloid beta precursor protein 
+ENSG00000189060 - H1-0, linker histone 
+ENSG00000221869 - CEBPD, CCAAT enhancer binding protein delta 
+
+```
+</details><br>
+-->
+
+**Not all pairwise comparisons are rendered in the default analysis**. Therefore, if you are interested in one comparison that hasn't been calculated, you just need to use the ``contrast`` argument. For instance, to check differences between the two treatments **DPN** and **OHT** :  
 
 ```r
 # calculating extra comparison
@@ -442,7 +614,18 @@ res_DPN_OHT_paired_sig
 
 >Q26. How many genes have a adjusted p-value < 0.01 between treatments?
 
-You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a blue dot shows statistically significant genes:
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
+
+41 significant genes comparing the treatment DPN and OHT
+
+```
+</details><br>
+-->
+
+You can also generate an ``MA plot`` to visualize the log2 fold changes vs the mean normalized counts of all genes (dots in the plot), where a red dot shows statistically significant genes:  
 
 ```r
 plotMA(res_DPN_OHT_paired, 
@@ -450,14 +633,36 @@ plotMA(res_DPN_OHT_paired,
        cex=0.8, 
        ylim=c(-3,3))
 ```
+
 >Q27. What does the triangles in the graph mean?
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
 
-Modify the ``ylim`` parameter so you include all the values. _Hint: one way is to find the min/max values of the foldchanges: summary(res_DPN_OHT_paired$log2FoldChange)_
+Triangles means that those genes are outside of the border of the log2 foldchange so here larger then 3 and smaller then -3 i log2 foldchange. 
 
-Now let's make a list ordered by ``padj`` and then select the top 50 genes:
+```
+</details><br>
 
+-->
+Modify the ``ylim`` parameter so you include all the values. _Hint: one way is to find the min/max values of the foldchanges: summary(res_DPN_OHT_paired$log2FoldChange)_  
+
+<!--
 ```r
-top=ADD_THRESHOLD
+summary(res_DPN_OHT_paired$log2FoldChange)
+
+plotMA(res_DPN_OHT_paired, 
+       main = "res_DPN_OHT_paired",
+       cex  = 0.8, 
+       ylim = c(-22,5))
+```
+-->
+
+Now let's make a list ordered by ``padj`` and then select the top 50 genes:  
+ 
+```r
+top=50
 
 # ordering based on padj
 res_DPN_OHT_paired_order <- res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),]
@@ -469,7 +674,7 @@ res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:top,]
 res_DPN_OHT_paired_top
 ```
 
-You can also generate a heatmap of the transformed normalized counts:
+You can also generate a heatmap of the transformed normalized counts:  
 
 ```r
 # transforming data 
@@ -485,11 +690,11 @@ library(pheatmap)
 
 # printing heatmap
 pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, 
-         main="res_DPN_OHT_paired top 50 genes (padj)",
-         cluster_cols=FALSE)
+         main         = "res_DPN_OHT_paired top 50 genes (padj)",
+         cluster_cols = FALSE)
 ```
 
-And add some annotation for an easier interpretation:
+And add some annotation for an easier interpretation:  
 
 ```r
 # Defining the annotation
@@ -500,35 +705,60 @@ annotation_col <- data.frame(
 
 # Defining the colors by group for plotting 
 annotation_colors <- list(
-  Treatment = c(Ctrl="ADD_COLOR_HERE", 
-                DPN ="ADD_COLOR_HERE", 
-                OHT = "ADD_COLOR_HERE"),
-  Patient = c(A1="ADD_COLOR_HERE", 
-              A2 ="ADD_COLOR_HERE", 
-              A3= "ADD_COLOR_HERE", 
-              A4="ADD_COLOR_HERE")
+  Treatment = c(Ctrl= "red", 
+                DPN = "blue", 
+                OHT = "green"),
+  Patient = c(A1 = "yellow", 
+              A2 = "orange", 
+              A3 = "black", 
+              A4 = "grey")
 )
 
 rownames(annotation_col) = samples$sample
 
 pheatmap(res_DPN_OHT_paired_top2heatmap_Mean,
-         main="res_DPN_OHT_paired top 50 genes (padj)",
-         annotation_col=annotation_col,
-         annotation_colors=annotation_colors, 
-         cluster_cols=TRUE)
-
+         main              = "res_DPN_OHT_paired top 50 genes (padj)",
+         annotation_col    = annotation_col,
+         annotation_colors = annotation_colors, 
+         cluster_cols      = TRUE)
 ```
 
-Repeat the visualization using the top 20 genes instead.
+Repeat the visualization using the top 20 genes instead.  
 
+<!--
+```r
+top=20
 
-You could also visualize the counts of a specific gene grouped by treatment. In this case we are visualizing the gene with smallest ``padj``:
+# ordering based on padj
+res_DPN_OHT_paired_order <- res_DPN_OHT_paired[order(res_DPN_OHT_paired$padj),]
+
+# selecting the top 20
+res_DPN_OHT_paired_top <- res_DPN_OHT_paired_order[1:top,]
+
+# selecting data
+res_DPN_OHT_paired_top2heatmap <- assay(vsd)[rownames(assay(vsd))%in%rownames(res_DPN_OHT_paired_top),]
+
+# normalizing to the mean value
+res_DPN_OHT_paired_top2heatmap_Mean <- res_DPN_OHT_paired_top2heatmap - rowMeans(res_DPN_OHT_paired_top2heatmap)
+
+# printing heatmap
+pheatmap(res_DPN_OHT_paired_top2heatmap_Mean, 
+         main              = "res_DPN_OHT_paired top 20 genes (padj)",
+         cluster_cols      = FALSE, 
+         annotation_col    = annotation_col,
+         annotation_colors = annotation_colors)
+
+```
+-->
+
+You could also visualize the counts of a specific gene grouped by treatment. In this case we are visualizing the gene with smallest ``padj``:  
 
 ```r
 # retrieving data with smallest padj
-d<-plotCounts (dsp, gene=which.min(res_DPN_OHT_paired$padj),
-               intgroup=c("treatment","patient"), 
-               returnData=TRUE)
+d<-plotCounts (dsp, 
+               gene       = which.min(res_DPN_OHT_paired$padj),
+               intgroup   = c("treatment","patient"), 
+               returnData = TRUE)
 
 # plotting counts from the different treatments
 ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) + 
@@ -538,73 +768,122 @@ ggplot(d, aes(x=treatment, y=count, color=patient, shape=treatment)) +
 
 
 
-Remember that you can save these results for processing outside R:
+Remember that you can save these results for processing outside R:  
 
 ```r
 write.table(res_DPN_OHT_paired, 
-            file="res_DPN_OHT_paired.txt", 
-            col.names=TRUE, 
-            row.names=TRUE, 
-            sep="\t", 
-            quote=FALSE,
-            na="NA")
+            file      = "res_DPN_OHT_paired.txt", 
+            col.names = TRUE, 
+            row.names = TRUE, 
+            sep       = "\t", 
+            quote     = FALSE,
+            na        = "NA")
 ```
 
-## Functional analysis
+## Functional analysis  
+
 
 In the final part of the RNA seq practical we will perform an over-representation analysis using the package ReactomePA to find pathways linked to our significant gene list were we compared DPN to OHT treatment.  
 
-We start by importing the result table from DESeq2. 
+We start by importing the result table from DESeq2 (in case you do the analysis at another time):
 
+```r
+# reading the data from a file
+res <- read.csv("res_DPN_OHT_paired.txt", 
+                header = T, 
+                sep    = "\t")
+head(res)
 ```
-res<-read.csv("res_DPN_OHT_paired.txt", header=T, sep="\t")
 
-```
+Then we load the packages:
 
-Then we load the packages. 
+```r
+# you might need to install ghe ggnewscale package
+# install.packages("ggnewscale")
 
-```
 library(ReactomePA)
 library(AnnotationDbi)
 library(org.Hs.eg.db)
 library(DOSE)
-
-#install.packages("ggnewscale")
-
-
-```
-We select the significant genes (padj < 0.05) and save them to new dataframe called ``res_sig``. 
-
 ```
 
+We select the significant genes (padj < 0.05) and save them to new dataframe called ``res_sig``:
+
+```r
+# Selecting genes based on padjusted
 res_sig<-res[ which(res$padj < 0.05), ]
-
+nrow(res_sig)
 ```
 
-Reactome does not work with enesembl ids. We need to convert them to entrez before performing the pathway analysis. 
 
+Reactome does not work with ENSEMBL ids, thus we need to convert them to ENTREZ before performing the pathway analysis:
+
+```r
+# Mapping identifiers
+res_sig$Entrez <- mapIds(org.Hs.eg.db, 
+                         keys    = row.names(res_sig), 
+                         column  = "ENTREZID", 
+                         keytype = "ENSEMBL")
+head(res_sig)
 ```
 
-res_sig$Entrez <- mapIds(org.Hs.eg.db, keys = row.names(res_sig), column = "ENTREZID", keytype ="ENSEMBL")
+We extract the ``fold changes`` of all the significant genes and we set the ENTREZ ids as name, saving them to a variable called ``ressigFC``. There will be genes that lack and ENTREZ id, these are annotatied as ``NA``. For the analysis to run properly, it is necessary to remove these genes.
 
-```
-
-We extract the foldchanges of all the significant genes. Then we set the entrez ids as name and save it to the variable called ``ressigFC``. All genes that are NA (no possible conversion between ensemble and entrez) are removed. 
-
-```
+```r
+# Selecting fold changes
 ressigFC<-res_sig$log2FoldChange
+head(ressigFC)
+length(ressigFC)
+
+# Adding the gene name to the list of fold changes
 names(ressigFC)<-res_sig$Entrez
+
+# Removing genes without an ENTREZ id
 ressigFC<-ressigFC[!is.na(names(ressigFC))]
+length(ressigFC)
+```
+
+
+<!--
+> Q28. How many genes lack ENTREZ id?
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ```
-Then we run an over-representation analysis using enrichPathway. This function uses a hypergeometric model to test if the amount of genes from the input list associated to the pathway is larger then expected. Read more [here](https://yulab-smu.top/biomedical-knowledge-mining-book/enrichment-overview.html#ora-algorithm).
+3
+
+ENSG00000213846  350.72543     -0.3722082 0.10261184 -3.627342 2.863538e-04 3.780928e-02   <NA>
+ENSG00000232187  668.01204      0.4506787 0.12464478  3.615705 2.995316e-04 3.817442e-02   <NA>
+ENSG00000155130  940.63366     -0.3202525 0.08844296 -3.621007 2.934591e-04 3.784575e-02   <NA>
+
 
 ```
-x <- enrichPathway(gene=names(ressigFC),pvalueCutoff=0.05, readable=T)
+</details><br>
+
+-->
+
+Then we run an over-representation analysis using ``enrichPathway``. This function uses a hypergeometric model to test if the amount of genes from the input list associated to the pathway is larger then expected. Read more [here](https://yulab-smu.top/biomedical-knowledge-mining-book/enrichment-overview.html#ora-algorithm).
+
+```r
+# Running the test
+x <- enrichPathway(gene         = names(ressigFC),
+                   pvalueCutoff = 0.05, 
+                   readable     = T)
+x
+
+# Looking at the results
 dfx<-data.frame(x)
-write.table(x = dfx,"DPN_OHT_ReactomePA.txt", sep="\t", quote=FALSE, col.names = NA)
-
+knitr::kable(dfx)
 ```
+
+
+<!--
+> Q29. How many pathways are statistically significant? Hint: use ``dfx[which(dfx$p.adjust<0.01),]``
+
+```{r}
+dfx[which(dfx$p.adjust<0.01),]
+```
+-->
 
 Output columns are described as follows 
 
@@ -617,27 +896,60 @@ Output columns are described as follows
 * qvalue - Adjusted Pvalue (FDR)
 * geneID - the genes from the input list that hits the pathway 
 
-Lets plot the most significant pathway 
 
+```r
+# Saving the results
+write.table(x         = dfx,
+            file      = "DPN_OHT_ReactomePA.txt", 
+            sep       = "\t",  
+            quote     = FALSE, 
+            col.names = NA)
 ```
 
-edox <- setReadable(x, 'org.Hs.eg.db', 'ENTREZID')
-p1 <- cnetplot(x, foldChange=ressigFC)
-p2 <- cnetplot(x, foldChange=ressigFC, circular = TRUE, colorEdge = TRUE) 
+Let's plot the most significant pathways:
 
+
+```r
+# Running dotplot
+p1 <- dotplot(x)
+
+# Running cnetplots with 2 different layouts
+p2 <- cnetplot(x, foldChange = ressigFC)
+p3 <- cnetplot(x, 
+               foldChange = ressigFC, 
+               circular   = TRUE, 
+               colorEdge  = TRUE) 
+
+# Saving the plots to a pdf
 pdf("DPN_OHT_ReactomePA_Plots.pdf", height = 15, width= 15)
 p1
 p2
+p3
 dev.off()
 
 ```
+<!--
 
+![](cnet_rnaseq.png)
+
+![](cnet_rnaseq_circular.png)
+
+-->
 Investigate the outputs ``DPN_OHT_ReactomePA.txt`` and ``DPN_OHT_ReactomePA_Plots.pdf``. 
 
-> Q28. Do you find any interesting pathways that can be linked to this study? 
+> Q30. Do you find any interesting pathways that can be linked to this study? 
 
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```{console}
 
+Metabolism of steroids, estrogen is a steroid so it makes sense it is affected. 
+Estrogen affect blood cholesterol. In postmenapausal women lack of estrogen can lead to elevated blood cholesterol.
 
+```
+</details><br>
+-->
 
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
