@@ -456,6 +456,82 @@ Some mutations are slightly faded, what does this mean?
 
 ## Structural variants
 
+Now let's analyse WGS data to see if we can identify any structural variants. This dataset comes from a breast cancer cell line HCC1143. When analysing tumor samples you normaly have one two datsets; one normal (germline) sample and one tumor (somatic). To save time we will only work with the tumor sample chromosome 17 today.   
+
+Copy HCC1143.tumor.bam from /home/teacher2/cancer_genomics/data/chr17 to your working directory. 
+
+Before running any variant calling, we need to mark duplicates. 
+
+```
+java -jar $PICARD_HOME/picard.jar MarkDuplicates \
+      I=$bam_T \
+      O=HCC1143.tumor.mkdup.bam \
+      M=HCC1143.tumor.metrics \
+```
+
+And then index the bam file 
+
+```
+$SAMTOOLS_HOME/samtools index HCC1143.tumor.mkdup.bam 
+```
+
+Perfect, now your ready to run the variant calling tool DELLY to find any structural variants. 
+
+```
+$DELLY_HOME/delly call -g /home/teacher5/SV_analysis/ref/Homo_sapiens_assembly19.fasta HCC1143.tumor.mkdup.bam -o HCC1143.tumor.bcf
+```
+
+The output is now in bcf, covert the file using bcftools to get it in vcf.
+
+```
+bcftools view HCC1143.tumor.bcf > HCC1143.tumor.vcf
+```
+
+Take a look at the vcf file.
+
+>Q15. How many structural variant did DELLY find? 
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```
+cat HCC1143.tumor.vcf |grep -v ^# |wc -l
+>319
+```
+</detailst><br>  
+
+Take a look at the quality, many variants are classified as LowQual. Filter your vcf only keepng PASS quality variants. 
+
+>Q16. How many variants are left anter filtering for quelity PASS?
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```
+cat HCC1143.tumor.vcf |grep -v ^# |awk '$7 ~ /PASS/' |wc -l
+>43
+```
+</detailst><br>    
+
+Do a second filtering based on first group in INFO field. Now we would like to keep the variants with a PRECISE classification (removing IMPRECISE). 
+
+>Q17. How many variant are left after filtering based on PRECISE.
+
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+```
+cat HCC1143.tumor.vcf |grep -v ^# |awk '$7 ~ /PASS/' |grep -v IMPRECIS |wc -l
+>14
+```
+</detailst><br> 
+
+From the filtered vcf file, choose two regions (one with a deletion (DEL) and one with an inversion (INV)) to visualize in ``IGV``. 
+
+Load the bam and vcf files in ``IGV``, and zoom in to the regions you decided to look at. 
+
+>Q18. Visually, do you agree with DELLY? Is the variant classified correct as DEL and INV? And what about the zygousity, is the variant correctly classified as homozygous or heterozygous (look at GT field in vcf)?
+
+***
+### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
+
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
 
