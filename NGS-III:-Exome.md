@@ -491,37 +491,15 @@ Take a look at the vcf file.
 
 >Q15. How many structural variant did DELLY find? 
 
-<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-```
-cat HCC1143.tumor.vcf |grep -v ^# |wc -l
->319
-```
-</detailst><br>  
 
 Take a look at the quality, many variants are classified as LowQual. Filter your vcf only keepng PASS quality variants. 
 
 >Q16. How many variants are left anter filtering for quelity PASS?
-
-<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-```
-cat HCC1143.tumor.vcf |grep -v ^# |awk '$7 ~ /PASS/' |wc -l
->43
-```
-</detailst><br>    
+  
 
 Do a second filtering based on first group in INFO field. Now we would like to keep the variants with a PRECISE classification (removing IMPRECISE). 
 
 >Q17. How many variant are left after filtering based on PRECISE.
-
-<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-```
-cat HCC1143.tumor.vcf |grep -v ^# |awk '$7 ~ /PASS/' |grep -v IMPRECIS |wc -l
->14
-```
-</detailst><br> 
 
 From the filtered vcf file, choose two regions (one with a deletion (DEL) and one with an inversion (INV)) to visualize in ``IGV``. 
 
