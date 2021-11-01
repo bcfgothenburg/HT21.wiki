@@ -492,9 +492,9 @@ Take a look at the vcf file.
 >Q15. How many structural variant did DELLY find? 
 
 
-Take a look at the quality, many variants are classified as LowQual. Filter your vcf only keepng PASS quality variants. 
+Take a look at the quality, many variants are classified as LowQual. Filter your vcf only keeping PASS quality variants. 
 
->Q16. How many variants are left anter filtering for quelity PASS?
+>Q16. How many variants are left after filtering for quality PASS?
   
 
 Do a second filtering based on first group in INFO field. Now we would like to keep the variants with a PRECISE classification (removing IMPRECISE). 
