@@ -35,6 +35,9 @@ GATK_HOME=$bin/gatk-4.1.8.1
 ANNOVAR_HOME=$bin/annovar_2018
 MULTIQC_HOME=$bin
 IGV_HOME=$bin/IGV_Linux_2.6.3
+DELLY_HOME=/home/marcela/bin/delly/src
+BCFTOOLS_HOME=/home/marcela/bin/bcftools
+chr17_ref=/home/teacher5/SV_analysis/ref/Homo_sapiens_assembly19.fasta
 ```
 Don't forget to reload it using the ``source`` command.
 
