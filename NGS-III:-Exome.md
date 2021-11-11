@@ -513,9 +513,6 @@ Load the bam and vcf files in ``IGV``, and zoom in to the regions you decided to
 ***
 ### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
 
-***
-### Home: [Analysis of next generation sequencing data (SC00024)](https://github.com/bcfgothenburg/HT21/wiki/Analysis-of-next-generation-sequencing-data)
-
 
 ***
 _Developed by Marcela Dávila, 2017._
